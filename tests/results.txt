@@ -1,0 +1,93 @@
+== 1. Threads: nothing lost, every snapshot adds up
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 8595 snapshots checked
+
+== 2. Same values through our code and the official Go client
+empty histogram             39 cases, 0 different
+special value              780 cases, 0 different
+on or beside a limit    502866 cases, 0 different
+random stream             4000 cases, 0 different
+streams where buckets were merged: 2182
+RESULT: no differences from the Go client
+
+== 3. The published bucket numbers
+PASS: 13970 values, 0 in a different bucket from the Go client
+
+== 4. A real Prometheus server
+PASS  scrape: classic
+PASS  scrape: target
+PASS  one value is stored as a native histogram
+PASS  count and sum  (1, 0.0042)
+PASS  0.0042 is inside its bucket  (0.00390625 to 0.004259795830723663)
+
+p99 in ms          true            native       tuned classic
+normal            2.010    2.024 ( +0.7%)     2.089 (  +3.9%)
+4x_slower         8.041    8.095 ( +0.7%)     2.696 ( -66.5%)
+20x_slower       40.204   40.288 ( +0.2%)     2.696 ( -93.3%)
+
+PASS  native p99 within 5% of the truth in all three cases
+series stored for the three cases, target: 3
+series stored for the three cases, classic: 42
+
+RESULT: all checks passed
+
+== 5. Beside prometheus-cpp
+PASS  servers start
+PASS  a browser or curl gets readable text
+PASS  scrape: before
+PASS  scrape: ordinary_native
+PASS  scrape: ours_both
+PASS  scrape: ours_native_only
+PASS  scrape: ours_text
+PASS  the ordinary endpoint sends the expected 21 series  (21)
+PASS  same series and values from our endpoint, native off
+PASS  same series and values from our endpoint, native on
+PASS  native histogram arrives through our endpoint
+PASS  native histogram can't arrive through the ordinary one
+PASS  without always_scrape_classic_histograms, only the switched histogram loses its old buckets  (6 series lost)
+PASS  its p99 is within 5% of the true 1.98  (1.979)
+PASS  one warning, for the scrape that can't carry native histograms  (native histograms: Prometheus asked for text, which can only carry ordinary buckets. Set 'scrape_native_histograms: true' for this job in prometheus.yml.)
+
+RESULT: all checks passed
+
+#### tests/run_deep_checks.sh
+== Threads, with the race detector on
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 29802 snapshots checked
+
+== Go comparison, with memory and undefined-behaviour checks on
+empty histogram             39 cases, 0 different
+special value              780 cases, 0 different
+on or beside a limit    502866 cases, 0 different
+random stream             4000 cases, 0 different
+streams where buckets were merged: 2182
+RESULT: no differences from the Go client
+
+== Broken on purpose: calculated_limits
+on or beside a limit    502866 cases, 90468 different
+caught
+
+== Broken on purpose: limit_goes_up
+special value              780 cases, 128 different
+on or beside a limit    502866 cases, 154404 different
+random stream             4000 cases, 878 different
+caught
+
+== Broken on purpose: skips_merge_near_zero
+random stream             4000 cases, 12 different
+caught
+
+== Broken on purpose: bucket limits sent with 17 digits
+FAIL  same series and values from our endpoint, native on
+FAIL  without always_scrape_classic_histograms, only the switched histogram loses its old buckets  (8 series lost)
+caught
+
+== Beside prometheus-cpp, with memory and undefined-behaviour checks on
+RESULT: all checks passed
+
+== Add-on: recording, adding and scraping at once, with the race detector on
+PASS: 80000 of 80000 recorded while scraping
+
+== Broken on purpose: a scrape doesn't take the lock
+SUMMARY: ThreadSanitizer: SEGV
+caught
+
+RESULT: all deep checks passed

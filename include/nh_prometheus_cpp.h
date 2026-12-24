@@ -1,0 +1,184 @@
+// Adds native histograms to a service that already uses prometheus-cpp. Needs only prometheus-cpp's core library.
+//
+//   nh::HistogramFamily latency("request_seconds", "Request latency.");
+//   nh::Histogram& h = latency.Add({{"path", "/"}}, {0.001, 0.01, 0.1, 1});  // keep this reference
+//   h.Observe(0.0042);
+//
+//   nh::Response r = nh::Scrape(accept_header, {registry.get(), &latency});  // in your /metrics handler
+#pragma once
+#include <prometheus/check_names.h>
+#include <prometheus/collectable.h>
+#include <prometheus/labels.h>
+#include <prometheus/metric_family.h>
+#include <prometheus/text_serializer.h>
+
+#include <atomic>
+#include <iostream>
+#include <locale>
+#include <memory>
+#include <sstream>
+
+#include "native_histogram.h"
+
+namespace nh {
+
+// Histograms that share a name. To prometheus-cpp it looks like any other collectable with ordinary buckets.
+class HistogramFamily : public prometheus::Collectable {
+public:
+    HistogramFamily(std::string name, std::string help, Options options = {})
+        : name_(std::move(name)), help_(std::move(help)), options_(options) {
+        if (!prometheus::CheckMetricName(name_)) throw std::invalid_argument("invalid metric name: " + name_);
+    }
+
+    // Same labels, same histogram. The reference stays valid as long as the family does.
+    // classic_bounds: the ordinary bucket limits your dashboards use today. Leave it empty if there are none.
+    Histogram& Add(const prometheus::Labels& labels, std::vector<double> classic_bounds = {}) {
+        for (const auto& [name, value] : labels)
+            if (!prometheus::CheckMetricName(name) || name.find(':') != std::string::npos || name == "le" || name.rfind("__", 0) == 0)
+                throw std::invalid_argument("invalid label name: " + name);  // one bad name would fail the whole scrape
+        std::lock_guard<std::mutex> lock(mutex_);
+        auto& histogram = histograms_[labels];
+        if (!histogram) {
+            try { histogram = std::make_unique<Histogram>(options_, std::move(classic_bounds)); }
+            catch (...) { histograms_.erase(labels); throw; }
+        }
+        return *histogram;
+    }
+
+    // Ordinary buckets only. This is what a text scrape gets.
+    std::vector<prometheus::MetricFamily> Collect() const override {
+        prometheus::MetricFamily family;
+        family.name = name_;
+        family.help = help_;
+        family.type = prometheus::MetricType::Histogram;
+        for (const auto& [labels, s] : Snapshots()) {
+            prometheus::ClientMetric metric;
+            for (const auto& [name, value] : labels) metric.label.push_back({name, value});
+            metric.histogram.sample_count = s.count;
+            metric.histogram.sample_sum = s.sum;
+            std::uint64_t cumulative = 0;
+            for (std::size_t i = 0; i < s.classic_bounds.size(); ++i)
+                metric.histogram.bucket.push_back({cumulative += s.classic_counts[i], s.classic_bounds[i]});
+            family.metric.push_back(std::move(metric));
+        }
+        return {std::move(family)};
+    }
+
+    // Native and ordinary buckets, in Prometheus's binary format.
+    void AppendNative(std::string& out) const;
+
+private:
+    std::vector<std::pair<Labels, Snapshot>> Snapshots() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        std::vector<std::pair<Labels, Snapshot>> all;
+        for (const auto& [labels, h] : histograms_) all.emplace_back(Labels(labels.begin(), labels.end()), h->Collect());
+        return all;
+    }
+
+    const std::string name_, help_;
+    const Options options_;
+    mutable std::mutex mutex_;  // guards the map, not the recording of values
+    std::map<prometheus::Labels, std::unique_ptr<Histogram>> histograms_;
+};
+
+namespace detail {
+// prometheus-cpp prints numbers in its text format with 16 digits. Bucket limits and quantiles become labels,
+// so sending all 17 here would rename a limit like 0.1 * 3 and cut its history in two.
+inline double as_in_text(double v) {
+    if (!std::isfinite(v)) return v;
+    std::stringstream s;
+    s.imbue(std::locale::classic());
+    s.precision(std::numeric_limits<double>::max_digits10 - 1);
+    s << v;
+    s >> v;
+    return v;
+}
+
+// Any prometheus-cpp metric family in the binary format, unchanged in meaning.
+inline void append_family(std::string& out, const prometheus::MetricFamily& f) {
+    using Type = prometheus::MetricType;
+    int type = 3;  // UNTYPED
+    std::string name = f.name;
+    switch (f.type) {
+        case Type::Counter: type = 0; break;
+        case Type::Gauge: type = 1; break;
+        case Type::Summary: type = 2; break;
+        case Type::Histogram: type = 4; break;
+        case Type::Untyped: break;
+        default: type = 1; name += "_info";  // MetricType::Info, which older versions don't have. Text does the same
+    }
+    std::string family = family_header(name, f.help, type);
+    for (const auto& m : f.metric) {
+        std::string metric, value;
+        for (const auto& l : m.label) label(metric, l.name, l.value);
+        int field = 5;
+        switch (type) {
+            case 0: field = 3; real(value, 1, m.counter.value); break;
+            case 1:
+                field = 2;
+                real(value, 1, f.type == Type::Gauge ? m.gauge.value : 1);  // an info metric is always 1
+                break;
+            case 2:
+                field = 4;
+                number(value, 1, m.summary.sample_count);
+                real(value, 2, m.summary.sample_sum);
+                for (const auto& q : m.summary.quantile) {
+                    std::string quantile;
+                    real(quantile, 1, as_in_text(q.quantile));
+                    real(quantile, 2, q.value);
+                    bytes(value, 3, quantile);
+                }
+                break;
+            case 4:
+                field = 7;
+                number(value, 1, m.histogram.sample_count);
+                real(value, 2, m.histogram.sample_sum);
+                for (const auto& b : m.histogram.bucket) classic_bucket(value, b.cumulative_count, as_in_text(b.upper_bound));
+                break;
+            default: real(value, 1, m.untyped.value);
+        }
+        bytes(metric, field, value);
+        if (m.timestamp_ms) number(metric, 6, static_cast<std::uint64_t>(m.timestamp_ms));
+        bytes(family, 4, metric);
+    }
+    finish_family(out, family);
+}
+}  // namespace detail
+
+inline void HistogramFamily::AppendNative(std::string& out) const {
+    auto all = Snapshots();
+    for (auto& [labels, s] : all)
+        for (double& bound : s.classic_bounds) bound = detail::as_in_text(bound);
+    append_family(out, name_, help_, all);
+}
+
+struct Response { std::string content_type, body; };
+
+// The answer to one scrape: binary with native histograms if the client prefers that, readable text if not.
+// accept: the request's Accept header. sources: registries and histogram families. None may be null.
+inline Response Scrape(const std::string& accept, const std::vector<const prometheus::Collectable*>& sources) {
+    // Prometheus lists the formats it accepts from most to least wanted.
+    const auto binary = accept.find("application/vnd.google.protobuf"), text = accept.find("text/plain");
+    if (binary < text && accept.find("encoding=delimited", binary) != std::string::npos) {
+        Response r{kContentType, {}};
+        for (const auto* source : sources) {
+            if (const auto* native = dynamic_cast<const HistogramFamily*>(source)) native->AppendNative(r.body);
+            else for (const auto& family : source->Collect()) detail::append_family(r.body, family);
+        }
+        return r;
+    }
+    std::vector<prometheus::MetricFamily> families;
+    bool have_native = false;
+    for (const auto* source : sources) {
+        have_native = have_native || dynamic_cast<const HistogramFamily*>(source);
+        for (auto& family : source->Collect()) families.push_back(std::move(family));
+    }
+    // Only Prometheus-like clients name this version. A browser or curl shouldn't cause a warning.
+    static std::atomic<bool> warned{false};
+    if (have_native && accept.find("version=0.0.4") != std::string::npos && !warned.exchange(true))
+        std::cerr << "native histograms: Prometheus asked for text, which can only carry ordinary buckets. "
+                     "Set 'scrape_native_histograms: true' for this job in prometheus.yml.\n";
+    return {"text/plain; version=0.0.4; charset=utf-8", prometheus::TextSerializer().Serialize(families)};
+}
+
+}  // namespace nh

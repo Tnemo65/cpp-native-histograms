@@ -1,0 +1,56 @@
+Part 1: nothing lost
+PASS  scrape: both
+PASS  scrape: original
+PASS  scrape: text
+PASS  the original sends its histograms  (57 series)
+PASS  switched app, native off: same series
+PASS  switched app, native on: same series, plus native
+PASS  native histogram arrives
+
+Part 2: 6000 logins per case. The app was built for no particular speed, so six are tried.
+
+p99 in ms          true           native     its 4 buckets      18 doubling  18 + free setting
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 1 ms: every login was recorded
+median 1 ms         5.4      5.4 (  -0%)       9.9 ( +83%)      5.6 ( +13%)        5.6 ( +13%)
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 3 ms: every login was recorded
+median 3 ms         8.1      8.1 (  +0%)       9.9 ( +22%)     11.4 ( +40%)       11.4 ( +40%)
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 5 ms: every login was recorded
+median 5 ms        13.2     13.2 (  +1%)      84.6 (+543%)     13.8 (  +5%)       13.8 (  +5%)
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 7.5 ms: every login was recorded
+median 7.5 ms      19.7     19.9 (  +1%)      97.1 (+393%)     24.7 ( +26%)       24.7 ( +26%)
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 20 ms: every login was recorded
+median 20 ms       50.4     51.0 (  +1%)      99.1 ( +96%)     51.1 (  +2%)       51.1 (  +2%)
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 30 ms: every login was recorded
+median 30 ms       75.9     77.0 (  +1%)      99.3 ( +31%)     97.7 ( +30%)       97.7 ( +30%)
+
+native              error from -0% to +1%
+its 4 buckets       error from +22% to +543%
+18 doubling         error from +2% to +40%
+18 + free setting   error from +2% to +40%
+
+PASS  median 1 ms: native p99 within 5% of the truth  (-0.2%)
+PASS  median 3 ms: native p99 within 5% of the truth  (+0.2%)
+PASS  median 5 ms: native p99 within 5% of the truth  (+0.6%)
+PASS  median 7.5 ms: native p99 within 5% of the truth  (+1.2%)
+PASS  median 20 ms: native p99 within 5% of the truth  (+1.1%)
+PASS  median 30 ms: native p99 within 5% of the truth  (+1.5%)
+
+RESULT: all checks passed

@@ -1,0 +1,170 @@
+diff --git a/common/prometheus.cc b/common/prometheus.cc
+index 470dcec..c9eba3d 100644
+--- a/common/prometheus.cc
++++ b/common/prometheus.cc
+@@ -61,7 +61,7 @@ void PrometheusMetrics::addDNSResolverMetric(const std::string& name)
+ {
+   Counter* c = &(dns_query_family->Add({{"resolver", name}}));
+   dns_query_metrics.insert(std::make_pair(name, c));
+-  Histogram* h = &(dns_query_latency_family->Add({{"resolver", name}}, d_bb));
++  nh::Histogram* h = &(dns_query_latency_family->Add({{"resolver", name}}, d_bb));
+   dns_query_latency_metrics.insert(std::make_pair(name, h));
+ }
+ 
+@@ -207,10 +207,10 @@ void setPrometheusWebhookQueueSize(int value)
+   }
+ }
+ 
+-std::string serializePrometheusMetrics()
++nh::Response serializePrometheusMetrics(const std::string& accept)
+ {
+   if (prom_metrics)
+-    return prom_metrics->serialize();
++    return prom_metrics->serialize(accept);
+   else
+-    return std::string("Prometheus Metrics not initialized");
++    return {"text/plain", "Prometheus Metrics not initialized"};
+ }
+diff --git a/common/prometheus.hh b/common/prometheus.hh
+index 6111b4b..6c6b48f 100644
+--- a/common/prometheus.hh
++++ b/common/prometheus.hh
+@@ -27,7 +27,7 @@
+ #include "prometheus/text_serializer.h"
+ #include "prometheus/counter.h"
+ #include "prometheus/gauge.h"
+-#include "prometheus/histogram.h"
++#include "nh_prometheus_cpp.h"
+ #include "wforce_ns.hh"
+ #include "wforce_exception.hh"
+ #include <string>
+@@ -45,16 +45,10 @@ public:
+         .Register(*d_registry)
+         .Add({{"version", VERSION}})
+         .Set(1);
+-      auto& wqd_family = BuildHistogram()
+-        .Name(d_prefix+"_worker_queue_duration_seconds")
+-        .Help("How many seconds do worker threads have to wait to run?")
+-        .Register(*d_registry);
+-      worker_queue_duration = &(wqd_family.Add({}, d_bb));
+-      auto& wrd_family = BuildHistogram()
+-        .Name(d_prefix+"_worker_response_duration_seconds")
+-        .Help("How many seconds do worker threads take to run?")
+-        .Register(*d_registry);
+-      worker_response_duration = &(wrd_family.Add({}, d_bb));
++      wqd_family = std::make_unique<nh::HistogramFamily>(d_prefix+"_worker_queue_duration_seconds", "How many seconds do worker threads have to wait to run?");
++      worker_queue_duration = &(wqd_family->Add({}, d_bb));
++      wrd_family = std::make_unique<nh::HistogramFamily>(d_prefix+"_worker_response_duration_seconds", "How many seconds do worker threads take to run?");
++      worker_response_duration = &(wrd_family->Add({}, d_bb));
+       auto& active_conn_family = BuildGauge()
+         .Name(d_prefix+"_active_http_connections")
+         .Help("How many active connections to the REST API?")
+@@ -82,10 +76,7 @@ public:
+                            .Name(d_prefix+"_dns_queries_total")
+                            .Help("How many DNS queries were performed?")
+                            .Register(*d_registry));
+-      dns_query_latency_family = &(BuildHistogram()
+-                                   .Name(d_prefix+"_dns_query_response_seconds")
+-                                   .Help("How long do DNS queries take?")
+-                                   .Register(*d_registry));
++      dns_query_latency_family = std::make_unique<nh::HistogramFamily>(d_prefix+"_dns_query_response_seconds", "How long do DNS queries take?");
+       webhook_family =  &(BuildCounter()
+                            .Name(d_prefix+"_webhook_events_total")
+                            .Help("How many webhook events occurred?")
+@@ -139,14 +130,16 @@ public:
+     webhook_queue_size->Set(value);
+   }
+ 
+-  virtual std::string serialize()
++  virtual nh::Response serialize(const std::string& accept)
+   {
+-    return d_textSerializer.Serialize(d_registry->Collect());
++    return nh::Scrape(accept, {d_registry.get(), wqd_family.get(), wrd_family.get(), dns_query_latency_family.get()});
+   }
+ 
+ private:
+-  Histogram* worker_queue_duration;
+-  Histogram* worker_response_duration;
++  std::unique_ptr<nh::HistogramFamily> wqd_family;
++  std::unique_ptr<nh::HistogramFamily> wrd_family;
++  nh::Histogram* worker_queue_duration;
++  nh::Histogram* worker_response_duration;
+   Gauge* active_connections;
+   Gauge* web_queue_size;
+   Gauge* webhook_queue_size;
+@@ -156,16 +149,15 @@ private:
+   std::map<std::string, Counter*> custom_metrics;
+   Family<Counter>* dns_query_family;
+   std::map<std::string, Counter*> dns_query_metrics;
+-  Family<Histogram>* dns_query_latency_family;
+-  std::map<std::string, Histogram*> dns_query_latency_metrics;
++  std::unique_ptr<nh::HistogramFamily> dns_query_latency_family;
++  std::map<std::string, nh::Histogram*> dns_query_latency_metrics;
+   Family<Counter>* webhook_family;
+   std::map<std::string, Counter*> webhook_metrics;
+   Family<Counter>* custom_webhook_family;
+   std::map<std::string, Counter*> custom_webhook_metrics;
+ protected:
+-  prometheus::TextSerializer d_textSerializer;
+   std::unique_ptr<prometheus::Registry> d_registry;
+-  Histogram::BucketBoundaries d_bb;
++  std::vector<double> d_bb;
+   std::string d_prefix;
+ };
+ 
+@@ -191,4 +183,4 @@ void incPrometheusWebhookMetric(unsigned int id, bool success, bool custom);
+ void setPrometheusWebQueueSize(int value);
+ void setPrometheusWebhookQueueSize(int value);
+ 
+-std::string serializePrometheusMetrics();
++nh::Response serializePrometheusMetrics(const std::string& accept);
+diff --git a/common/wforce-webserver.hh b/common/wforce-webserver.hh
+index 92a1c26..8cd2197 100644
+--- a/common/wforce-webserver.hh
++++ b/common/wforce-webserver.hh
+@@ -192,8 +192,9 @@ public:
+                                       [](const drogon::HttpRequestPtr& req,
+                                          std::function<void(const drogon::HttpResponsePtr&)>&& callback) {
+                                         auto res = drogon::HttpResponse::newHttpResponse();
+-                                        res->setBody(serializePrometheusMetrics());
+-                                        res->setContentTypeCode(drogon::CT_TEXT_PLAIN);
++                                        auto metrics = serializePrometheusMetrics(req->getHeader("accept"));
++                                        res->setBody(std::move(metrics.body));
++                                        res->setContentTypeCodeAndCustomString(drogon::CT_CUSTOM, metrics.content_type);
+                                         res->setStatusCode(drogon::k200OK);
+                                         callback(res);
+                                       },
+@@ -204,8 +205,9 @@ public:
+                                       [](const drogon::HttpRequestPtr& req,
+                                          std::function<void(const drogon::HttpResponsePtr&)>&& callback) {
+                                         auto res = drogon::HttpResponse::newHttpResponse();
+-                                        res->setBody(serializePrometheusMetrics());
+-                                        res->setContentTypeCode(drogon::CT_TEXT_PLAIN);
++                                        auto metrics = serializePrometheusMetrics(req->getHeader("accept"));
++                                        res->setBody(std::move(metrics.body));
++                                        res->setContentTypeCodeAndCustomString(drogon::CT_CUSTOM, metrics.content_type);
+                                         res->setStatusCode(drogon::k200OK);
+                                         callback(res);
+                                       },
+diff --git a/wforce/wforce-prometheus.hh b/wforce/wforce-prometheus.hh
+index 9dfab2a..dfb0f5e 100644
+--- a/wforce/wforce-prometheus.hh
++++ b/wforce/wforce-prometheus.hh
+@@ -148,7 +148,7 @@ public:
+ 
+   void setReplicationSendQueueRetrieveFunc(const std::string& name, const std::function<int()>& func);
+ 
+-  std::string serialize() override
++  nh::Response serialize(const std::string& accept) override
+   {
+     // We want to retrieve the value of the worker thread queue only when metrics
+     // are asked for. The promethus-cpp library doesn't allow this itself
+@@ -161,7 +161,7 @@ public:
+     // We need to lock the mutex to prevent any of the dynamic replication-related
+     // prometheus metrics changing while we serialize
+     std::lock_guard<std::mutex> lock(repl_mutx);
+-    return PrometheusMetrics::serialize();
++    return PrometheusMetrics::serialize(accept);
+   }
+ protected:
+   void removeReplicationSiblingNoLock(const std::string& name);

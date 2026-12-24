@@ -8,7 +8,7 @@ build=${BUILD:-$HOME/build}
 prometheus=${PROMETHEUS:-/opt/prometheus/prometheus}
 cmake -S . -B "$build" > /dev/null
 cmake --build "$build" > "$build/build.log" 2>&1 || { cat "$build/build.log"; exit 1; }
-(cd tests/compare_go && GOTOOLCHAIN=local go build -o "$build/compare_go" .)
+(cd tests/compare_go && GOTOOLCHAIN=local go build -buildvcs=false -o "$build/compare_go" .)
 echo "== 1. Threads: nothing lost, every snapshot adds up"
 "$build/threads_test"
 echo; echo "== 2. Same values through our code and the official Go client"
@@ -18,4 +18,5 @@ echo; echo "== 3. The published bucket numbers"
 echo; echo "== 4. A real Prometheus server"
 python3 tests/check_prometheus.py "$build/demo_server" "$prometheus"
 echo; echo "== 5. Beside prometheus-cpp"
+"$build/labels_test"
 python3 tests/check_beside.py "$build/beside_server" "$prometheus"

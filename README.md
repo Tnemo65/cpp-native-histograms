@@ -51,6 +51,8 @@ If the first line is missing, the library prints one warning.
 - **Three metrics disappear with `nh::Exposer`:** `exposer_transferred_bytes_total`, `exposer_scrapes_total` and `exposer_request_latencies`, which prometheus-cpp adds about itself. It also has no gzip or password support. `nh::Scrape` isn't affected.
 - **Don't use the same metric name twice,** once in the registry and once here.
 - **The old buckets need the second setting.** With only the first one, Prometheus drops them for these histograms.
+- **`Add` throws `std::invalid_argument`** if a label or its value isn't valid, for example text that isn't UTF-8. One of those would make Prometheus reject the whole scrape. Metrics from your prometheus-cpp registry aren't checked.
+- **Don't put free text from users in labels.** Every new value makes a new histogram, and none are ever removed.
 - **NaN values** are counted, but go into no bucket. prometheus-cpp puts them in the first one.
 - Tested only with g++ 13 on 64-bit Linux, with prometheus-cpp 1.0.2 and its newest code (2026-09-26) and Prometheus 3.17.0.
 

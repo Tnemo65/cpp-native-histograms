@@ -1,5 +1,5 @@
 == 1. Threads: nothing lost, every snapshot adds up
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 8595 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 3122 snapshots checked
 
 == 2. Same values through our code and the official Go client
 empty histogram             39 cases, 0 different
@@ -31,6 +31,7 @@ series stored for the three cases, classic: 42
 RESULT: all checks passed
 
 == 5. Beside prometheus-cpp
+PASS: 11 good and 16 bad texts, 0 handled wrongly
 PASS  servers start
 PASS  a browser or curl gets readable text
 PASS  scrape: before
@@ -51,7 +52,7 @@ RESULT: all checks passed
 
 #### tests/run_deep_checks.sh
 == Threads, with the race detector on
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 29802 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 94199 snapshots checked
 
 == Go comparison, with memory and undefined-behaviour checks on
 empty histogram             39 cases, 0 different

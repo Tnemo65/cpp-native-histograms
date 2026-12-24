@@ -22,20 +22,42 @@
 
 namespace nh {
 
+namespace detail {
+inline bool valid_utf8(const std::string& s) {
+    for (std::size_t i = 0; i < s.size();) {
+        const auto at = [&](std::size_t k) { return i + k < s.size() ? static_cast<unsigned char>(s[i + k]) : 0; };
+        const int first = at(0), second = at(1);
+        const std::size_t length = first < 0x80 ? 1 : first < 0xC2 ? 0 : first < 0xE0 ? 2 : first < 0xF0 ? 3 : first < 0xF5 ? 4 : 0;
+        if (length == 0) return false;
+        for (std::size_t k = 1; k < length; ++k)
+            if ((at(k) & 0xC0) != 0x80) return false;
+        if ((first == 0xE0 && second < 0xA0) || (first == 0xF0 && second < 0x90)) return false;  // longer than needed
+        if ((first == 0xED && second > 0x9F) || (first == 0xF4 && second > 0x8F)) return false;  // surrogate, or too large
+        i += length;
+    }
+    return true;
+}
+}  // namespace detail
+
 // Histograms that share a name. To prometheus-cpp it looks like any other collectable with ordinary buckets.
 class HistogramFamily : public prometheus::Collectable {
 public:
     HistogramFamily(std::string name, std::string help, Options options = {})
         : name_(std::move(name)), help_(std::move(help)), options_(options) {
         if (!prometheus::CheckMetricName(name_)) throw std::invalid_argument("invalid metric name: " + name_);
+        if (!detail::valid_utf8(help_)) throw std::invalid_argument("help text isn't valid UTF-8: " + name_);
     }
 
     // Same labels, same histogram. The reference stays valid as long as the family does.
+    // Throws std::invalid_argument for a label Prometheus would refuse, because one of those fails the whole scrape.
+    // Every new set of labels is kept forever, so don't use text that users can choose freely.
     // classic_bounds: the ordinary bucket limits your dashboards use today. Leave it empty if there are none.
     Histogram& Add(const prometheus::Labels& labels, std::vector<double> classic_bounds = {}) {
-        for (const auto& [name, value] : labels)
+        for (const auto& [name, value] : labels) {
             if (!prometheus::CheckMetricName(name) || name.find(':') != std::string::npos || name == "le" || name.rfind("__", 0) == 0)
-                throw std::invalid_argument("invalid label name: " + name);  // one bad name would fail the whole scrape
+                throw std::invalid_argument("invalid label name: " + name);
+            if (!detail::valid_utf8(value)) throw std::invalid_argument("value isn't valid UTF-8, label: " + name);
+        }
         std::lock_guard<std::mutex> lock(mutex_);
         auto& histogram = histograms_[labels];
         if (!histogram) {

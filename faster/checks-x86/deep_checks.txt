@@ -51,7 +51,6 @@ caught
 == Broken on purpose: mixes_resolutions
 FAIL  same buckets as one thread
 FAIL  added up exactly
-FAIL  added up exactly
 caught
 
 == Broken on purpose: copies_too_eagerly
@@ -59,11 +58,11 @@ FAIL  evenly spread load makes no extra copies
 caught
 
 == Broken on purpose: lock_without_order
-SUMMARY: ThreadSanitizer: data race /tmp/tmp.aeM0T7Ke4u/lock_without_order/native_histogra
+SUMMARY: ThreadSanitizer: data race /tmp/tmp.9AeLtka3bU/lock_without_order/native_histogra
 caught
 
 == Threads, with the race detector on
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 481 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 757 snapshots checked
 
 == Go comparison, with memory and undefined-behaviour checks on
 empty histogram             39 cases, 0 different

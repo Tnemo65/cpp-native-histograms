@@ -1,110 +1,110 @@
 Times faster than prometheus-cpp: median (95% range of the median). ns = time per value, all threads together.
 
 one thread, 1 thread(s)
-  prometheus-cpp                16.7 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again          16.7 ns    1.00x  (1.00 to 1.00)
-  no recording                   0.7 ns   23.50x  (23.24 to 23.60)
-  ours 0.1                      44.6 ns    0.37x  (0.37 to 0.38)
-  ours 0.2                      12.5 ns    1.34x  (1.34 to 1.34)
-  ours 0.2 + 11 ordinary        14.0 ns    1.19x  (1.19 to 1.19)
-  variant: copies sooner        12.0 ns    1.39x  (1.38 to 1.39)
-  variant: copy by thread       11.6 ns    1.44x  (1.44 to 1.45)
-  variant: one path + 11        16.9 ns    0.99x  (0.98 to 0.99)
-  variant: one path for all     14.4 ns    1.16x  (1.15 to 1.16)
-  variant: processor by call    12.5 ns    1.34x  (1.34 to 1.34)
+  prometheus-cpp                37.2 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          37.3 ns    1.00x  (0.98 to 1.02)
+  no recording                   0.6 ns   61.17x  (59.54 to 65.35)
+  ours 0.1                      51.6 ns    0.72x  (0.70 to 0.73)
+  ours 0.2                      11.1 ns    3.35x  (3.25 to 3.41)
+  ours 0.2 + 11 ordinary        12.7 ns    2.92x  (2.85 to 2.97)
+  variant: copies sooner        11.1 ns    3.34x  (3.25 to 3.38)
+  variant: copy by thread       11.2 ns    3.34x  (3.27 to 3.38)
+  variant: one path + 11        14.7 ns    2.53x  (2.46 to 2.55)
+  variant: one path for all     12.4 ns    3.00x  (2.92 to 3.03)
+  variant: processor by call    11.1 ns    3.35x  (3.28 to 3.40)
 one busy, 4 thread(s)
-  prometheus-cpp               117.2 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again         116.3 ns    1.00x  (0.98 to 1.02)
-  no recording                   0.4 ns  328.52x  (323.25 to 331.97)
-  ours 0.1                     242.0 ns    0.48x  (0.47 to 0.49)
-  ours 0.2                       4.8 ns   24.42x  (23.99 to 24.77)  extra copies in 1 to 1 of 1000
-  ours 0.2 + 11 ordinary         5.7 ns   20.41x  (20.07 to 20.63)  extra copies in 1 to 1 of 1000
-  variant: copies sooner         4.8 ns   24.48x  (23.85 to 24.62)  extra copies in 1 to 1 of 1000
-  variant: copy by thread        4.6 ns   25.41x  (24.80 to 25.65)  extra copies in 1 to 1 of 1000
-  variant: one path + 11         8.1 ns   14.21x  (14.09 to 14.44)  extra copies in 1 to 1 of 1000
-  variant: one path for all      6.6 ns   17.40x  (17.12 to 17.75)  extra copies in 1 to 1 of 1000
-  variant: processor by call     5.3 ns   21.80x  (21.37 to 22.10)  extra copies in 1 to 1 of 1000
+  prometheus-cpp               146.5 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         145.7 ns    1.01x  (0.99 to 1.03)
+  no recording                   0.3 ns  525.12x  (506.49 to 549.00)
+  ours 0.1                     249.1 ns    0.59x  (0.57 to 0.60)
+  ours 0.2                       4.9 ns   29.93x  (29.45 to 30.42)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         6.0 ns   24.41x  (24.06 to 25.00)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         4.9 ns   29.64x  (29.48 to 30.27)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        5.2 ns   28.16x  (27.54 to 28.22)  extra copies in 1 to 1 of 1000
+  variant: one path + 11         7.4 ns   19.79x  (19.35 to 20.26)  extra copies in 1 to 1 of 1000
+  variant: one path for all      6.3 ns   23.45x  (22.94 to 23.65)  extra copies in 1 to 1 of 1000
+  variant: processor by call     5.4 ns   27.12x  (26.46 to 27.47)  extra copies in 1 to 1 of 1000
 one busy, 8 thread(s)
-  prometheus-cpp               131.8 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again         129.0 ns    1.02x  (1.00 to 1.06)
-  no recording                   0.4 ns  370.77x  (362.83 to 378.12)
-  ours 0.1                     280.0 ns    0.47x  (0.46 to 0.48)
-  ours 0.2                       4.8 ns   27.38x  (26.49 to 28.04)  extra copies in 1 to 1 of 1000
-  ours 0.2 + 11 ordinary         5.7 ns   23.09x  (22.09 to 23.89)  extra copies in 1 to 1 of 1000
-  variant: copies sooner         4.9 ns   26.75x  (26.23 to 27.41)  extra copies in 1 to 1 of 1000
-  variant: copy by thread        7.3 ns   18.62x  (17.09 to 20.33)  extra copies in 1 to 1 of 1000
-  variant: one path + 11         8.2 ns   16.12x  (15.82 to 16.73)  extra copies in 1 to 1 of 1000
-  variant: one path for all      6.6 ns   19.84x  (19.03 to 20.47)  extra copies in 1 to 1 of 1000
-  variant: processor by call     5.4 ns   24.37x  (23.82 to 25.07)  extra copies in 1 to 1 of 1000
+  prometheus-cpp               201.3 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         201.5 ns    1.00x  (0.97 to 1.02)
+  no recording                   0.3 ns  728.91x  (686.73 to 777.35)
+  ours 0.1                     378.5 ns    0.53x  (0.52 to 0.56)
+  ours 0.2                       5.0 ns   40.75x  (38.44 to 42.28)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         6.1 ns   33.12x  (31.99 to 34.73)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         5.0 ns   40.42x  (38.70 to 41.59)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        9.0 ns   22.27x  (20.29 to 25.30)  extra copies in 1 to 1 of 1000
+  variant: one path + 11         7.5 ns   27.02x  (26.17 to 28.13)  extra copies in 1 to 1 of 1000
+  variant: one path for all      6.3 ns   31.68x  (31.02 to 33.24)  extra copies in 1 to 1 of 1000
+  variant: processor by call     5.5 ns   36.89x  (35.33 to 38.19)  extra copies in 1 to 1 of 1000
 one busy, 20 thread(s)
-  prometheus-cpp               138.5 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again         139.5 ns    0.99x  (0.94 to 1.04)
-  no recording                   0.4 ns  388.90x  (377.01 to 406.02)
-  ours 0.1                     296.1 ns    0.47x  (0.46 to 0.48)
-  ours 0.2                       4.8 ns   28.77x  (27.97 to 29.15)  extra copies in 1 to 1 of 1000
-  ours 0.2 + 11 ordinary         5.8 ns   23.78x  (23.07 to 24.79)  extra copies in 1 to 1 of 1000
-  variant: copies sooner         4.8 ns   28.40x  (27.77 to 29.18)  extra copies in 1 to 1 of 1000
-  variant: copy by thread        8.2 ns   16.60x  (15.46 to 17.81)  extra copies in 1 to 1 of 1000
-  variant: one path + 11         8.3 ns   16.78x  (16.25 to 17.51)  extra copies in 1 to 1 of 1000
-  variant: one path for all      6.7 ns   20.44x  (19.93 to 21.16)  extra copies in 1 to 1 of 1000
-  variant: processor by call     5.4 ns   25.64x  (24.59 to 26.61)  extra copies in 1 to 1 of 1000
+  prometheus-cpp               225.9 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         226.7 ns    1.00x  (0.94 to 1.04)
+  no recording                   0.3 ns  841.69x  (762.42 to 875.26)
+  ours 0.1                     427.6 ns    0.52x  (0.50 to 0.53)
+  ours 0.2                       5.0 ns   44.92x  (42.73 to 45.84)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         6.1 ns   36.70x  (35.28 to 37.63)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         5.0 ns   43.90x  (42.29 to 45.34)  extra copies in 1 to 1 of 1000
+  variant: copy by thread       10.9 ns   19.96x  (17.65 to 21.26)  extra copies in 1 to 1 of 1000
+  variant: one path + 11         7.5 ns   29.29x  (28.06 to 30.40)  extra copies in 1 to 1 of 1000
+  variant: one path for all      6.3 ns   34.90x  (33.36 to 36.42)  extra copies in 1 to 1 of 1000
+  variant: processor by call     5.5 ns   40.97x  (38.63 to 41.55)  extra copies in 1 to 1 of 1000
 5% busy, 4 thread(s)
-  prometheus-cpp                26.6 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again          27.2 ns    0.98x  (0.96 to 1.01)
-  no recording                   0.4 ns   74.83x  (72.10 to 75.69)
-  ours 0.1                      50.5 ns    0.53x  (0.50 to 0.53)
-  ours 0.2                       6.4 ns    4.13x  (4.02 to 4.21)  extra copies in 50 to 50 of 1000
-  ours 0.2 + 11 ordinary         8.0 ns    3.31x  (3.20 to 3.37)  extra copies in 50 to 50 of 1000
-  variant: copies sooner         6.5 ns    4.10x  (4.01 to 4.16)  extra copies in 50 to 50 of 1000
-  variant: copy by thread        6.3 ns    4.19x  (4.10 to 4.27)  extra copies in 50 to 50 of 1000
-  variant: one path + 11        10.3 ns    2.58x  (2.49 to 2.61)  extra copies in 50 to 50 of 1000
-  variant: one path for all      8.0 ns    3.31x  (3.20 to 3.35)  extra copies in 50 to 50 of 1000
-  variant: processor by call     6.7 ns    3.98x  (3.86 to 4.03)  extra copies in 50 to 50 of 1000
+  prometheus-cpp                37.8 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          37.9 ns    1.00x  (0.99 to 1.00)
+  no recording                   0.3 ns  143.77x  (136.17 to 150.84)
+  ours 0.1                      74.4 ns    0.51x  (0.51 to 0.51)
+  ours 0.2                       7.6 ns    4.99x  (4.96 to 5.01)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary        11.3 ns    3.35x  (3.30 to 3.37)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         7.6 ns    4.97x  (4.95 to 5.01)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        8.0 ns    4.70x  (4.69 to 4.73)  extra copies in 50 to 50 of 1000
+  variant: one path + 11        12.6 ns    3.03x  (2.95 to 3.06)  extra copies in 50 to 50 of 1000
+  variant: one path for all      8.7 ns    4.38x  (4.35 to 4.40)  extra copies in 50 to 50 of 1000
+  variant: processor by call     7.9 ns    4.81x  (4.78 to 4.83)  extra copies in 50 to 50 of 1000
 5% busy, 8 thread(s)
-  prometheus-cpp                26.3 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again          26.8 ns    0.97x  (0.95 to 1.00)
-  no recording                   0.4 ns   73.67x  (71.10 to 74.80)
-  ours 0.1                      50.7 ns    0.52x  (0.50 to 0.53)
-  ours 0.2                       6.5 ns    4.04x  (3.87 to 4.08)  extra copies in 50 to 50 of 1000
-  ours 0.2 + 11 ordinary         8.1 ns    3.20x  (3.14 to 3.27)  extra copies in 50 to 50 of 1000
-  variant: copies sooner         6.6 ns    4.00x  (3.91 to 4.05)  extra copies in 50 to 50 of 1000
-  variant: copy by thread        7.0 ns    3.72x  (3.57 to 3.78)  extra copies in 50 to 50 of 1000
-  variant: one path + 11        10.5 ns    2.50x  (2.43 to 2.53)  extra copies in 50 to 50 of 1000
-  variant: one path for all      8.2 ns    3.18x  (3.10 to 3.25)  extra copies in 50 to 50 of 1000
-  variant: processor by call     6.8 ns    3.86x  (3.74 to 3.89)  extra copies in 50 to 50 of 1000
+  prometheus-cpp                37.0 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          37.0 ns    1.00x  (0.99 to 1.03)
+  no recording                   0.3 ns  137.22x  (133.43 to 146.72)
+  ours 0.1                      72.2 ns    0.51x  (0.51 to 0.52)
+  ours 0.2                       7.7 ns    4.83x  (4.74 to 4.86)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary        10.8 ns    3.40x  (3.35 to 3.46)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         7.8 ns    4.78x  (4.75 to 4.86)  extra copies in 50 to 50 of 1000
+  variant: copy by thread       10.8 ns    3.47x  (3.13 to 3.78)  extra copies in 50 to 50 of 1000
+  variant: one path + 11        12.2 ns    3.08x  (2.98 to 3.17)  extra copies in 50 to 50 of 1000
+  variant: one path for all      8.8 ns    4.24x  (4.18 to 4.27)  extra copies in 50 to 50 of 1000
+  variant: processor by call     8.0 ns    4.62x  (4.58 to 4.68)  extra copies in 50 to 50 of 1000
 5% busy, 20 thread(s)
-  prometheus-cpp                26.4 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again          26.5 ns    1.00x  (0.98 to 1.02)
-  no recording                   0.4 ns   74.45x  (72.91 to 75.00)
-  ours 0.1                      52.0 ns    0.51x  (0.50 to 0.52)
-  ours 0.2                       6.8 ns    3.93x  (3.89 to 3.94)  extra copies in 50 to 50 of 1000
-  ours 0.2 + 11 ordinary         8.4 ns    3.16x  (3.13 to 3.18)  extra copies in 50 to 50 of 1000
-  variant: copies sooner         6.8 ns    3.88x  (3.80 to 3.92)  extra copies in 50 to 50 of 1000
-  variant: copy by thread        7.9 ns    3.34x  (3.22 to 3.38)  extra copies in 50 to 50 of 1000
-  variant: one path + 11        10.7 ns    2.48x  (2.42 to 2.50)  extra copies in 50 to 50 of 1000
-  variant: one path for all      8.3 ns    3.18x  (3.13 to 3.20)  extra copies in 50 to 50 of 1000
-  variant: processor by call     7.0 ns    3.76x  (3.72 to 3.79)  extra copies in 50 to 50 of 1000
+  prometheus-cpp                36.8 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          36.7 ns    1.00x  (0.99 to 1.02)
+  no recording                   0.3 ns  140.24x  (132.29 to 148.82)
+  ours 0.1                      73.5 ns    0.50x  (0.50 to 0.52)
+  ours 0.2                       7.8 ns    4.71x  (4.66 to 4.81)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary        10.7 ns    3.44x  (3.38 to 3.59)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         7.8 ns    4.76x  (4.69 to 4.81)  extra copies in 50 to 50 of 1000
+  variant: copy by thread       12.3 ns    2.97x  (2.87 to 3.19)  extra copies in 50 to 50 of 1000
+  variant: one path + 11        11.8 ns    3.16x  (3.06 to 3.21)  extra copies in 50 to 50 of 1000
+  variant: one path for all      8.9 ns    4.17x  (4.12 to 4.20)  extra copies in 50 to 50 of 1000
+  variant: processor by call     8.1 ns    4.54x  (4.53 to 4.61)  extra copies in 50 to 50 of 1000
 even, 8 thread(s)
-  prometheus-cpp                19.0 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again          18.8 ns    1.00x  (0.99 to 1.02)
-  no recording                   0.4 ns   52.87x  (52.38 to 53.36)
-  ours 0.1                      39.4 ns    0.48x  (0.47 to 0.48)
-  ours 0.2                      10.3 ns    1.85x  (1.84 to 1.87)
-  ours 0.2 + 11 ordinary        12.0 ns    1.58x  (1.57 to 1.60)
-  variant: copies sooner        10.3 ns    1.84x  (1.83 to 1.86)  extra copies in 37 to 79 of 1000
-  variant: copy by thread       10.0 ns    1.90x  (1.90 to 1.92)
-  variant: one path + 11        13.2 ns    1.43x  (1.42 to 1.46)
-  variant: one path for all     11.5 ns    1.65x  (1.64 to 1.66)
-  variant: processor by call    10.3 ns    1.85x  (1.84 to 1.87)
+  prometheus-cpp                27.3 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          27.1 ns    1.00x  (0.99 to 1.02)
+  no recording                   0.3 ns  108.59x  (96.24 to 112.72)
+  ours 0.1                      53.8 ns    0.51x  (0.50 to 0.51)
+  ours 0.2                      16.4 ns    1.65x  (1.64 to 1.68)
+  ours 0.2 + 11 ordinary        19.3 ns    1.42x  (1.40 to 1.43)
+  variant: copies sooner        16.5 ns    1.65x  (1.64 to 1.68)  extra copies in 0 to 3 of 1000
+  variant: copy by thread       16.5 ns    1.65x  (1.64 to 1.68)
+  variant: one path + 11        20.5 ns    1.33x  (1.32 to 1.35)
+  variant: one path for all     17.0 ns    1.61x  (1.59 to 1.62)
+  variant: processor by call    16.5 ns    1.65x  (1.64 to 1.66)
 even, 20 thread(s)
-  prometheus-cpp                18.9 ns    1.00x  (1.00 to 1.00)
-  prometheus-cpp again          18.8 ns    1.00x  (0.99 to 1.02)
-  no recording                   0.4 ns   52.66x  (52.49 to 53.06)
-  ours 0.1                      41.0 ns    0.46x  (0.45 to 0.46)
-  ours 0.2                      10.7 ns    1.76x  (1.73 to 1.77)
-  ours 0.2 + 11 ordinary        12.6 ns    1.50x  (1.48 to 1.50)
-  variant: copies sooner        10.8 ns    1.74x  (1.73 to 1.77)  extra copies in 28 to 84 of 1000
-  variant: copy by thread       10.5 ns    1.80x  (1.79 to 1.81)
-  variant: one path + 11        13.8 ns    1.37x  (1.36 to 1.38)
-  variant: one path for all     12.0 ns    1.56x  (1.55 to 1.57)
-  variant: processor by call    10.8 ns    1.75x  (1.74 to 1.76)
+  prometheus-cpp                27.3 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          27.2 ns    1.00x  (0.99 to 1.01)
+  no recording                   0.3 ns  107.68x  (99.16 to 109.27)
+  ours 0.1                      56.0 ns    0.49x  (0.48 to 0.49)
+  ours 0.2                      17.0 ns    1.61x  (1.59 to 1.63)
+  ours 0.2 + 11 ordinary        19.8 ns    1.38x  (1.37 to 1.39)
+  variant: copies sooner        17.0 ns    1.61x  (1.59 to 1.63)  extra copies in 0 to 3 of 1000
+  variant: copy by thread       17.0 ns    1.61x  (1.59 to 1.62)
+  variant: one path + 11        20.9 ns    1.31x  (1.29 to 1.32)
+  variant: one path for all     17.6 ns    1.55x  (1.54 to 1.58)
+  variant: processor by call    17.0 ns    1.60x  (1.59 to 1.63)

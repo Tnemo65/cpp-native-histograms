@@ -1,13 +1,6 @@
 1,000 histograms, 300 scrapes           KB sent  ms, median  ms, slowest  server CPU ms
-prometheus-cpp, as today                   66.7       19.45        21.98          19.47
-same metrics, our endpoint, text           80.3       12.14        13.13          11.93
-same metrics, our endpoint, binary         27.8        2.15         2.50           2.00
-ours, native                               43.1        2.69         3.52           2.50
-ours, native + 11 ordinary                 58.0        3.82         4.82           3.70
-
-The same with two writes, headers first
-prometheus-cpp, as today                   66.7       19.41        20.51          19.40
-same metrics, our endpoint, text           80.3       12.10        12.99          11.93
-same metrics, our endpoint, binary         27.8        2.11         2.33           1.97
-ours, native                               43.1        2.74         3.50           2.53
-ours, native + 11 ordinary                 58.0        3.78         4.77           3.63
+prometheus-cpp, as today                   66.7       16.63        19.07          16.70
+same metrics, our endpoint, text           80.3        9.29        10.29           9.27
+same metrics, our endpoint, binary         27.8        1.65         1.98           1.60
+ours, native                               43.1        1.96         2.76           1.90
+ours, native + 11 ordinary                 58.0        2.96         3.80           2.93

@@ -8,7 +8,7 @@ go: downloading github.com/prometheus/procfs v0.15.1
 go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
 go: downloading golang.org/x/sys v0.30.0
 == 1. Threads: nothing lost, every snapshot adds up
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 831 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 581 snapshots checked
 PASS  one thread never makes extra copies
 PASS  a crowded histogram gets extra copies
 PASS  every snapshot adds up

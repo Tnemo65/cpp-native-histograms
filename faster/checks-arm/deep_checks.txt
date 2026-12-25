@@ -49,13 +49,8 @@ FAIL  same ordinary buckets as one thread
 caught
 
 == Broken on purpose: mixes_resolutions
-FAIL  same buckets as one thread
+FAIL  no count ever falls between snapshots
 FAIL  added up exactly
-FAIL  added up exactly
-caught
-
-== Broken on purpose: trusts_early_bucket
-FAIL  same buckets as one thread
 caught
 
 == Broken on purpose: copies_too_eagerly
@@ -63,11 +58,11 @@ FAIL  evenly spread load makes no extra copies
 caught
 
 == Broken on purpose: lock_without_order
-SUMMARY: ThreadSanitizer: data race /tmp/tmp.rILPBIO33Z/lock_without_order/native_histogra
+SUMMARY: ThreadSanitizer: data race /tmp/tmp.8YP1tUdkji/lock_without_order/native_histogra
 caught
 
 == Threads, with the race detector on
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 580 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 978 snapshots checked
 
 == Go comparison, with memory and undefined-behaviour checks on
 empty histogram             39 cases, 0 different
@@ -89,6 +84,14 @@ caught
 
 == Broken on purpose: skips_merge_near_zero
 random stream             4000 cases, 12 different
+caught
+
+== Broken on purpose: skips_merge_when_usual
+random stream             4000 cases, 67 different
+caught
+
+== Broken on purpose: ignores_zero_range
+random stream             4000 cases, 550 different
 caught
 
 == Broken on purpose: bucket limits sent with 17 digits

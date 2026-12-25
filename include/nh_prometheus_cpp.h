@@ -92,9 +92,15 @@ public:
 
 private:
     std::vector<std::pair<Labels, Snapshot>> Snapshots() const {
-        std::lock_guard<std::mutex> lock(mutex_);
+        // Histograms are never removed or moved, so the lock is only needed to list them. Add never waits for a scrape.
+        std::vector<const std::pair<const prometheus::Labels, std::unique_ptr<Histogram>>*> list;
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            for (const auto& entry : histograms_) list.push_back(&entry);
+        }
         std::vector<std::pair<Labels, Snapshot>> all;
-        for (const auto& [labels, h] : histograms_) all.emplace_back(Labels(labels.begin(), labels.end()), h->Collect());
+        all.reserve(list.size());
+        for (const auto* entry : list) all.emplace_back(Labels(entry->first.begin(), entry->first.end()), entry->second->Collect());
         return all;
     }
 
@@ -117,6 +123,20 @@ inline double as_in_text(double v) {
     return v;
 }
 
+// The same for many numbers. Series share their limits, and converting each one again would take most of a scrape.
+class AsInText {
+public:
+    double operator()(double v) {
+        if (std::isnan(v)) return v;
+        const auto [known, is_new] = known_.try_emplace(v);
+        if (is_new) known->second = as_in_text(v);
+        return known->second;
+    }
+
+private:
+    std::map<double, double> known_;
+};
+
 // Any prometheus-cpp metric family in the binary format, unchanged in meaning.
 inline void append_family(std::string& out, const prometheus::MetricFamily& f) {
     using Type = prometheus::MetricType;
@@ -131,6 +151,7 @@ inline void append_family(std::string& out, const prometheus::MetricFamily& f) {
         default: type = 1; name += "_info";  // MetricType::Info, which older versions don't have. Text does the same
     }
     std::string family = family_header(name, f.help, type);
+    AsInText in_text;
     for (const auto& m : f.metric) {
         std::string metric, value;
         for (const auto& l : m.label) label(metric, l.name, l.value);
@@ -147,7 +168,7 @@ inline void append_family(std::string& out, const prometheus::MetricFamily& f) {
                 real(value, 2, m.summary.sample_sum);
                 for (const auto& q : m.summary.quantile) {
                     std::string quantile;
-                    real(quantile, 1, as_in_text(q.quantile));
+                    real(quantile, 1, in_text(q.quantile));
                     real(quantile, 2, q.value);
                     bytes(value, 3, quantile);
                 }
@@ -156,7 +177,7 @@ inline void append_family(std::string& out, const prometheus::MetricFamily& f) {
                 field = 7;
                 number(value, 1, m.histogram.sample_count);
                 real(value, 2, m.histogram.sample_sum);
-                for (const auto& b : m.histogram.bucket) classic_bucket(value, b.cumulative_count, as_in_text(b.upper_bound));
+                for (const auto& b : m.histogram.bucket) classic_bucket(value, b.cumulative_count, in_text(b.upper_bound));
                 break;
             default: real(value, 1, m.untyped.value);
         }
@@ -170,8 +191,9 @@ inline void append_family(std::string& out, const prometheus::MetricFamily& f) {
 
 inline void HistogramFamily::AppendNative(std::string& out) const {
     auto all = Snapshots();
+    detail::AsInText in_text;
     for (auto& [labels, s] : all)
-        for (double& bound : s.classic_bounds) bound = detail::as_in_text(bound);
+        for (double& bound : s.classic_bounds) bound = in_text(bound);
     append_family(out, name_, help_, all);
 }
 

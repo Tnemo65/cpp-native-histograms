@@ -17,9 +17,13 @@
 #include <utility>
 #include <vector>
 
+#ifdef __linux__
+#include <sched.h>
+#endif
+
 namespace nh {
 
-using Buckets = std::map<int, std::uint64_t>;  // bucket number -> count, only for buckets in use
+using Buckets = std::vector<std::pair<int, std::uint64_t>>;  // bucket number and count, in order, only for buckets in use
 using Labels = std::vector<std::pair<std::string, std::string>>;
 
 struct Options {
@@ -43,99 +47,127 @@ inline constexpr double kBounds[257] = {
 #include "nh_bounds.inc"
     1.0};
 
-// Where to start looking in kBounds, given the top 8 bits of the fraction. The answer is at most 2 steps further.
-struct Starts {
-    std::uint16_t at[256] = {};
-    constexpr Starts() {
+// The limits as whole numbers (the 52 fraction bits of each), and where to start looking for a given value.
+struct Table {
+    std::uint64_t limit[259] = {};
+    std::uint16_t start[256] = {};
+    constexpr Table() {
+        for (int i = 0; i < 257; ++i) limit[i] = static_cast<std::uint64_t>((kBounds[i] * 2 - 1) * 4503599627370496.0);  // 2^52, exact
+        limit[257] = limit[258] = limit[256];
         int k = 0;
-        for (int i = 0; i < 256; ++i) {
-            while (kBounds[k] < 0.5 + i / 512.0) ++k;
-            at[i] = static_cast<std::uint16_t>(k);
+        for (std::uint64_t i = 0; i < 256; ++i) {
+            while (limit[k] < i << 44) ++k;
+            start[i] = static_cast<std::uint16_t>(k);
         }
     }
+    // The largest number of limits between a starting point and the answer.
+    constexpr int MostSteps() const {
+        int most = 0;
+        for (std::uint64_t i = 0; i < 256; ++i) {
+            int k = start[i];
+            while (limit[k] < (i << 44 | 0xfffffffffff)) ++k;
+            if (k - start[i] > most) most = k - start[i];
+        }
+        return most;
+    }
 };
-inline constexpr Starts kStarts;
+inline constexpr Table kTable;
+static_assert(kTable.MostSteps() == 2, "finest_index takes exactly two steps");
 
 // Bucket number of |v| at schema 8, the finest. v must not be NaN.
 inline int finest_index(double v) {
-    v = std::fabs(v);
-    if (v > std::numeric_limits<double>::max()) return 1024 * 256 + 1;  // infinity: the one after the last real bucket
-    int exp = -1022;
-    if (v < std::numeric_limits<double>::min()) {  // too small to have a full set of bits
-        v *= 18014398509481984.0;                  // 2^54, exact
-        exp -= 54;
-    }
     std::uint64_t bits;
     std::memcpy(&bits, &v, 8);
-    exp += static_cast<int>(bits >> 52);  // v = fraction * 2^exp, with the fraction in [0.5, 1)
-    bits = (bits & 0xfffffffffffff) | std::uint64_t{1022} << 52;
-    double fraction;
-    std::memcpy(&fraction, &bits, 8);
-    int k = kStarts.at[bits >> 44 & 0xff];
-    while (kBounds[k] < fraction) ++k;  // first limit that is >= the fraction
-    return k + (exp - 1) * 256;
+    bits &= ~(std::uint64_t{1} << 63);  // drop the sign
+    int exp = static_cast<int>(bits >> 52) - 1022;  // |v| = fraction * 2^exp, with the fraction in [0.5, 1)
+    if (exp == 1025) return 1024 * 256 + 1;         // infinity: the one after the last real bucket
+    if (exp == -1022) {                             // too small to have a full set of bits
+        v = std::fabs(v) * 18014398509481984.0;     // 2^54, exact
+        std::memcpy(&bits, &v, 8);
+        exp = static_cast<int>(bits >> 52) - 1022 - 54;
+    }
+    bits &= 0xfffffffffffff;
+    // First limit that is >= the fraction. No branches, because a processor can't guess them for random values.
+    unsigned k = kTable.start[bits >> 44];
+    k += kTable.limit[k] < bits;
+    k += kTable.limit[k] < bits;
+    return static_cast<int>(k) + (exp - 1) * 256;
 }
 
 // The same bucket at a coarser schema: 2^by neighbours become one, so divide and round up.
 inline int coarser(int index, int by) { return (index + (1 << by) - 1) >> by; }
 
-inline Buckets coarser(const Buckets& b, int by) {
-    Buckets wider;
-    for (const auto& [i, n] : b) wider[coarser(i, by)] += n;
-    return wider;
-}
-
 // Counts per bucket. Nearby buckets, which is nearly always all of them, sit in one array.
 class Counts {
 public:
-    void Add(int index, std::uint64_t n = 1) {
+    // Returns true if the bucket was empty before.
+    bool Add(int index, std::uint64_t n = 1) {
         const std::size_t at = static_cast<std::size_t>(static_cast<std::int64_t>(index) - first_);
-        if (at < near_.size()) {
-            used_ += near_[at] == 0;
-            near_[at] += n;
-        } else {
-            AddOutside(index, n);
-        }
+        if (at >= size_) return AddOutside(index, n);
+        std::uint64_t& count = near_[at / 8].count[at % 8];
+        const bool was_empty = count == 0;
+        count += n;
+        return was_empty;
     }
-    std::size_t Used() const { return used_; }
-    void AddTo(Buckets& out, int by) const {
-        for (std::size_t k = 0; k < near_.size(); ++k)
-            if (near_[k]) out[coarser(first_ + static_cast<int>(k), by)] += near_[k];
-        for (const auto& [i, n] : far_) out[coarser(i, by)] += n;
+    template <class F> void ForEach(F f) const {  // in order, buckets in use only
+        auto far = far_ ? far_->begin() : std::map<int, std::uint64_t>::const_iterator();
+        if (far_) for (; far != far_->end() && far->first < first_; ++far) f(far->first, far->second);
+        for (std::size_t at = 0; at < size_; ++at)
+            if (const std::uint64_t n = near_[at / 8].count[at % 8]) f(first_ + static_cast<int>(at), n);
+        if (far_) for (; far != far_->end(); ++far) f(far->first, far->second);
     }
-    void Coarsen() {
-        Buckets wider;
-        AddTo(wider, 1);
-        *this = Counts();
-        for (const auto& [i, n] : wider) Add(i, n);
+    void AddTo(Counts& out, int by) const {
+        ForEach([&](int i, std::uint64_t n) { out.Add(coarser(i, by), n); });
+    }
+    void Coarsen(int by) {
+        Counts wider;
+        AddTo(wider, by);
+        *this = std::move(wider);
+    }
+    void CopyFrom(const Counts& other) {
+        first_ = other.first_;
+        size_ = other.size_;
+        near_.reset(size_ ? new Line[size_ / 8] : nullptr);
+        std::copy_n(other.near_.get(), size_ / 8, near_.get());
+        far_.reset(other.far_ ? new std::map<int, std::uint64_t>(*other.far_) : nullptr);
+    }
+    Buckets List() const {
+        Buckets all;
+        ForEach([&](int i, std::uint64_t n) { all.emplace_back(i, n); });
+        return all;
     }
 
 private:
+    // Whole cache lines, so two threads never share one through arrays that happen to be neighbours.
+    struct alignas(64) Line { std::uint64_t count[8] = {}; };
     static constexpr int kStep = 32, kMostNear = 512;
 
-    void AddOutside(int index, std::uint64_t n) {
+    bool AddOutside(int index, std::uint64_t n) {
         // Grow the array in steps of 32 to reach this bucket, unless that makes it too long.
-        const int size = static_cast<int>(near_.size());
+        const int size = static_cast<int>(size_);
         int first = size ? first_ : index - kStep / 2, last = size ? first_ + size : first + kStep;
         while (index < first && last - first <= kMostNear) first -= kStep;
         while (index >= last && last - first <= kMostNear) last += kStep;
         if (last - first <= kMostNear) {
-            std::vector<std::uint64_t> wider(static_cast<std::size_t>(last - first));
-            std::copy(near_.begin(), near_.end(), wider.begin() + (size ? first_ - first : 0));
-            near_.swap(wider);
+            std::unique_ptr<Line[]> wider(new Line[static_cast<std::size_t>(last - first) / 8]);
+            std::copy_n(near_.get(), size_ / 8, wider.get() + (size ? first_ - first : 0) / 8);
+            near_ = std::move(wider);
+            size_ = static_cast<unsigned>(last - first);
             first_ = first;
-            Add(index, n);
-        } else {
-            std::uint64_t& count = far_[index];
-            used_ += count == 0;
-            count += n;
+            return Add(index, n);
         }
+        if (!far_) far_.reset(new std::map<int, std::uint64_t>);
+        std::uint64_t& count = (*far_)[index];
+        const bool was_empty = count == 0;
+        count += n;
+        return was_empty;
     }
 
-    int first_ = 0;  // bucket number of near_[0]
-    std::size_t used_ = 0;
-    std::vector<std::uint64_t> near_;
-    Buckets far_;  // never holds a bucket that near_ covers, because near_ can't grow far enough to reach one
+    std::unique_ptr<Line[]> near_;  // counts of the buckets first_, first_ + 1, ...
+    int first_ = 0;
+    unsigned size_ = 0;  // how many buckets near_ covers
+    // The rest. Never holds a bucket that near_ covers, because near_ can't grow far enough to reach one.
+    std::unique_ptr<std::map<int, std::uint64_t>> far_;
 };
 
 // A lock held for a few nanoseconds. Threads that can't get it try another copy before they wait.
@@ -162,7 +194,10 @@ inline int bucket_index(double v, int schema) { return detail::coarser(detail::f
 class Histogram {
 public:
     // classic_bounds adds ordinary buckets beside the native ones, so existing dashboards keep working.
-    explicit Histogram(Options o = {}, std::vector<double> classic_bounds = {}) : options_(o) {
+    explicit Histogram(Options o = {}, std::vector<double> classic_bounds = {})
+        : zero_threshold_(o.zero_threshold),
+          max_buckets_(o.max_buckets ? o.max_buckets : std::numeric_limits<std::size_t>::max()),
+          schema_(o.schema) {
         if (o.schema < -4 || o.schema > 8) throw std::invalid_argument("schema must be from -4 to 8");
         if (!(o.zero_threshold >= 0)) throw std::invalid_argument("zero_threshold must be 0 or more");
         if (!classic_bounds.empty() && classic_bounds.back() == std::numeric_limits<double>::infinity())
@@ -179,12 +214,17 @@ public:
 
     // Records one value. Any thread may call it at any time.
     void Observe(double v) {
-        const int finest = std::isnan(v) ? 0 : detail::finest_index(v);
-        const auto limit = std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin();
+        const bool nan = std::isnan(v);
+        const int finest = nan ? 0 : detail::finest_index(v);
+        const std::size_t classic = classic_bounds_.empty() ? 0 : static_cast<std::size_t>(
+            std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin());
+        Copy* more = more_.load(std::memory_order_acquire);
+        Copy* copy = more ? &more[Here()] : &first_;
         bool crowded = false;
+        if (!copy->lock.Try()) copy = FindFree(copy, more, crowded);
         {
-            const Held held(*this, crowded);
-            Record(*held.copy, v, finest, static_cast<std::size_t>(limit));
+            const Release release{*copy};
+            Record(*copy, v, nan, finest, classic);
         }
         if (crowded) MakeCopies();
     }
@@ -192,19 +232,26 @@ public:
     // The total so far. Values recorded while it runs may be included or not, but each one counts fully or not at all.
     Snapshot Collect() const {
         Snapshot s;
-        s.schema = options_.schema;
-        s.zero_threshold = options_.zero_threshold;
+        s.schema = schema_;
+        s.zero_threshold = zero_threshold_;
         s.classic_bounds = classic_bounds_;
         s.classic_counts.resize(classic_bounds_.size());
-        AddTo(s, first_);
-        if (const Copy* more = more_.load(std::memory_order_acquire)) {
-            for (unsigned i = 0; i < MostCopies(); ++i) AddTo(s, more[i]);
-            while (TooMany(s.positive.size() + s.negative.size()) && s.schema > -4) {
-                --s.schema;
-                s.positive = detail::coarser(s.positive, 1);
-                s.negative = detail::coarser(s.negative, 1);
-            }
+        detail::Counts positive, negative;
+        AddTo(s, positive, negative, first_);
+        const Copy* more = more_.load(std::memory_order_acquire);
+        for (unsigned i = 0; more && i < MostCopies(); ++i) AddTo(s, positive, negative, more[i]);
+        s.positive = positive.List();
+        s.negative = negative.List();
+        while (more && s.positive.size() + s.negative.size() > max_buckets_ && s.schema > -4) {
+            --s.schema;
+            positive.Coarsen(1);
+            negative.Coarsen(1);
+            s.positive = positive.List();
+            s.negative = negative.List();
         }
+        s.count += s.zero_count;  // until now it held only the NaN values
+        for (const auto* buckets : {&s.positive, &s.negative})
+            for (const auto& [i, n] : *buckets) s.count += n;
         return s;
     }
 
@@ -212,57 +259,59 @@ public:
     std::size_t Copies() const { return more_.load(std::memory_order_acquire) ? 1 + MostCopies() : 1; }
 
 private:
-    // Two cache lines each, because processors often fetch lines in pairs.
+    // Everything an ordinary value touches is in the first 64 bytes. There is no total: a scrape adds up the buckets.
+    // Aligned to two cache lines, because processors often fetch lines in pairs.
     struct alignas(128) Copy {
         mutable detail::TinyLock lock;
         int schema = 0;
-        std::uint64_t count = 0, zero_count = 0;
         double sum = 0;
-        detail::Counts positive, negative;
-        std::vector<std::uint64_t> classic_counts;
+        detail::Counts positive;
+        std::size_t used = 0;  // buckets in use, positive and negative
+        std::uint64_t zero_count = 0;
+
+        std::unique_ptr<std::uint64_t[]> classic_counts;
+        detail::Counts negative;
+        std::uint64_t nan_count = 0;
         std::uint64_t collisions = 0, counted_from = 0;
 
         void Start(int start_schema, std::size_t classic_limits) {
             schema = start_schema;
-            classic_counts.resize(classic_limits);
+            if (classic_limits) classic_counts.reset(new std::uint64_t[classic_limits + 1]());  // the last is for larger values
         }
+        std::uint64_t Total() const {
+            std::uint64_t total = zero_count + nan_count;
+            for (const auto* counts : {&positive, &negative}) counts->ForEach([&](int, std::uint64_t n) { total += n; });
+            return total;
+        }
+    };
+    static_assert(sizeof(Copy) == 128, "keep it to two cache lines");
+
+    struct Release {
+        const Copy& copy;
+        ~Release() { copy.lock.Release(); }
     };
 
-    // Finds a copy no other thread is using and holds its lock.
-    struct Held {
-        Copy* copy;
-        Held(Histogram& h, bool& crowded) {
-            Copy* more = h.more_.load(std::memory_order_acquire);
-            unsigned& slot = Slot();
-            copy = more ? &more[slot] : &h.first_;
-            if (copy->lock.Try()) return;
-            for (int round = 0;; ++round) {
-                if (more) {
-                    for (unsigned i = 1; i <= MostCopies(); ++i) {
-                        const unsigned next = (slot + i) % MostCopies();
-                        if (more[next].lock.Try()) {
-                            slot = next;  // stay here, away from whoever was in the way
-                            copy = &more[next];
-                            return;
-                        }
-                    }
-                } else if (copy->lock.Try()) {
-                    // 64 collisions within 800 values: threads keep meeting here. With 20 threads and 1,000 evenly
-                    // used histograms, about 2 in 100 values collide, and extra copies would only waste memory.
-                    if (++copy->collisions == 64) {
-                        crowded = copy->count - copy->counted_from < 800;
-                        copy->collisions = 0;
-                        copy->counted_from = copy->count;
-                    }
-                    return;
+    // The copy this thread wanted is in use. Finds one that isn't and holds its lock.
+    Copy* FindFree(Copy* copy, Copy* more, bool& crowded) {
+        for (int round = 0;; ++round) {
+            if (more) {
+                const unsigned wanted = static_cast<unsigned>(copy - more);
+                for (unsigned i = 1; i <= MostCopies(); ++i)
+                    if (Copy& next = more[(wanted + i) % MostCopies()]; next.lock.Try()) return &next;
+            } else if (copy->lock.Try()) {
+                // 64 collisions within 800 values: threads keep meeting here. With 20 threads and 1,000 evenly
+                // used histograms, about 2 in 100 values collide, and extra copies would only waste memory.
+                if (++copy->collisions == 64) {
+                    const std::uint64_t total = copy->Total();
+                    crowded = total - copy->counted_from < 800;
+                    copy->collisions = 0;
+                    copy->counted_from = total;
                 }
-                detail::wait(round);
+                return copy;
             }
+            detail::wait(round);
         }
-        ~Held() { copy->lock.Release(); }
-        Held(const Held&) = delete;
-        Held& operator=(const Held&) = delete;
-    };
+    }
 
     // As many as the machine runs threads at once. More would only use memory.
     static unsigned MostCopies() {
@@ -270,57 +319,69 @@ private:
         return n;
     }
 
-    // The copy this thread tries first, in every histogram that has several.
-    static unsigned& Slot() {
+    // Which copy to use first. By processor, two threads can only want the same one if they take turns on it.
+    static unsigned Here() {
+#ifdef __linux__
+        if (const int cpu = sched_getcpu(); cpu >= 0) return static_cast<unsigned>(cpu) % MostCopies();
+#endif
         static std::atomic<unsigned> next{0};
-        thread_local unsigned slot = next.fetch_add(1, std::memory_order_relaxed) % MostCopies();
-        return slot;
+        thread_local const unsigned slot = next.fetch_add(1, std::memory_order_relaxed);
+        return slot % MostCopies();
     }
 
-    bool TooMany(std::size_t buckets) const { return options_.max_buckets && buckets > options_.max_buckets; }
-
-    void Record(Copy& c, double v, int finest, std::size_t classic) {
-        ++c.count;
+    void Record(Copy& c, double v, bool nan, int finest, std::size_t classic) {
         c.sum += v;
-        if (std::isnan(v)) return;  // counted, but it belongs to no bucket
-        if (classic < c.classic_counts.size()) ++c.classic_counts[classic];
-        if (std::fabs(v) <= options_.zero_threshold) ++c.zero_count;
-        else (v > 0 ? c.positive : c.negative).Add(detail::coarser(finest, 8 - c.schema));
+        if (nan) { ++c.nan_count; return; }  // counted, but it belongs to no bucket
+        if (c.classic_counts) ++c.classic_counts[classic];
+        if (std::fabs(v) <= zero_threshold_) ++c.zero_count;
+        else c.used += (v > 0 ? c.positive : c.negative).Add(detail::coarser(finest, 8 - c.schema));
         // At most one merge per call, like the Go client. If one wasn't enough, the next call continues,
         // even when its own value is near zero.
-        if (TooMany(c.positive.Used() + c.negative.Used()) && c.schema > -4) {
+        if (c.used > max_buckets_ && c.schema > -4) {
             --c.schema;
-            c.positive.Coarsen();
-            c.negative.Coarsen();
+            c.positive.Coarsen(1);
+            c.negative.Coarsen(1);
+            c.used = c.positive.List().size() + c.negative.List().size();
         }
     }
 
     void MakeCopies() {
         std::unique_ptr<Copy[]> more(new Copy[MostCopies()]);
-        for (unsigned i = 0; i < MostCopies(); ++i) more[i].Start(options_.schema, classic_bounds_.size());
+        for (unsigned i = 0; i < MostCopies(); ++i) more[i].Start(schema_, classic_bounds_.size());
         Copy* none = nullptr;
         if (more_.compare_exchange_strong(none, more.get(), std::memory_order_acq_rel)) more.release();
     }
 
-    static void AddTo(Snapshot& s, const Copy& c) {
+    static void AddTo(Snapshot& s, detail::Counts& positive, detail::Counts& negative, const Copy& c) {
+        // Only copy while holding the lock, so a scrape hardly gets in the way. The adding up comes after.
+        detail::Counts its_positive, its_negative;
+        int schema;
         for (int round = 0; !c.lock.Try(); ++round) detail::wait(round);
-        struct Release { const Copy& c; ~Release() { c.lock.Release(); } } release{c};
-        if (c.schema < s.schema) {
-            s.positive = detail::coarser(s.positive, s.schema - c.schema);
-            s.negative = detail::coarser(s.negative, s.schema - c.schema);
-            s.schema = c.schema;
+        {
+            const Release release{c};
+            schema = c.schema;
+            s.sum += c.sum;
+            s.zero_count += c.zero_count;
+            s.count += c.nan_count;
+            for (std::size_t i = 0; i < s.classic_counts.size(); ++i) s.classic_counts[i] += c.classic_counts[i];
+            its_positive.CopyFrom(c.positive);
+            its_negative.CopyFrom(c.negative);
         }
-        s.count += c.count;
-        s.sum += c.sum;
-        s.zero_count += c.zero_count;
-        for (std::size_t i = 0; i < s.classic_counts.size(); ++i) s.classic_counts[i] += c.classic_counts[i];
-        c.positive.AddTo(s.positive, c.schema - s.schema);
-        c.negative.AddTo(s.negative, c.schema - s.schema);
+        if (schema < s.schema) {
+            positive.Coarsen(s.schema - schema);
+            negative.Coarsen(s.schema - schema);
+            s.schema = schema;
+        }
+        its_positive.AddTo(positive, schema - s.schema);
+        its_negative.AddTo(negative, schema - s.schema);
     }
 
-    const Options options_;
-    std::vector<double> classic_bounds_;  // never changes after the constructor
-    std::atomic<Copy*> more_{nullptr};    // once made, copies stay until the histogram is destroyed
+    // These never change after the constructor. Only more_ does, once: copies stay until the histogram is destroyed.
+    std::vector<double> classic_bounds_;
+    const double zero_threshold_;
+    const std::size_t max_buckets_;
+    const int schema_;
+    std::atomic<Copy*> more_{nullptr};
     Copy first_;
 };
 
@@ -356,7 +417,7 @@ inline void buckets(std::string& o, int span_field, int delta_field, const Bucke
     std::int64_t previous = 0;
     int next = 0, offset = 0;
     std::uint32_t length = 0;
-    const auto add = [&](std::int64_t n) { number(deltas, delta_field, zigzag(n - previous)); previous = n; ++length; };
+    const auto add = [&](std::int64_t n) { varint(deltas, zigzag(n - previous)); previous = n; ++length; };
     const auto close = [&] {
         std::string span;
         number(span, 1, zigzag(offset));
@@ -376,7 +437,7 @@ inline void buckets(std::string& o, int span_field, int delta_field, const Bucke
         next = i + 1;
     }
     if (length) close();
-    o += deltas;
+    if (!b.empty()) bytes(o, delta_field, deltas);  // "packed": one field with all the numbers, not a field for each
 }
 }  // namespace detail
 

@@ -40,9 +40,10 @@ private:
         for (const auto& collectable : alive) sources.push_back(collectable.get());
         const char* accept = mg_get_header(connection, "Accept");
         const Response r = Scrape(accept ? accept : "", sources);
-        mg_printf(connection, "HTTP/1.1 200 OK\r\nContent-Type: %s\r\nContent-Length: %lu\r\n\r\n",
-                  r.content_type.c_str(), static_cast<unsigned long>(r.body.size()));
-        mg_write(connection, r.body.data(), r.body.size());
+        // One write. With two, the network code may hold back the end until the client confirms the start.
+        const std::string reply = "HTTP/1.1 200 OK\r\nContent-Type: " + r.content_type +
+                                  "\r\nContent-Length: " + std::to_string(r.body.size()) + "\r\n\r\n" + r.body;
+        mg_write(connection, reply.data(), reply.size());
         return true;
     }
 

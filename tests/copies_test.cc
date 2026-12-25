@@ -1,6 +1,7 @@
 // The parts of the design that only show up with several copies of the counters.
 #include <atomic>
 #include <cstdio>
+#include <map>
 #include <memory>
 #include <random>
 #include <thread>
@@ -12,6 +13,8 @@ static void ok(const char* name, bool passed) {
     std::printf("%s  %s\n", passed ? "PASS" : "FAIL", name);
     failures += !passed;
 }
+using Map = std::map<int, std::uint64_t>;
+static Map as_map(const nh::Buckets& b) { return Map(b.begin(), b.end()); }
 static std::uint64_t total(const nh::Buckets& b) {
     std::uint64_t t = 0;
     for (const auto& [i, n] : b) t += n;
@@ -47,9 +50,10 @@ int main() {
                 never_falls = never_falls && s.count >= last.count && s.zero_count >= last.zero_count && s.schema <= last.schema;
                 for (std::size_t i = 0; i < limits.size(); ++i) never_falls = never_falls && s.classic_counts[i] >= last.classic_counts[i];
                 // Each old bucket lies inside one new bucket, so the new one can't hold less than the old ones in it.
-                nh::Buckets expected;
+                Map expected;
+                const Map now = as_map(s.positive);
                 for (const auto& [i, n] : last.positive) expected[(i + (1 << (last.schema - s.schema)) - 1) >> (last.schema - s.schema)] += n;
-                for (const auto& [i, n] : expected) { const auto f = s.positive.find(i); never_falls = never_falls && f != s.positive.end() && f->second >= n; }
+                for (const auto& [i, n] : expected) { const auto f = now.find(i); never_falls = never_falls && f != now.end() && f->second >= n; }
                 last = s;
             }
         });
@@ -70,6 +74,25 @@ int main() {
         ok("same ordinary buckets as one thread", s.classic_counts == e.classic_counts);
         ok("same sum as one thread", std::fabs(s.sum - e.sum) <= 1e-9 * std::fabs(e.sum));
     }
+    for (const bool coarse_first : {true, false}) {
+        // One copy at a coarse resolution and the others at the finest, whichever comes first when they are added up.
+        nh::Histogram h({8, 0, 40}), one({8, 0, 0});
+        const auto spread = [&] { for (int i = 0; i < 1000; ++i) for (auto* x : {&h, &one}) x->Observe(std::ldexp(1.1, i % 50)); };
+        if (coarse_first) spread();
+        std::atomic<int> recorded{0};
+        run(8, [&](int) {
+            int n = 0;
+            for (int after = 0; after < 1000 && n < 5000000; ++n) { h.Observe(1.5); after += h.Copies() > 1; }
+            recorded += n;
+        });
+        for (int i = 0; i < recorded; ++i) one.Observe(1.5);
+        if (!coarse_first) spread();
+        const nh::Snapshot s = h.Collect(), fine = one.Collect();
+        Map expected;
+        for (const auto& [i, n] : fine.positive) expected[(i + (1 << (8 - s.schema)) - 1) >> (8 - s.schema)] += n;
+        ok(coarse_first ? "coarse copy first, fine ones later" : "fine copies first, a coarse one later",
+           h.Copies() > 1 && s.schema < 8 && as_map(s.positive) == expected);
+    }
     {
         // Load spread evenly over many histograms: none is crowded, so none should use more memory.
         std::vector<std::unique_ptr<nh::Histogram>> all;
@@ -89,9 +112,9 @@ int main() {
         const double values[] = {1, 1e300, 1e-300, 1, std::numeric_limits<double>::infinity(), 5e-324, 1e300, 1.001, 3, 1e-300};
         for (double v : values) { h.Observe(v); h.Observe(-v); }
         const nh::Snapshot s = h.Collect();
-        nh::Buckets expected;
+        Map expected;
         for (double v : values) ++expected[nh::bucket_index(v, 8)];
-        ok("values very far apart", s.positive == expected && s.negative == expected && s.count == 20);
+        ok("values very far apart", as_map(s.positive) == expected && as_map(s.negative) == expected && s.count == 20);
     }
     return failures != 0;
 }

@@ -16,12 +16,12 @@ P
 }
 for b in calculated_limits limit_goes_up skips_merge_near_zero; do cp -r include "$work/$b"; done
 python3 -c "print('\n'.join((2**(i/256-1)).hex()+',' for i in range(256)))" > "$work/calculated_limits/nh_bounds.inc"
-sub limit_goes_up 'while (kBounds[k] < fraction)' 'while (kBounds[k] <= fraction)'
+sub limit_goes_up $'k += kTable.limit[k] < bits;\n    k += kTable.limit[k] < bits;' $'k += kTable.limit[k] <= bits;\n    k += kTable.limit[k] <= bits;'
 sub skips_merge_near_zero '++c.zero_count;' '{ ++c.zero_count; return; }'
 broken_copies="forgets_first_copy mixes_resolutions copies_too_eagerly lock_without_order"
 for b in $broken_copies; do cp -r include "$work/$b"; done
-sub forgets_first_copy 'AddTo(s, first_);' ''
-sub mixes_resolutions 'c.positive.AddTo(s.positive, c.schema - s.schema);' 'c.positive.AddTo(s.positive, 0);'
+sub forgets_first_copy 'AddTo(s, positive, negative, first_);' ''
+sub mixes_resolutions 'its_positive.AddTo(positive, schema - s.schema);' 'its_positive.AddTo(positive, 0);'
 sub copies_too_eagerly 'copy->counted_from < 800' 'copy->counted_from < 1000000000'
 sub lock_without_order 'held_.store(false, std::memory_order_release)' 'held_.store(false, std::memory_order_relaxed)'
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=address,undefined -fno-sanitize-recover=all tests/encode_cases.cc -o "$work/asan" & jobs="$!"
@@ -67,7 +67,7 @@ g++ -std=c++17 -g -Iinclude -fsanitize=address,undefined tests/beside_server.cc 
 cp -r include "$work/no_lock"
 python3 - "$work/no_lock/nh_prometheus_cpp.h" <<'P'
 import sys
-s = open(sys.argv[1]).read(); old = 'std::lock_guard<std::mutex> lock(mutex_);\n        std::vector<std::pair<Labels, Snapshot>> all;'; assert s.count(old) == 1
+s = open(sys.argv[1]).read(); old = 'std::lock_guard<std::mutex> lock(mutex_);\n            for (const auto& entry'; assert s.count(old) == 1
 open(sys.argv[1], 'w').write(s.replace(old, old.split('\n')[1]))
 P
 g++ -std=c++17 -g -O1 -I"$work/no_lock" -fsanitize=thread tests/addon_threads_test.cc -o "$work/addon_no_lock" -lprometheus-cpp-core -pthread & jobs="$jobs $!"

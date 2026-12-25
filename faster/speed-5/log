@@ -5,7 +5,212 @@ CMake Warning:
 
 
 In file included from bench/record_bench.cc:17:
-/tmp/tmp.c4LIqtGP59/by_thread/native_histogram.h: In static member function ‘static unsigned int nh_by_thread::Histogram::Here()’:
-/tmp/tmp.c4LIqtGP59/by_thread/native_histogram.h:337:19: warning: unused variable ‘cpu’ [-Wunused-variable]
-  337 |         const int cpu = static_cast<int>(mine->cpu_id);  // negative if it isn't available
+/tmp/tmp.wq9EOQPSbJ/by_thread/native_histogram.h: In static member function ‘static unsigned int nh_by_thread::Histogram::Here()’:
+/tmp/tmp.wq9EOQPSbJ/by_thread/native_histogram.h:359:19: warning: unused variable ‘cpu’ [-Wunused-variable]
+  359 |         const int cpu = static_cast<int>(mine->cpu_id);  // negative if it isn't available
       |                   ^~~
+==> /home/runner/work/cpp-native-histograms/cpp-native-histograms/out/cost.txt <==
+bytes per histogram       unused        used   used by 20 thr.      read, us after 20 thr., us
+prometheus-cpp               280         280               280           0.1               0.1
+ours 0.1                     232        2152              2536           0.7               0.9
+ours 0.2                     256        1024              4736           0.5               1.1
+
+==> /home/runner/work/cpp-native-histograms/cpp-native-histograms/out/machine.txt <==
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      2
+L1d cache:                               64 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+==> /home/runner/work/cpp-native-histograms/cpp-native-histograms/out/reads.txt <==
+Times faster than prometheus-cpp: median (95% range of the median). ns = time per value, all threads together.
+
+RocksDB reads, 1 thread(s)
+  prometheus-cpp              2294.0 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again        2249.6 ns    1.01x  (1.00 to 1.03)
+  clock only                  2276.2 ns    1.00x  (0.99 to 1.03)
+  no timing                   2244.9 ns    1.02x  (1.01 to 1.05)
+  ours 0.1                    2317.8 ns    0.99x  (0.97 to 1.01)
+  ours 0.2                    2254.3 ns    1.01x  (1.00 to 1.02)
+  ours 0.2 + 11 ordinary      2321.0 ns    1.00x  (0.98 to 1.01)
+RocksDB reads, 8 thread(s)
+  prometheus-cpp               865.9 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         857.7 ns    1.01x  (0.99 to 1.02)
+  clock only                   809.9 ns    1.07x  (1.06 to 1.08)
+  no timing                    788.3 ns    1.09x  (1.08 to 1.11)
+  ours 0.1                     911.4 ns    0.95x  (0.94 to 0.95)
+  ours 0.2                     816.1 ns    1.06x  (1.05 to 1.07)
+  ours 0.2 + 11 ordinary       823.7 ns    1.05x  (1.03 to 1.06)
+RocksDB reads, 20 thread(s)
+  prometheus-cpp               905.5 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         906.0 ns    1.00x  (0.99 to 1.01)
+  clock only                   863.8 ns    1.05x  (1.04 to 1.06)
+  no timing                    839.2 ns    1.08x  (1.07 to 1.09)
+  ours 0.1                     952.1 ns    0.95x  (0.95 to 0.96)
+  ours 0.2                     863.2 ns    1.05x  (1.04 to 1.05)
+  ours 0.2 + 11 ordinary       867.7 ns    1.05x  (1.03 to 1.06)
+
+==> /home/runner/work/cpp-native-histograms/cpp-native-histograms/out/record.txt <==
+Times faster than prometheus-cpp: median (95% range of the median). ns = time per value, all threads together.
+
+one thread, 1 thread(s)
+  prometheus-cpp                13.0 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          12.9 ns    1.00x  (1.00 to 1.00)
+  OpenTelemetry                 25.9 ns    0.50x  (0.50 to 0.50)
+  no recording                   0.4 ns   32.96x  (32.89 to 33.05)
+  ours 0.1                      35.1 ns    0.37x  (0.37 to 0.37)
+  ours 0.2                       7.6 ns    1.70x  (1.69 to 1.70)
+  ours 0.2 + 11 ordinary         9.8 ns    1.32x  (1.31 to 1.32)
+  variant: copies sooner         7.7 ns    1.69x  (1.68 to 1.69)
+  variant: copy by thread        7.6 ns    1.69x  (1.69 to 1.70)
+  variant: processor by call     7.7 ns    1.69x  (1.69 to 1.70)
+  variant: two looks             9.2 ns    1.41x  (1.41 to 1.41)
+  variant: two looks + 11       10.3 ns    1.26x  (1.26 to 1.26)
+one busy, 4 thread(s)
+  prometheus-cpp                90.0 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          91.7 ns    0.99x  (0.98 to 1.02)
+  OpenTelemetry                 41.3 ns    2.20x  (2.12 to 2.28)
+  no recording                   0.2 ns  558.78x  (547.69 to 572.45)
+  ours 0.1                     197.1 ns    0.46x  (0.45 to 0.47)
+  ours 0.2                       3.7 ns   24.23x  (23.61 to 24.94)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         4.6 ns   19.51x  (19.09 to 19.70)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         3.7 ns   24.07x  (23.48 to 24.58)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        3.8 ns   23.95x  (23.37 to 24.58)  extra copies in 1 to 1 of 1000
+  variant: processor by call     4.0 ns   22.34x  (21.83 to 22.81)  extra copies in 1 to 1 of 1000
+  variant: two looks             3.9 ns   22.95x  (22.46 to 23.59)  extra copies in 1 to 1 of 1000
+  variant: two looks + 11        4.8 ns   18.47x  (18.17 to 18.90)  extra copies in 1 to 1 of 1000
+one busy, 8 thread(s)
+  prometheus-cpp               105.9 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         105.4 ns    1.02x  (0.96 to 1.04)
+  OpenTelemetry                 44.2 ns    2.37x  (2.31 to 2.48)
+  no recording                   0.2 ns  658.05x  (631.40 to 673.25)
+  ours 0.1                     224.0 ns    0.47x  (0.45 to 0.49)
+  ours 0.2                       3.7 ns   28.19x  (27.04 to 29.00)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         4.6 ns   22.63x  (21.96 to 23.47)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         3.7 ns   27.34x  (26.95 to 29.06)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        5.9 ns   18.34x  (17.34 to 19.50)  extra copies in 1 to 1 of 1000
+  variant: processor by call     4.0 ns   26.27x  (24.83 to 26.88)  extra copies in 1 to 1 of 1000
+  variant: two looks             3.9 ns   26.65x  (25.87 to 27.54)  extra copies in 1 to 1 of 1000
+  variant: two looks + 11        4.8 ns   21.73x  (20.87 to 22.39)  extra copies in 1 to 1 of 1000
+one busy, 20 thread(s)
+  prometheus-cpp               115.1 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         112.2 ns    1.01x  (0.98 to 1.04)
+  OpenTelemetry                 46.8 ns    2.43x  (2.38 to 2.58)
+  no recording                   0.2 ns  710.31x  (694.23 to 721.16)
+  ours 0.1                     241.5 ns    0.48x  (0.46 to 0.49)
+  ours 0.2                       3.7 ns   30.74x  (29.98 to 31.09)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         4.7 ns   24.15x  (23.48 to 24.61)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         3.8 ns   30.61x  (30.18 to 30.89)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        6.3 ns   18.28x  (17.32 to 18.76)  extra copies in 1 to 1 of 1000
+  variant: processor by call     4.1 ns   28.07x  (27.37 to 28.51)  extra copies in 1 to 1 of 1000
+  variant: two looks             4.0 ns   29.01x  (27.33 to 29.43)  extra copies in 1 to 1 of 1000
+  variant: two looks + 11        4.9 ns   23.65x  (23.12 to 23.92)  extra copies in 1 to 1 of 1000
+5% busy, 4 thread(s)
+  prometheus-cpp                20.7 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          20.7 ns    0.99x  (0.97 to 1.05)
+  OpenTelemetry                 16.7 ns    1.24x  (1.19 to 1.25)
+  no recording                   0.2 ns  128.28x  (126.66 to 129.22)
+  ours 0.1                      39.6 ns    0.52x  (0.52 to 0.53)
+  ours 0.2                       5.1 ns    4.01x  (3.91 to 4.09)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary         6.5 ns    3.15x  (3.06 to 3.20)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         5.1 ns    4.01x  (3.88 to 4.09)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        5.1 ns    4.04x  (3.95 to 4.07)  extra copies in 50 to 50 of 1000
+  variant: processor by call     5.3 ns    3.92x  (3.83 to 3.95)  extra copies in 50 to 50 of 1000
+  variant: two looks             5.2 ns    3.93x  (3.91 to 3.99)  extra copies in 50 to 50 of 1000
+  variant: two looks + 11        6.7 ns    3.08x  (3.01 to 3.11)  extra copies in 50 to 50 of 1000
+5% busy, 8 thread(s)
+  prometheus-cpp                20.5 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          20.4 ns    1.01x  (0.97 to 1.05)
+  OpenTelemetry                 17.4 ns    1.17x  (1.16 to 1.20)
+  no recording                   0.2 ns  127.46x  (123.06 to 128.86)
+  ours 0.1                      39.9 ns    0.51x  (0.50 to 0.52)
+  ours 0.2                       5.2 ns    3.94x  (3.81 to 4.00)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary         6.6 ns    3.12x  (3.00 to 3.15)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         5.2 ns    3.92x  (3.75 to 3.97)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        5.8 ns    3.42x  (3.32 to 3.60)  extra copies in 50 to 50 of 1000
+  variant: processor by call     5.3 ns    3.83x  (3.69 to 3.89)  extra copies in 50 to 50 of 1000
+  variant: two looks             5.3 ns    3.87x  (3.76 to 3.93)  extra copies in 50 to 50 of 1000
+  variant: two looks + 11        6.8 ns    3.03x  (2.94 to 3.08)  extra copies in 50 to 50 of 1000
+5% busy, 20 thread(s)
+  prometheus-cpp                20.4 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          20.6 ns    0.99x  (0.97 to 1.06)
+  OpenTelemetry                 16.5 ns    1.24x  (1.21 to 1.27)
+  no recording                   0.2 ns  126.82x  (124.65 to 130.50)
+  ours 0.1                      40.6 ns    0.50x  (0.49 to 0.52)
+  ours 0.2                       5.3 ns    3.83x  (3.71 to 3.92)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary         6.7 ns    3.03x  (2.94 to 3.13)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         5.4 ns    3.81x  (3.75 to 3.88)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        6.6 ns    3.11x  (3.00 to 3.20)  extra copies in 50 to 50 of 1000
+  variant: processor by call     5.5 ns    3.71x  (3.61 to 3.85)  extra copies in 50 to 50 of 1000
+  variant: two looks             5.4 ns    3.79x  (3.69 to 3.87)  extra copies in 50 to 50 of 1000
+  variant: two looks + 11        6.9 ns    2.95x  (2.87 to 3.05)  extra copies in 50 to 50 of 1000
+even, 8 thread(s)
+  prometheus-cpp                14.8 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          14.8 ns    1.01x  (1.00 to 1.02)
+  OpenTelemetry                 16.8 ns    0.89x  (0.87 to 0.91)
+  no recording                   0.2 ns   91.76x  (90.39 to 92.59)
+  ours 0.1                      31.1 ns    0.48x  (0.47 to 0.48)
+  ours 0.2                       8.1 ns    1.83x  (1.81 to 1.84)
+  ours 0.2 + 11 ordinary         9.2 ns    1.60x  (1.58 to 1.61)
+  variant: copies sooner         8.1 ns    1.83x  (1.79 to 1.85)  extra copies in 112 to 292 of 1000
+  variant: copy by thread        8.1 ns    1.83x  (1.82 to 1.86)
+  variant: processor by call     8.0 ns    1.84x  (1.82 to 1.87)
+  variant: two looks             8.3 ns    1.79x  (1.77 to 1.81)
+  variant: two looks + 11        9.3 ns    1.60x  (1.57 to 1.62)
+even, 20 thread(s)
+  prometheus-cpp                14.8 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          14.8 ns    1.00x  (0.99 to 1.01)
+  OpenTelemetry                 16.2 ns    0.92x  (0.91 to 0.92)
+  no recording                   0.2 ns   91.64x  (91.17 to 92.02)
+  ours 0.1                      32.0 ns    0.46x  (0.46 to 0.47)
+  ours 0.2                       8.6 ns    1.73x  (1.72 to 1.74)
+  ours 0.2 + 11 ordinary         9.7 ns    1.52x  (1.50 to 1.54)
+  variant: copies sooner         8.6 ns    1.72x  (1.70 to 1.75)  extra copies in 176 to 264 of 1000
+  variant: copy by thread        8.5 ns    1.74x  (1.73 to 1.76)
+  variant: processor by call     8.5 ns    1.73x  (1.73 to 1.75)
+  variant: two looks             8.8 ns    1.69x  (1.68 to 1.69)
+  variant: two looks + 11        9.8 ns    1.50x  (1.49 to 1.51)
+
+==> /home/runner/work/cpp-native-histograms/cpp-native-histograms/out/scrape.txt <==
+1,000 histograms                time, ms    size, KB     packets   gzipped, KB    gzip, ms   fast gz, KB   fast gz, ms
+prometheus-cpp, text                7.31      1018.1         720          66.4        8.71          80.3          2.31
+prometheus-cpp's, our binary        0.73       220.4         156          22.2        1.69          27.8          0.61
+ours, native                        1.02       107.6          77          40.0        1.84          43.1          0.93
+ours, native + 11 ordinary          1.40       258.2         183          50.6        2.77          58.0          1.30
+ours, text (11 ordinary)            7.83      1018.1         720          59.1        6.94          74.1          2.16
+
+==> /home/runner/work/cpp-native-histograms/cpp-native-histograms/out/steps.txt <==
+nothing (loop)                                0.54 ns
+find the bucket                               1.87 ns
+find 1 of 11 ordinary buckets                 3.00 ns
+our lock and unlock                           2.17 ns
+std::mutex lock and unlock                    5.99 ns
+bucket + plain array and sum, no lock         3.27 ns
+whole Observe                                 5.29 ns
+whole Observe + 11 ordinary                   6.63 ns
+whole Observe, always the value 0             6.26 ns
+
+==> /home/runner/work/cpp-native-histograms/cpp-native-histograms/out/tail.txt <==
+ns per value    scraping       p50     p99     p99.9    p99.99     slowest      sleeps
+prometheus-cpp  no              90   28863     63925    100408     2962543      537515
+ours 0.1        no             541   35072     69824    113808     2958435      862844
+ours 0.2        no              40      50       140       191     7033143           2
+prometheus-cpp  yes             90   29104     64616    103273     3031703      531154
+ours 0.1        yes            541   34781     68532    108160     3245402      866201
+ours 0.2        yes             40      41        51       210     6021629          84
+prometheus-cpp  no              90   29113     64736    101170     3543745      535185
+ours 0.1        no             551   34861     67971    105016     3556753      873441
+ours 0.2        no              40      41        51       200     8011765           4
+prometheus-cpp  yes             90   29203     64816    101781     3941217      539055
+ours 0.1        yes            550   34891     67340    104084     3754950      883755
+ours 0.2        yes             40      41        51       200     9014380          95
+
+==> /home/runner/work/cpp-native-histograms/cpp-native-histograms/out/web.txt <==
+1,000 histograms, 300 scrapes           KB sent  ms, median  ms, slowest  server CPU ms
+prometheus-cpp, as today                   66.7       18.16        21.22          18.07
+same metrics, our endpoint, text           80.3       10.25        11.78           9.97
+same metrics, our endpoint, binary         27.8        1.78         2.24           1.60
+ours, native                               43.1        2.54         3.70           2.43
+ours, native + 11 ordinary                 58.0        3.23         5.01           3.13

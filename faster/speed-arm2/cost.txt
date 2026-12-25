@@ -1,0 +1,4 @@
+bytes per histogram       unused        used   used by 20 thr.      read, us after 20 thr., us
+prometheus-cpp               288         288               288           0.1               0.1
+ours 0.1                     240        2160              2544           1.5               1.9
+ours 0.2                     256        1024              4736           0.6               1.4

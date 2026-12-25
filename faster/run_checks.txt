@@ -1,1 +1,1 @@
-checks cancelled, speed cancelled. Commit 5e9dbc6647cdab58cc4bdeab7a2bf312b4cf1efc, run 51730576829
+checks success, speed success. Commit 300156d379d5b9683e43f699a93d0d67f90f858e, run 51730720574

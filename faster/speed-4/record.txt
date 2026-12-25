@@ -1,0 +1,119 @@
+Times faster than prometheus-cpp: median (95% range of the median). ns = time per value, all threads together.
+
+one thread, 1 thread(s)
+  prometheus-cpp                16.2 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          16.2 ns    1.00x  (1.00 to 1.01)
+  OpenTelemetry                 38.6 ns    0.42x  (0.42 to 0.42)
+  no recording                   0.4 ns   36.10x  (36.06 to 36.27)
+  ours 0.1                      43.2 ns    0.38x  (0.38 to 0.38)
+  ours 0.2                       9.1 ns    1.78x  (1.77 to 1.78)
+  ours 0.2 + 11 ordinary        11.6 ns    1.40x  (1.40 to 1.41)
+  variant: copies sooner         9.3 ns    1.74x  (1.74 to 1.75)
+  variant: copy by thread        9.1 ns    1.78x  (1.77 to 1.79)
+  variant: processor by call     9.2 ns    1.76x  (1.76 to 1.77)
+  variant: two looks            11.2 ns    1.44x  (1.44 to 1.45)
+  variant: two looks + 11       12.3 ns    1.31x  (1.31 to 1.32)
+one busy, 4 thread(s)
+  prometheus-cpp                97.3 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          98.0 ns    0.99x  (0.99 to 1.01)
+  OpenTelemetry                 39.2 ns    2.47x  (2.46 to 2.50)
+  no recording                   0.2 ns  503.16x  (497.62 to 505.72)
+  ours 0.1                     210.8 ns    0.46x  (0.46 to 0.47)
+  ours 0.2                       4.5 ns   21.46x  (21.23 to 21.65)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         5.5 ns   17.70x  (17.41 to 17.77)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         4.5 ns   21.50x  (21.19 to 21.69)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        4.5 ns   21.53x  (21.34 to 21.71)  extra copies in 1 to 1 of 1000
+  variant: processor by call     5.1 ns   19.21x  (18.99 to 19.37)  extra copies in 1 to 1 of 1000
+  variant: two looks             4.8 ns   20.26x  (19.99 to 20.37)  extra copies in 1 to 1 of 1000
+  variant: two looks + 11        5.8 ns   16.68x  (16.42 to 16.92)  extra copies in 1 to 1 of 1000
+one busy, 8 thread(s)
+  prometheus-cpp               106.3 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         106.9 ns    0.99x  (0.98 to 1.01)
+  OpenTelemetry                 39.8 ns    2.66x  (2.61 to 2.72)
+  no recording                   0.2 ns  546.17x  (537.26 to 552.67)
+  ours 0.1                     243.1 ns    0.44x  (0.42 to 0.44)
+  ours 0.2                       4.5 ns   23.31x  (22.56 to 23.62)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         5.5 ns   19.16x  (18.30 to 19.39)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         4.5 ns   23.28x  (22.43 to 23.56)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        6.1 ns   17.15x  (16.49 to 17.98)  extra copies in 1 to 1 of 1000
+  variant: processor by call     5.1 ns   20.97x  (20.28 to 21.13)  extra copies in 1 to 1 of 1000
+  variant: two looks             4.8 ns   21.93x  (21.48 to 22.17)  extra copies in 1 to 1 of 1000
+  variant: two looks + 11        5.8 ns   18.35x  (17.56 to 18.44)  extra copies in 1 to 1 of 1000
+one busy, 20 thread(s)
+  prometheus-cpp               106.2 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         110.8 ns    0.99x  (0.96 to 1.01)
+  OpenTelemetry                 43.1 ns    2.47x  (2.37 to 2.59)
+  no recording                   0.2 ns  548.97x  (539.99 to 573.43)
+  ours 0.1                     265.5 ns    0.40x  (0.39 to 0.42)
+  ours 0.2                       4.5 ns   23.30x  (22.96 to 24.36)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         5.6 ns   19.17x  (18.72 to 19.56)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         4.6 ns   23.26x  (22.80 to 24.08)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        7.3 ns   15.04x  (14.19 to 15.95)  extra copies in 1 to 1 of 1000
+  variant: processor by call     5.1 ns   20.91x  (20.49 to 21.59)  extra copies in 1 to 1 of 1000
+  variant: two looks             4.8 ns   21.80x  (21.51 to 22.35)  extra copies in 1 to 1 of 1000
+  variant: two looks + 11        5.8 ns   18.16x  (17.98 to 19.03)  extra copies in 1 to 1 of 1000
+5% busy, 4 thread(s)
+  prometheus-cpp                22.3 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          22.0 ns    1.01x  (0.99 to 1.02)
+  OpenTelemetry                 21.1 ns    1.05x  (1.03 to 1.07)
+  no recording                   0.2 ns  114.32x  (113.18 to 115.52)
+  ours 0.1                      46.2 ns    0.48x  (0.48 to 0.49)
+  ours 0.2                       6.4 ns    3.49x  (3.47 to 3.56)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary         7.9 ns    2.79x  (2.74 to 2.84)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         6.4 ns    3.45x  (3.40 to 3.48)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        6.3 ns    3.51x  (3.48 to 3.57)  extra copies in 50 to 50 of 1000
+  variant: processor by call     6.5 ns    3.40x  (3.31 to 3.45)  extra copies in 50 to 50 of 1000
+  variant: two looks             6.5 ns    3.44x  (3.38 to 3.46)  extra copies in 50 to 50 of 1000
+  variant: two looks + 11        8.2 ns    2.72x  (2.68 to 2.76)  extra copies in 50 to 50 of 1000
+5% busy, 8 thread(s)
+  prometheus-cpp                21.5 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          21.8 ns    0.99x  (0.95 to 1.01)
+  OpenTelemetry                 22.4 ns    0.96x  (0.93 to 0.98)
+  no recording                   0.2 ns  110.92x  (107.82 to 112.01)
+  ours 0.1                      46.8 ns    0.46x  (0.44 to 0.47)
+  ours 0.2                       6.4 ns    3.35x  (3.28 to 3.38)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary         8.0 ns    2.68x  (2.64 to 2.70)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         6.5 ns    3.34x  (3.25 to 3.38)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        7.5 ns    2.82x  (2.74 to 2.96)  extra copies in 50 to 50 of 1000
+  variant: processor by call     6.6 ns    3.27x  (3.18 to 3.32)  extra copies in 50 to 50 of 1000
+  variant: two looks             6.5 ns    3.32x  (3.14 to 3.35)  extra copies in 50 to 50 of 1000
+  variant: two looks + 11        8.2 ns    2.63x  (2.55 to 2.65)  extra copies in 50 to 50 of 1000
+5% busy, 20 thread(s)
+  prometheus-cpp                21.6 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          21.7 ns    1.00x  (0.97 to 1.04)
+  OpenTelemetry                 21.3 ns    1.01x  (1.00 to 1.03)
+  no recording                   0.2 ns  110.83x  (108.93 to 112.79)
+  ours 0.1                      48.4 ns    0.44x  (0.44 to 0.45)
+  ours 0.2                       6.6 ns    3.27x  (3.23 to 3.29)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary         8.3 ns    2.62x  (2.55 to 2.66)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         6.7 ns    3.19x  (3.17 to 3.23)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        8.2 ns    2.64x  (2.60 to 2.71)  extra copies in 50 to 50 of 1000
+  variant: processor by call     6.8 ns    3.14x  (3.08 to 3.24)  extra copies in 50 to 50 of 1000
+  variant: two looks             6.8 ns    3.19x  (3.12 to 3.26)  extra copies in 50 to 50 of 1000
+  variant: two looks + 11        8.5 ns    2.53x  (2.50 to 2.56)  extra copies in 50 to 50 of 1000
+even, 8 thread(s)
+  prometheus-cpp                14.8 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          14.7 ns    1.00x  (1.00 to 1.01)
+  OpenTelemetry                 21.3 ns    0.70x  (0.69 to 0.70)
+  no recording                   0.2 ns   76.36x  (76.01 to 77.08)
+  ours 0.1                      39.1 ns    0.38x  (0.38 to 0.38)
+  ours 0.2                      10.2 ns    1.45x  (1.44 to 1.46)
+  ours 0.2 + 11 ordinary        11.3 ns    1.30x  (1.29 to 1.31)
+  variant: copies sooner        10.3 ns    1.44x  (1.44 to 1.45)  extra copies in 8 to 20 of 1000
+  variant: copy by thread       10.2 ns    1.45x  (1.44 to 1.46)
+  variant: processor by call    10.2 ns    1.46x  (1.45 to 1.47)
+  variant: two looks            10.3 ns    1.44x  (1.43 to 1.45)
+  variant: two looks + 11       11.5 ns    1.29x  (1.28 to 1.30)
+even, 20 thread(s)
+  prometheus-cpp                14.9 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          15.0 ns    1.00x  (0.98 to 1.00)
+  OpenTelemetry                 20.9 ns    0.71x  (0.70 to 0.72)
+  no recording                   0.2 ns   76.36x  (76.15 to 76.75)
+  ours 0.1                      40.8 ns    0.36x  (0.36 to 0.36)
+  ours 0.2                      11.0 ns    1.36x  (1.35 to 1.36)
+  ours 0.2 + 11 ordinary        12.2 ns    1.22x  (1.21 to 1.23)
+  variant: copies sooner        11.1 ns    1.35x  (1.34 to 1.37)  extra copies in 5 to 22 of 1000
+  variant: copy by thread       11.0 ns    1.36x  (1.34 to 1.37)
+  variant: processor by call    11.0 ns    1.35x  (1.35 to 1.37)
+  variant: two looks            11.0 ns    1.35x  (1.34 to 1.36)
+  variant: two looks + 11       12.3 ns    1.21x  (1.19 to 1.22)

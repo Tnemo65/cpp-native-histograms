@@ -14,14 +14,4 @@ PASS  scrape: both
 PASS  scrape: doubling
 PASS  scrape: free
 PASS  median 1 ms: every login was recorded
-median 1 ms         2.7      2.8 (  +2%)       9.9 (+266%)      3.1 ( +17%)        3.1 ( +17%)
-PASS  scrape: both
-PASS  scrape: doubling
-PASS  scrape: free
-PASS  median 3 ms: every login was recorded
-median 3 ms         7.6      7.6 (  +1%)       9.9 ( +31%)     10.8 ( +43%)       10.8 ( +43%)
-PASS  scrape: both
-PASS  scrape: doubling
-PASS  scrape: free
-PASS  median 5 ms: every login was recorded
-median 5 ms        12.5     12.6 (  +1%)      77.8 (+522%)     12.8 (  +2%)       12.8 (  +2%)
+median 1 ms         2.8      2.8 (  -0%)       9.9 (+252%)      3.2 ( +11%)        3.2 ( +11%)

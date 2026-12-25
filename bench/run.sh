@@ -20,6 +20,7 @@ open(path, 'w').write(s.replace(old, new).replace('namespace nh {', f'namespace 
 P
 }
 variant by_thread 'if (const int cpu = sched_getcpu(); cpu >= 0) return static_cast<unsigned>(cpu) % MostCopies();' ''
+variant all_inline '__attribute__((noinline, cold))' ''
 variant eager 'now - c.counting_since < std::chrono::milliseconds(2)' 'true'
 build() { g++ -std=c++17 -O2 -Wall -Wextra -Iinclude -Ibench -I"$work" -I"$work/pc/include" "$1" -o "$work/$2" "${@:3}" "$work/pc/lib/libprometheus-cpp-core.a" -pthread; }
 build bench/step_bench.cc steps; build bench/cost_bench.cc cost; build bench/tail_bench.cc tail

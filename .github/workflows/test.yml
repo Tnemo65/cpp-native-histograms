@@ -50,11 +50,11 @@ jobs:
         with: {name: weakforced, path: weakforced.txt}
 
   speed:
-    # Several separate machines, so one unusual machine can't decide the result.
+    # Several separate machines, so one unusual machine can't decide the result. GitHub picks the processors.
     strategy:
       fail-fast: false
-      matrix: {machine: [1, 2, 3, arm]}
-    runs-on: ${{ matrix.machine == 'arm' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+      matrix: {machine: [1, 2, 3, 4, 5, arm, arm2]}
+    runs-on: ${{ startsWith(matrix.machine, 'arm') && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

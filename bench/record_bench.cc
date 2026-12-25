@@ -12,6 +12,7 @@
 #include "native_histogram.h"
 #include "v0.1/native_histogram.h"
 #if __has_include("eager/native_histogram.h")  // the library with one choice changed: see run.sh
+#include "all_inline/native_histogram.h"
 #include "by_thread/native_histogram.h"
 #include "eager/native_histogram.h"
 #define HAVE_VARIANTS
@@ -94,6 +95,7 @@ int main(int argc, char** argv) {
         {"ours 0.2 + 11 ordinary", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(nh::Options{}, eleven); }, p); }},
 #ifdef HAVE_VARIANTS
         {"variant: copy by thread", [&](const auto& p) { return run<nh_by_thread::Histogram>([&] { return std::make_unique<nh_by_thread::Histogram>(); }, p); }},
+        {"variant: rare code inline", [&](const auto& p) { return run<nh_all_inline::Histogram>([&] { return std::make_unique<nh_all_inline::Histogram>(); }, p); }},
         {"variant: copies sooner", [&](const auto& p) { return run<nh_eager::Histogram>([&] { return std::make_unique<nh_eager::Histogram>(); }, p); }},
 #endif
     };

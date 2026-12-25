@@ -13,4 +13,4 @@ for load, threads in cases:
         medians = sorted(st.median(rng.choices(ratio, k=len(ratio))) for _ in range(2000))
         crowded = [int(r['crowded']) for r in rows if (r['load'], r['threads'], r['version']) == (load, threads, v) and r.get('crowded')]
         copies = f'  extra copies in {min(crowded)} to {max(crowded)} of 1000' if crowded and max(crowded) else ''
-        print(f'  {v:24}{st.median(t[v].values()):8.1f} ns  {st.median(ratio):6.2f}x  ({medians[50]:.2f} to {medians[1949]:.2f}){copies}')
+        print(f'  {v:26}{st.median(t[v].values()):8.1f} ns  {st.median(ratio):6.2f}x  ({medians[50]:.2f} to {medians[1949]:.2f}){copies}')

@@ -69,22 +69,26 @@ inline constexpr double kBounds[256] = {
 #include "nh_bounds.inc"
 };
 
-inline constexpr std::uint64_t kFraction = 0xfffffffffffff;  // the 52 fraction bits of a double
+inline constexpr std::uint64_t kInCell = 0x7ffffffffff;  // the 43 fraction bits that say where in its cell a number is
 
-// The numbers from 0.5 to 1, cut into 512 equal cells. No cell has more than one limit inside it, so one look is enough.
-// Each cell holds the first limit that isn't below it (its fraction bits), and above that, in 12 bits, that limit's number.
+// The numbers from 0.5 to 1, cut into 512 equal cells. No cell has more than one limit inside it.
+// An entry holds the number of the first limit that isn't below the cell, shifted up by 43 bits. Under it is a number chosen
+// so that adding a value's place in the cell carries 1 into the upper part exactly when the value is past the limit.
+// So finding a bucket is one read and one addition, with nothing to guess. Kendall Willets counts decimal digits this way.
 struct Table {
     std::uint64_t cell[512] = {};
     bool one_look_is_enough = true;
     constexpr Table() {
         std::uint64_t limit[257] = {};
         for (int k = 0; k < 256; ++k) limit[k] = static_cast<std::uint64_t>((kBounds[k] * 2 - 1) * 4503599627370496.0);  // 2^52, exact
-        limit[256] = kFraction;  // stands for 1, which every fraction is below
+        limit[256] = std::uint64_t{1} << 52;  // stands for 1, which is past the last cell
         std::uint64_t k = 0;
         for (std::uint64_t i = 0; i < 512; ++i) {
-            while (limit[k] < i << 43) ++k;
-            cell[i] = k << 52 | limit[k];
-            if (k < 256 && limit[k + 1] < (i << 43 | kFraction >> 9)) one_look_is_enough = false;
+            while (limit[k] >> 43 < i) ++k;
+            cell[i] = k << 43;
+            if (limit[k] >> 43 != i) continue;  // no limit in this cell, so nothing may carry
+            cell[i] += kInCell - (limit[k] & kInCell);
+            if (limit[k + 1] >> 43 == i) one_look_is_enough = false;
         }
     }
 };
@@ -103,10 +107,8 @@ inline int finest_index(double v) {
         std::memcpy(&bits, &v, 8);
         exp = static_cast<int>(bits >> 52) - 1022 - 54;
     }
-    bits &= kFraction;
     // First limit that is >= the fraction. No branches, because a processor can't guess them for random values.
-    const std::uint64_t cell = kTable.cell[bits >> 43];
-    return static_cast<int>(cell >> 52) + ((cell & kFraction) < bits) + (exp - 1) * 256;
+    return static_cast<int>((kTable.cell[bits >> 43 & 511] + (bits & kInCell)) >> 43) + (exp - 1) * 256;
 }
 
 // The same bucket at a coarser schema: 2^by neighbours become one, so divide and round up.
@@ -414,8 +416,14 @@ private:
         if (c.used > max_buckets_ && c.schema > -4) Merge(c);
     }
 
-    // The first ordinary bucket whose limit is v or more.
+    // The first ordinary bucket whose limit is v or more. With few limits, count the ones below v: that takes no branches,
+    // and a processor often guesses those of a search wrong when values are spread out.
     std::size_t OrdinaryBucket(double v) const {
+        if (classic_bounds_.size() <= 32) {
+            std::size_t below = 0;
+            for (const double limit : classic_bounds_) below += limit < v;
+            return below;
+        }
         return static_cast<std::size_t>(std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin());
     }
 

@@ -11,18 +11,11 @@
 
 #include "native_histogram.h"
 #include "v0.1/native_histogram.h"
-#if __has_include("eager/native_histogram.h")  // the library with one choice changed: see run.sh
+#if __has_include("search/native_histogram.h")  // the library with one choice changed: see run.sh
+#include "arm_relaxed/native_histogram.h"
 #include "before/native_histogram.h"
-#include "by_call/native_histogram.h"
-#include "by_thread/native_histogram.h"
-#include "eager/native_histogram.h"
-#ifdef __aarch64__
-#include "arm_call/native_histogram.h"
-#pragma GCC push_options
-#pragma GCC target("+lse")
-#include "lse/native_histogram.h"
-#pragma GCC pop_options
-#endif
+#include "pairs/native_histogram.h"
+#include "search/native_histogram.h"
 #define HAVE_VARIANTS
 #endif
 
@@ -39,18 +32,20 @@ struct Nothing { void Observe(double v) { asm volatile("" :: "m"(v)); } };  // w
 constexpr int kHistograms = 1000, kPicks = 1 << 14;
 struct Pick { std::uint32_t histogram; double value; };
 
-enum Load { kOneBusy, kFivePercentBusy, kEven };
+enum Load { kOneBusy, kFivePercentBusy, kEven, kOneBusySpread };
 
 // The same picks for every version, made before the clock starts.
 static std::vector<std::vector<Pick>> picks(int threads, Load load) {
     std::vector<std::vector<Pick>> all;
     for (int t = 0; t < threads; ++t) {
         std::mt19937_64 rng(static_cast<std::uint64_t>(t) + 1);
-        std::lognormal_distribution<double> seconds(std::log(0.001), 0.4);  // a 1 ms service
+        // A 1 ms service, where nearly every value is below the first ordinary limit. Or one with values all over the limits,
+        // so that the processor can't guess which bucket is next.
+        std::lognormal_distribution<double> seconds(std::log(load == kOneBusySpread ? 0.05 : 0.001), load == kOneBusySpread ? 1.5 : 0.4);
         auto& mine = all.emplace_back(kPicks);
         for (Pick& p : mine) {
             const bool busy = load == kFivePercentBusy && rng() % 10;
-            p = {static_cast<std::uint32_t>(load == kOneBusy ? 0 : busy ? rng() % 50 : rng() % kHistograms), seconds(rng)};
+            p = {static_cast<std::uint32_t>(load == kOneBusy || load == kOneBusySpread ? 0 : busy ? rng() % 50 : rng() % kHistograms), seconds(rng)};
         }
     }
     return all;
@@ -116,22 +111,21 @@ int main(int argc, char** argv) {
         {"ours 0.2", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(); }, p); }},
         {"ours 0.2 + 11 ordinary", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(nh::Options{}, eleven); }, p); }},
 #ifdef HAVE_VARIANTS
-        {"variant: two looks", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(); }, p); }},
-        {"variant: two looks + 11", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(nh_before::Options{}, eleven); }, p); }},
-        {"variant: copy by thread", [&](const auto& p) { return run<nh_by_thread::Histogram>([&] { return std::make_unique<nh_by_thread::Histogram>(); }, p); }},
-        {"variant: processor by call", [&](const auto& p) { return run<nh_by_call::Histogram>([&] { return std::make_unique<nh_by_call::Histogram>(); }, p); }},
-        {"variant: copies sooner", [&](const auto& p) { return run<nh_eager::Histogram>([&] { return std::make_unique<nh_eager::Histogram>(); }, p); }},
+        {"variant: before", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(); }, p); }},
+        {"variant: before + 11", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(nh_before::Options{}, eleven); }, p); }},
+        {"variant: search + 11", [&](const auto& p) { return run<nh_search::Histogram>([&] { return std::make_unique<nh_search::Histogram>(nh_search::Options{}, eleven); }, p); }},
+        {"variant: two at a time + 11", [&](const auto& p) { return run<nh_pairs::Histogram>([&] { return std::make_unique<nh_pairs::Histogram>(nh_pairs::Options{}, eleven); }, p); }},
 #ifdef __aarch64__
-        {"variant: no ARM swap", [&](const auto& p) { return run<nh_arm_call::Histogram>([&] { return std::make_unique<nh_arm_call::Histogram>(); }, p); }},
-        {"variant: ARMv8.1", [&](const auto& p) { return run<nh_lse::Histogram>([&] { return std::make_unique<nh_lse::Histogram>(); }, p); }},
-        {"variant: ARMv8.1 + 11", [&](const auto& p) { return run<nh_lse::Histogram>([&] { return std::make_unique<nh_lse::Histogram>(nh_lse::Options{}, eleven); }, p); }},
+        {"variant: relaxed swap", [&](const auto& p) { return run<nh_arm_relaxed::Histogram>([&] { return std::make_unique<nh_arm_relaxed::Histogram>(); }, p); }},
+        {"variant: relaxed swap + 11", [&](const auto& p) { return run<nh_arm_relaxed::Histogram>([&] { return std::make_unique<nh_arm_relaxed::Histogram>(nh_arm_relaxed::Options{}, eleven); }, p); }},
 #endif
 #endif
     };
     std::printf("load,threads,block,version,ns_per_value,crowded\n");
     std::mt19937 rng(std::random_device{}());
     for (const auto& [name, load, threads] : std::vector<std::tuple<const char*, Load, int>>{
-             {"one thread", kOneBusy, 1}, {"one busy", kOneBusy, 4}, {"one busy", kOneBusy, 8}, {"one busy", kOneBusy, 20},
+             {"one thread", kOneBusy, 1}, {"one thread, spread values", kOneBusySpread, 1}, {"one busy, spread values", kOneBusySpread, 8},
+             {"one busy", kOneBusy, 4}, {"one busy", kOneBusy, 8}, {"one busy", kOneBusy, 20},
              {"5% busy", kFivePercentBusy, 4}, {"5% busy", kFivePercentBusy, 8}, {"5% busy", kFivePercentBusy, 20}, {"even", kEven, 8}, {"even", kEven, 20}}) {
         const auto p = picks(threads, load);
         for (int b = 0; b < blocks; ++b) {

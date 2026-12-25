@@ -1,6 +1,6 @@
 # Does our endpoint keep everything an existing prometheus-cpp app already sends, and add native histograms?
 # Usage: check_beside.py <beside_server> <prometheus>
-import subprocess, sys, urllib.request
+import gzip, subprocess, sys, urllib.request
 from prom import Prometheus, finish, number, ok, query
 OURS, ORDINARY = 19102, 19103
 app = subprocess.Popen([sys.argv[1], str(OURS), str(ORDINARY)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -15,13 +15,17 @@ def series(job):
 def same(a, b):
     if a.keys() != b.keys(): return False
     return all(a[k] == b[k] or (a[k] != a[k] and b[k] != b[k]) or abs(a[k] - b[k]) <= 1e-14 * abs(a[k]) for k in a)
-def get(accept):
-    request = urllib.request.Request(f'http://127.0.0.1:{OURS}/metrics', headers={'Accept': accept})
-    with urllib.request.urlopen(request, timeout=5) as r: return r.headers['Content-Type'], r.read()
+def get(accept, **more):
+    request = urllib.request.Request(f'http://127.0.0.1:{OURS}/metrics', headers={'Accept': accept, **more})
+    with urllib.request.urlopen(request, timeout=5) as r: return r.headers['Content-Type'], r.read(), r.headers['Content-Encoding']
 
 try:
     ok('servers start', app.stdout.readline().strip() == 'ready')
     ok('a browser or curl gets readable text', get('*/*')[0].startswith('text/plain') and b'app_latency_seconds_bucket' in get('*/*')[1])
+    for accept in ('*/*', 'application/vnd.google.protobuf;proto=io.prometheus.client.MetricFamily;encoding=delimited'):
+        plain, small = get(accept), get(accept, **{'Accept-Encoding': 'gzip'})
+        ok('compressed when asked, and the same after unpacking', plain[2] is None and small[2] == 'gzip' and plain[0] == small[0]
+           and gzip.decompress(small[1]) == plain[1], f'{len(plain[1])} to {len(small[1])} bytes')
     native = ['scrape_native_histograms: true']
     with Prometheus(sys.argv[2], {
             'before': (ORDINARY, '/metrics', []),

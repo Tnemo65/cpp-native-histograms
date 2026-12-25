@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds everything and runs every check. Run it inside Ubuntu: bash tests/run_checks.sh
-# Needs g++, cmake, go, python3, prometheus-cpp (Ubuntu: prometheus-cpp-dev libcivetweb-dev),
+# Needs g++, cmake, go, python3, prometheus-cpp (Ubuntu: prometheus-cpp-dev libcivetweb-dev zlib1g-dev),
 # and Prometheus (set PROMETHEUS if it isn't in /opt/prometheus).
 set -e
 cd "$(dirname "$0")/.."

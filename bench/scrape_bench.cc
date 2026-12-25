@@ -35,13 +35,13 @@ int main() {
         std::lognormal_distribution<double> seconds(std::log(0.001 * (1 + i % 50)), 0.4);
         for (int k = 0; k < 1000; ++k) { const double v = seconds(rng); a.Observe(v); b.Observe(v); c.Observe(v); }
     }
-    std::printf("%-30s%10s%12s%12s%14s%12s\n", "1,000 histograms", "time, ms", "size, KB", "packets", "gzipped, KB", "gzip, ms");
+    std::printf("%-30s%10s%12s%12s%14s%12s%14s%14s\n", "1,000 histograms", "time, ms", "size, KB", "packets", "gzipped, KB", "gzip, ms", "fast gz, KB", "fast gz, ms");
     const auto row = [&](const char* name, const char* accept, const prometheus::Collectable* source) {
-        std::string body, zipped;
+        std::string body;
         const double ms = best_ms([&] { body = nh::Scrape(accept, {source}).body; });
-        const double zip_ms = best_ms([&] {
+        const auto zip = [&](int level, std::string& zipped) { return best_ms([&] {
             z_stream z{};
-            deflateInit2(&z, Z_DEFAULT_COMPRESSION, Z_DEFLATED, 16 + MAX_WBITS, 8, Z_DEFAULT_STRATEGY);
+            deflateInit2(&z, level, Z_DEFLATED, 16 + MAX_WBITS, 8, Z_DEFAULT_STRATEGY);
             zipped.resize(deflateBound(&z, body.size()));
             z.next_in = reinterpret_cast<Bytef*>(body.data());
             z.avail_in = static_cast<uInt>(body.size());
@@ -50,8 +50,11 @@ int main() {
             deflate(&z, Z_FINISH);
             zipped.resize(z.total_out);
             deflateEnd(&z);
-        });
-        std::printf("%-30s%10.2f%12.1f%12zu%14.1f%12.2f\n", name, ms, body.size() / 1024.0, body.size() / 1448 + 1, zipped.size() / 1024.0, zip_ms);
+        }); };
+        std::string usual, fast;  // prometheus-cpp uses the usual level
+        const double usual_ms = zip(Z_DEFAULT_COMPRESSION, usual), fast_ms = zip(Z_BEST_SPEED, fast);
+        std::printf("%-30s%10.2f%12.1f%12zu%14.1f%12.2f%14.1f%14.2f\n", name, ms, body.size() / 1024.0, body.size() / 1448 + 1,
+                    usual.size() / 1024.0, usual_ms, fast.size() / 1024.0, fast_ms);
     };
     row("prometheus-cpp, text", "text/plain", &registry);
     row("prometheus-cpp's, our binary", kBinary, &registry);

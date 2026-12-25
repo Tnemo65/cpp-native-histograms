@@ -272,16 +272,12 @@ private:
         std::unique_ptr<std::uint64_t[]> classic_counts;
         detail::Counts negative;
         std::uint64_t nan_count = 0;
-        std::uint64_t collisions = 0, counted_from = 0;
+        std::uint64_t collisions = 0;
+        std::chrono::steady_clock::time_point counting_since;
 
         void Start(int start_schema, std::size_t classic_limits) {
             schema = start_schema;
             if (classic_limits) classic_counts.reset(new std::uint64_t[classic_limits + 1]());  // the last is for larger values
-        }
-        std::uint64_t Total() const {
-            std::uint64_t total = zero_count + nan_count;
-            for (const auto* counts : {&positive, &negative}) counts->ForEach([&](int, std::uint64_t n) { total += n; });
-            return total;
         }
     };
     static_assert(sizeof(Copy) == 128, "keep it to two cache lines");
@@ -299,13 +295,14 @@ private:
                 for (unsigned i = 1; i <= MostCopies(); ++i)
                     if (Copy& next = more[(wanted + i) % MostCopies()]; next.lock.Try()) return &next;
             } else if (copy->lock.Try()) {
-                // 64 collisions within 800 values: threads keep meeting here. With 20 threads and 1,000 evenly
-                // used histograms, about 2 in 100 values collide, and extra copies would only waste memory.
+                // 64 collisions within 2 ms: threads lose real time here, so more memory is worth it. Counted per
+                // millisecond, not per value, because a thread that has the lock often records dozens of values
+                // before another gets a turn. Per value, a crowd can look like a quiet histogram.
                 if (++copy->collisions == 64) {
-                    const std::uint64_t total = copy->Total();
-                    crowded = total - copy->counted_from < 800;
+                    const auto now = std::chrono::steady_clock::now();
+                    crowded = now - copy->counting_since < std::chrono::milliseconds(2);
                     copy->collisions = 0;
-                    copy->counted_from = total;
+                    copy->counting_since = now;
                 }
                 return copy;
             }

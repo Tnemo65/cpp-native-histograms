@@ -22,7 +22,7 @@ broken_copies="forgets_first_copy mixes_resolutions copies_too_eagerly lock_with
 for b in $broken_copies; do cp -r include "$work/$b"; done
 sub forgets_first_copy 'AddTo(s, positive, negative, first_);' ''
 sub mixes_resolutions 'its_positive.AddTo(positive, schema - s.schema);' 'its_positive.AddTo(positive, 0);'
-sub copies_too_eagerly 'copy->counted_from < 800' 'copy->counted_from < 1000000000'
+sub copies_too_eagerly 'now - copy->counting_since < std::chrono::milliseconds(2)' 'true'
 sub lock_without_order 'held_.store(false, std::memory_order_release)' 'held_.store(false, std::memory_order_relaxed)'
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=address,undefined -fno-sanitize-recover=all tests/encode_cases.cc -o "$work/asan" & jobs="$!"
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=thread tests/threads_test.cc -o "$work/tsan" -pthread & jobs="$jobs $!"

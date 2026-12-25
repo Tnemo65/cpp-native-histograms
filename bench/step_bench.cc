@@ -26,7 +26,7 @@ int main() {
     nh::Histogram h, h11({}, eleven);
     std::vector<std::uint64_t> flat(4096);
     double sum = 0;
-    t("nothing (loop)", [&](double x) { asm volatile("" :: "x"(x)); });
+    t("nothing (loop)", [&](double x) { asm volatile("" :: "m"(x)); });
     t("find the bucket", [&](double x) { sink += nh::detail::finest_index(x); asm volatile("" :: "r"(sink)); });
     t("find 1 of 11 ordinary buckets", [&](double x) { sink += std::lower_bound(eleven.begin(), eleven.end(), x) - eleven.begin(); asm volatile("" :: "r"(sink)); });
     t("our lock and unlock", [&](double) { lock.Try(); asm volatile("" ::: "memory"); lock.Release(); });

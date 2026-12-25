@@ -1,0 +1,421 @@
+load,threads,block,version,ns_per_value
+RocksDB reads,1,0,no timing,2281.427
+RocksDB reads,1,0,ours 0.2,2305.014
+RocksDB reads,1,0,clock only,2285.585
+RocksDB reads,1,0,prometheus-cpp,2189.707
+RocksDB reads,1,0,prometheus-cpp again,2212.891
+RocksDB reads,1,0,ours 0.1,2325.758
+RocksDB reads,1,0,ours 0.2 + 11 ordinary,2326.342
+RocksDB reads,1,1,prometheus-cpp,2341.168
+RocksDB reads,1,1,ours 0.2,2283.350
+RocksDB reads,1,1,ours 0.2 + 11 ordinary,2167.486
+RocksDB reads,1,1,prometheus-cpp again,2261.119
+RocksDB reads,1,1,ours 0.1,2388.676
+RocksDB reads,1,1,clock only,2343.213
+RocksDB reads,1,1,no timing,2226.097
+RocksDB reads,1,2,ours 0.1,2413.688
+RocksDB reads,1,2,prometheus-cpp again,2237.332
+RocksDB reads,1,2,ours 0.2 + 11 ordinary,2221.924
+RocksDB reads,1,2,ours 0.2,2250.209
+RocksDB reads,1,2,prometheus-cpp,2321.507
+RocksDB reads,1,2,clock only,2159.407
+RocksDB reads,1,2,no timing,1836.710
+RocksDB reads,1,3,no timing,2273.756
+RocksDB reads,1,3,ours 0.1,2342.045
+RocksDB reads,1,3,prometheus-cpp again,2175.268
+RocksDB reads,1,3,prometheus-cpp,2239.195
+RocksDB reads,1,3,clock only,2281.294
+RocksDB reads,1,3,ours 0.2,2309.168
+RocksDB reads,1,3,ours 0.2 + 11 ordinary,1917.700
+RocksDB reads,1,4,no timing,1700.604
+RocksDB reads,1,4,ours 0.2 + 11 ordinary,2208.944
+RocksDB reads,1,4,ours 0.1,2310.584
+RocksDB reads,1,4,ours 0.2,1774.535
+RocksDB reads,1,4,prometheus-cpp,1735.741
+RocksDB reads,1,4,prometheus-cpp again,1997.634
+RocksDB reads,1,4,clock only,2239.319
+RocksDB reads,1,5,ours 0.2 + 11 ordinary,2243.755
+RocksDB reads,1,5,prometheus-cpp,1791.290
+RocksDB reads,1,5,prometheus-cpp again,1745.123
+RocksDB reads,1,5,ours 0.2,1787.529
+RocksDB reads,1,5,ours 0.1,2282.399
+RocksDB reads,1,5,clock only,1887.058
+RocksDB reads,1,5,no timing,1669.911
+RocksDB reads,1,6,ours 0.1,2301.325
+RocksDB reads,1,6,clock only,2223.595
+RocksDB reads,1,6,prometheus-cpp,1977.055
+RocksDB reads,1,6,no timing,2176.730
+RocksDB reads,1,6,prometheus-cpp again,1904.547
+RocksDB reads,1,6,ours 0.2 + 11 ordinary,1730.542
+RocksDB reads,1,6,ours 0.2,1760.993
+RocksDB reads,1,7,ours 0.1,2313.615
+RocksDB reads,1,7,prometheus-cpp again,1776.824
+RocksDB reads,1,7,ours 0.2 + 11 ordinary,1734.977
+RocksDB reads,1,7,clock only,2004.098
+RocksDB reads,1,7,no timing,2170.550
+RocksDB reads,1,7,prometheus-cpp,2219.294
+RocksDB reads,1,7,ours 0.2,2269.417
+RocksDB reads,1,8,ours 0.2 + 11 ordinary,2246.062
+RocksDB reads,1,8,clock only,2229.812
+RocksDB reads,1,8,ours 0.1,2240.463
+RocksDB reads,1,8,prometheus-cpp again,2214.205
+RocksDB reads,1,8,no timing,2195.188
+RocksDB reads,1,8,ours 0.2,2038.248
+RocksDB reads,1,8,prometheus-cpp,1777.609
+RocksDB reads,1,9,prometheus-cpp,2253.692
+RocksDB reads,1,9,no timing,1855.268
+RocksDB reads,1,9,prometheus-cpp again,2230.848
+RocksDB reads,1,9,ours 0.1,1915.342
+RocksDB reads,1,9,clock only,1720.756
+RocksDB reads,1,9,ours 0.2,1745.688
+RocksDB reads,1,9,ours 0.2 + 11 ordinary,2225.524
+RocksDB reads,1,10,clock only,2208.625
+RocksDB reads,1,10,no timing,2205.141
+RocksDB reads,1,10,ours 0.2,2220.385
+RocksDB reads,1,10,prometheus-cpp again,2260.806
+RocksDB reads,1,10,ours 0.1,2091.366
+RocksDB reads,1,10,prometheus-cpp,2167.587
+RocksDB reads,1,10,ours 0.2 + 11 ordinary,2255.130
+RocksDB reads,1,11,ours 0.1,2310.442
+RocksDB reads,1,11,no timing,2126.925
+RocksDB reads,1,11,prometheus-cpp,2293.920
+RocksDB reads,1,11,clock only,2236.118
+RocksDB reads,1,11,ours 0.2 + 11 ordinary,2254.752
+RocksDB reads,1,11,prometheus-cpp again,2308.663
+RocksDB reads,1,11,ours 0.2,1749.005
+RocksDB reads,1,12,ours 0.1,2276.382
+RocksDB reads,1,12,ours 0.2,2173.075
+RocksDB reads,1,12,prometheus-cpp again,2205.417
+RocksDB reads,1,12,ours 0.2 + 11 ordinary,2175.249
+RocksDB reads,1,12,no timing,1941.141
+RocksDB reads,1,12,prometheus-cpp,1705.893
+RocksDB reads,1,12,clock only,1712.654
+RocksDB reads,1,13,prometheus-cpp,2204.771
+RocksDB reads,1,13,ours 0.2,1772.452
+RocksDB reads,1,13,ours 0.1,1877.929
+RocksDB reads,1,13,no timing,2146.282
+RocksDB reads,1,13,prometheus-cpp again,2198.956
+RocksDB reads,1,13,ours 0.2 + 11 ordinary,1739.298
+RocksDB reads,1,13,clock only,2003.937
+RocksDB reads,1,14,ours 0.2,1765.819
+RocksDB reads,1,14,ours 0.2 + 11 ordinary,1736.584
+RocksDB reads,1,14,prometheus-cpp,2219.466
+RocksDB reads,1,14,no timing,2113.804
+RocksDB reads,1,14,ours 0.1,2183.484
+RocksDB reads,1,14,clock only,2164.727
+RocksDB reads,1,14,prometheus-cpp again,1795.675
+RocksDB reads,1,15,clock only,1720.943
+RocksDB reads,1,15,ours 0.2 + 11 ordinary,2206.525
+RocksDB reads,1,15,ours 0.1,2158.117
+RocksDB reads,1,15,prometheus-cpp,2283.311
+RocksDB reads,1,15,no timing,1991.867
+RocksDB reads,1,15,prometheus-cpp again,1750.977
+RocksDB reads,1,15,ours 0.2,1740.737
+RocksDB reads,1,16,ours 0.2,1885.812
+RocksDB reads,1,16,prometheus-cpp,2289.875
+RocksDB reads,1,16,ours 0.1,2204.226
+RocksDB reads,1,16,ours 0.2 + 11 ordinary,2182.015
+RocksDB reads,1,16,clock only,1955.685
+RocksDB reads,1,16,no timing,1672.649
+RocksDB reads,1,16,prometheus-cpp again,1785.217
+RocksDB reads,1,17,prometheus-cpp again,2310.932
+RocksDB reads,1,17,no timing,2187.807
+RocksDB reads,1,17,clock only,1744.703
+RocksDB reads,1,17,ours 0.2,1733.551
+RocksDB reads,1,17,ours 0.2 + 11 ordinary,1725.923
+RocksDB reads,1,17,prometheus-cpp,2005.235
+RocksDB reads,1,17,ours 0.1,2303.792
+RocksDB reads,1,18,ours 0.2 + 11 ordinary,1871.167
+RocksDB reads,1,18,no timing,1851.926
+RocksDB reads,1,18,clock only,1974.711
+RocksDB reads,1,18,ours 0.2,1743.521
+RocksDB reads,1,18,ours 0.1,2157.027
+RocksDB reads,1,18,prometheus-cpp again,2246.183
+RocksDB reads,1,18,prometheus-cpp,1915.214
+RocksDB reads,1,19,ours 0.2,2113.397
+RocksDB reads,1,19,no timing,1863.362
+RocksDB reads,1,19,prometheus-cpp,1773.742
+RocksDB reads,1,19,clock only,1994.083
+RocksDB reads,1,19,prometheus-cpp again,1919.499
+RocksDB reads,1,19,ours 0.2 + 11 ordinary,2189.524
+RocksDB reads,1,19,ours 0.1,2300.202
+RocksDB reads,8,0,prometheus-cpp again,734.705
+RocksDB reads,8,0,ours 0.1,789.352
+RocksDB reads,8,0,ours 0.2,640.529
+RocksDB reads,8,0,clock only,666.984
+RocksDB reads,8,0,no timing,666.891
+RocksDB reads,8,0,ours 0.2 + 11 ordinary,633.306
+RocksDB reads,8,0,prometheus-cpp,705.535
+RocksDB reads,8,1,clock only,638.606
+RocksDB reads,8,1,prometheus-cpp,782.758
+RocksDB reads,8,1,no timing,602.341
+RocksDB reads,8,1,ours 0.2,634.380
+RocksDB reads,8,1,ours 0.2 + 11 ordinary,649.533
+RocksDB reads,8,1,prometheus-cpp again,734.876
+RocksDB reads,8,1,ours 0.1,820.959
+RocksDB reads,8,2,no timing,611.491
+RocksDB reads,8,2,prometheus-cpp again,711.433
+RocksDB reads,8,2,ours 0.2 + 11 ordinary,686.735
+RocksDB reads,8,2,clock only,643.236
+RocksDB reads,8,2,ours 0.2,690.762
+RocksDB reads,8,2,ours 0.1,858.849
+RocksDB reads,8,2,prometheus-cpp,749.795
+RocksDB reads,8,3,ours 0.1,801.399
+RocksDB reads,8,3,clock only,653.600
+RocksDB reads,8,3,prometheus-cpp,721.739
+RocksDB reads,8,3,ours 0.2 + 11 ordinary,664.051
+RocksDB reads,8,3,no timing,581.380
+RocksDB reads,8,3,prometheus-cpp again,758.602
+RocksDB reads,8,3,ours 0.2,649.594
+RocksDB reads,8,4,prometheus-cpp again,773.817
+RocksDB reads,8,4,clock only,644.910
+RocksDB reads,8,4,prometheus-cpp,733.552
+RocksDB reads,8,4,ours 0.1,777.718
+RocksDB reads,8,4,ours 0.2,606.366
+RocksDB reads,8,4,ours 0.2 + 11 ordinary,606.123
+RocksDB reads,8,4,no timing,572.992
+RocksDB reads,8,5,clock only,589.084
+RocksDB reads,8,5,ours 0.1,744.687
+RocksDB reads,8,5,no timing,571.577
+RocksDB reads,8,5,ours 0.2 + 11 ordinary,607.306
+RocksDB reads,8,5,prometheus-cpp,693.508
+RocksDB reads,8,5,ours 0.2,602.436
+RocksDB reads,8,5,prometheus-cpp again,686.487
+RocksDB reads,8,6,ours 0.1,750.501
+RocksDB reads,8,6,ours 0.2 + 11 ordinary,606.020
+RocksDB reads,8,6,no timing,581.132
+RocksDB reads,8,6,prometheus-cpp,679.119
+RocksDB reads,8,6,clock only,595.447
+RocksDB reads,8,6,ours 0.2,601.630
+RocksDB reads,8,6,prometheus-cpp again,688.903
+RocksDB reads,8,7,prometheus-cpp again,694.078
+RocksDB reads,8,7,ours 0.2 + 11 ordinary,600.990
+RocksDB reads,8,7,no timing,575.197
+RocksDB reads,8,7,clock only,602.881
+RocksDB reads,8,7,prometheus-cpp,727.437
+RocksDB reads,8,7,ours 0.2,609.299
+RocksDB reads,8,7,ours 0.1,856.579
+RocksDB reads,8,8,prometheus-cpp,721.656
+RocksDB reads,8,8,clock only,622.695
+RocksDB reads,8,8,ours 0.2,638.930
+RocksDB reads,8,8,no timing,588.262
+RocksDB reads,8,8,ours 0.1,783.163
+RocksDB reads,8,8,prometheus-cpp again,765.968
+RocksDB reads,8,8,ours 0.2 + 11 ordinary,690.441
+RocksDB reads,8,9,ours 0.2,673.879
+RocksDB reads,8,9,ours 0.2 + 11 ordinary,662.724
+RocksDB reads,8,9,no timing,664.265
+RocksDB reads,8,9,prometheus-cpp again,729.434
+RocksDB reads,8,9,ours 0.1,877.143
+RocksDB reads,8,9,clock only,696.546
+RocksDB reads,8,9,prometheus-cpp,795.946
+RocksDB reads,8,10,prometheus-cpp,740.976
+RocksDB reads,8,10,no timing,617.909
+RocksDB reads,8,10,ours 0.2 + 11 ordinary,656.492
+RocksDB reads,8,10,prometheus-cpp again,769.625
+RocksDB reads,8,10,clock only,674.075
+RocksDB reads,8,10,ours 0.2,705.358
+RocksDB reads,8,10,ours 0.1,892.367
+RocksDB reads,8,11,ours 0.2 + 11 ordinary,661.177
+RocksDB reads,8,11,ours 0.1,827.358
+RocksDB reads,8,11,prometheus-cpp again,761.489
+RocksDB reads,8,11,ours 0.2,684.209
+RocksDB reads,8,11,clock only,623.562
+RocksDB reads,8,11,prometheus-cpp,698.556
+RocksDB reads,8,11,no timing,626.829
+RocksDB reads,8,12,prometheus-cpp,741.048
+RocksDB reads,8,12,clock only,664.142
+RocksDB reads,8,12,prometheus-cpp again,770.238
+RocksDB reads,8,12,no timing,663.097
+RocksDB reads,8,12,ours 0.1,836.316
+RocksDB reads,8,12,ours 0.2,722.626
+RocksDB reads,8,12,ours 0.2 + 11 ordinary,636.690
+RocksDB reads,8,13,ours 0.2 + 11 ordinary,631.517
+RocksDB reads,8,13,prometheus-cpp,730.712
+RocksDB reads,8,13,ours 0.1,822.711
+RocksDB reads,8,13,ours 0.2,702.443
+RocksDB reads,8,13,clock only,687.297
+RocksDB reads,8,13,prometheus-cpp again,771.599
+RocksDB reads,8,13,no timing,636.867
+RocksDB reads,8,14,no timing,664.139
+RocksDB reads,8,14,ours 0.1,845.234
+RocksDB reads,8,14,clock only,701.275
+RocksDB reads,8,14,prometheus-cpp again,784.246
+RocksDB reads,8,14,ours 0.2 + 11 ordinary,639.859
+RocksDB reads,8,14,ours 0.2,662.879
+RocksDB reads,8,14,prometheus-cpp,769.453
+RocksDB reads,8,15,ours 0.2,642.188
+RocksDB reads,8,15,prometheus-cpp again,728.050
+RocksDB reads,8,15,no timing,644.733
+RocksDB reads,8,15,clock only,664.974
+RocksDB reads,8,15,ours 0.1,823.356
+RocksDB reads,8,15,ours 0.2 + 11 ordinary,689.277
+RocksDB reads,8,15,prometheus-cpp,741.194
+RocksDB reads,8,16,no timing,677.507
+RocksDB reads,8,16,prometheus-cpp,803.994
+RocksDB reads,8,16,ours 0.1,849.141
+RocksDB reads,8,16,ours 0.2 + 11 ordinary,701.809
+RocksDB reads,8,16,prometheus-cpp again,771.224
+RocksDB reads,8,16,ours 0.2,695.240
+RocksDB reads,8,16,clock only,658.557
+RocksDB reads,8,17,ours 0.2 + 11 ordinary,668.312
+RocksDB reads,8,17,clock only,650.478
+RocksDB reads,8,17,prometheus-cpp,738.766
+RocksDB reads,8,17,ours 0.1,811.586
+RocksDB reads,8,17,no timing,641.407
+RocksDB reads,8,17,ours 0.2,671.361
+RocksDB reads,8,17,prometheus-cpp again,714.931
+RocksDB reads,8,18,clock only,624.454
+RocksDB reads,8,18,ours 0.2 + 11 ordinary,674.860
+RocksDB reads,8,18,ours 0.1,865.461
+RocksDB reads,8,18,ours 0.2,724.949
+RocksDB reads,8,18,prometheus-cpp again,726.839
+RocksDB reads,8,18,no timing,655.857
+RocksDB reads,8,18,prometheus-cpp,740.144
+RocksDB reads,8,19,clock only,643.681
+RocksDB reads,8,19,ours 0.2,650.628
+RocksDB reads,8,19,ours 0.1,786.033
+RocksDB reads,8,19,prometheus-cpp again,702.908
+RocksDB reads,8,19,no timing,591.154
+RocksDB reads,8,19,prometheus-cpp,678.695
+RocksDB reads,8,19,ours 0.2 + 11 ordinary,630.889
+RocksDB reads,20,0,prometheus-cpp,731.371
+RocksDB reads,20,0,ours 0.2,661.862
+RocksDB reads,20,0,ours 0.1,846.411
+RocksDB reads,20,0,no timing,642.524
+RocksDB reads,20,0,ours 0.2 + 11 ordinary,695.723
+RocksDB reads,20,0,prometheus-cpp again,739.940
+RocksDB reads,20,0,clock only,679.996
+RocksDB reads,20,1,no timing,676.831
+RocksDB reads,20,1,clock only,668.154
+RocksDB reads,20,1,prometheus-cpp,786.944
+RocksDB reads,20,1,ours 0.2 + 11 ordinary,672.550
+RocksDB reads,20,1,ours 0.1,855.274
+RocksDB reads,20,1,prometheus-cpp again,741.880
+RocksDB reads,20,1,ours 0.2,618.983
+RocksDB reads,20,2,ours 0.2,601.344
+RocksDB reads,20,2,ours 0.1,767.429
+RocksDB reads,20,2,clock only,604.372
+RocksDB reads,20,2,prometheus-cpp,776.336
+RocksDB reads,20,2,ours 0.2 + 11 ordinary,689.930
+RocksDB reads,20,2,prometheus-cpp again,775.125
+RocksDB reads,20,2,no timing,623.229
+RocksDB reads,20,3,prometheus-cpp again,717.000
+RocksDB reads,20,3,prometheus-cpp,792.425
+RocksDB reads,20,3,no timing,617.467
+RocksDB reads,20,3,ours 0.2 + 11 ordinary,639.250
+RocksDB reads,20,3,clock only,654.838
+RocksDB reads,20,3,ours 0.1,815.504
+RocksDB reads,20,3,ours 0.2,654.672
+RocksDB reads,20,4,ours 0.2,656.252
+RocksDB reads,20,4,prometheus-cpp,723.149
+RocksDB reads,20,4,no timing,617.717
+RocksDB reads,20,4,prometheus-cpp again,749.721
+RocksDB reads,20,4,ours 0.2 + 11 ordinary,651.318
+RocksDB reads,20,4,ours 0.1,815.012
+RocksDB reads,20,4,clock only,656.958
+RocksDB reads,20,5,clock only,628.692
+RocksDB reads,20,5,no timing,627.330
+RocksDB reads,20,5,prometheus-cpp,722.510
+RocksDB reads,20,5,ours 0.2,707.537
+RocksDB reads,20,5,prometheus-cpp again,788.479
+RocksDB reads,20,5,ours 0.2 + 11 ordinary,644.326
+RocksDB reads,20,5,ours 0.1,867.816
+RocksDB reads,20,6,no timing,615.366
+RocksDB reads,20,6,prometheus-cpp,721.403
+RocksDB reads,20,6,ours 0.1,782.010
+RocksDB reads,20,6,prometheus-cpp again,689.417
+RocksDB reads,20,6,ours 0.2 + 11 ordinary,645.788
+RocksDB reads,20,6,ours 0.2,654.748
+RocksDB reads,20,6,clock only,638.627
+RocksDB reads,20,7,prometheus-cpp,715.779
+RocksDB reads,20,7,clock only,593.046
+RocksDB reads,20,7,ours 0.1,836.071
+RocksDB reads,20,7,ours 0.2,697.094
+RocksDB reads,20,7,no timing,610.133
+RocksDB reads,20,7,ours 0.2 + 11 ordinary,642.987
+RocksDB reads,20,7,prometheus-cpp again,737.660
+RocksDB reads,20,8,ours 0.1,860.473
+RocksDB reads,20,8,prometheus-cpp,740.621
+RocksDB reads,20,8,clock only,664.061
+RocksDB reads,20,8,prometheus-cpp again,712.564
+RocksDB reads,20,8,ours 0.2 + 11 ordinary,645.276
+RocksDB reads,20,8,no timing,600.815
+RocksDB reads,20,8,ours 0.2,649.286
+RocksDB reads,20,9,ours 0.2 + 11 ordinary,684.485
+RocksDB reads,20,9,prometheus-cpp,784.705
+RocksDB reads,20,9,ours 0.1,852.698
+RocksDB reads,20,9,clock only,659.446
+RocksDB reads,20,9,no timing,592.701
+RocksDB reads,20,9,prometheus-cpp again,771.063
+RocksDB reads,20,9,ours 0.2,661.983
+RocksDB reads,20,10,prometheus-cpp again,737.511
+RocksDB reads,20,10,ours 0.1,872.005
+RocksDB reads,20,10,no timing,682.767
+RocksDB reads,20,10,clock only,639.526
+RocksDB reads,20,10,ours 0.2 + 11 ordinary,679.469
+RocksDB reads,20,10,prometheus-cpp,760.965
+RocksDB reads,20,10,ours 0.2,629.079
+RocksDB reads,20,11,no timing,613.705
+RocksDB reads,20,11,prometheus-cpp again,722.015
+RocksDB reads,20,11,ours 0.1,841.989
+RocksDB reads,20,11,ours 0.2 + 11 ordinary,702.088
+RocksDB reads,20,11,prometheus-cpp,734.647
+RocksDB reads,20,11,clock only,694.608
+RocksDB reads,20,11,ours 0.2,650.105
+RocksDB reads,20,12,prometheus-cpp,743.331
+RocksDB reads,20,12,clock only,625.906
+RocksDB reads,20,12,ours 0.2,671.269
+RocksDB reads,20,12,no timing,586.245
+RocksDB reads,20,12,ours 0.2 + 11 ordinary,634.790
+RocksDB reads,20,12,prometheus-cpp again,699.921
+RocksDB reads,20,12,ours 0.1,786.694
+RocksDB reads,20,13,prometheus-cpp,734.013
+RocksDB reads,20,13,prometheus-cpp again,731.987
+RocksDB reads,20,13,ours 0.2,688.526
+RocksDB reads,20,13,clock only,650.466
+RocksDB reads,20,13,no timing,576.817
+RocksDB reads,20,13,ours 0.1,762.347
+RocksDB reads,20,13,ours 0.2 + 11 ordinary,610.490
+RocksDB reads,20,14,prometheus-cpp,720.929
+RocksDB reads,20,14,prometheus-cpp again,708.404
+RocksDB reads,20,14,ours 0.2 + 11 ordinary,639.917
+RocksDB reads,20,14,clock only,597.543
+RocksDB reads,20,14,no timing,584.666
+RocksDB reads,20,14,ours 0.2,639.094
+RocksDB reads,20,14,ours 0.1,828.959
+RocksDB reads,20,15,ours 0.2 + 11 ordinary,662.442
+RocksDB reads,20,15,ours 0.2,682.443
+RocksDB reads,20,15,prometheus-cpp,756.097
+RocksDB reads,20,15,ours 0.1,823.700
+RocksDB reads,20,15,no timing,613.832
+RocksDB reads,20,15,clock only,606.508
+RocksDB reads,20,15,prometheus-cpp again,691.482
+RocksDB reads,20,16,ours 0.2 + 11 ordinary,608.284
+RocksDB reads,20,16,ours 0.1,798.019
+RocksDB reads,20,16,clock only,694.294
+RocksDB reads,20,16,prometheus-cpp,798.141
+RocksDB reads,20,16,ours 0.2,684.749
+RocksDB reads,20,16,no timing,636.039
+RocksDB reads,20,16,prometheus-cpp again,759.780
+RocksDB reads,20,17,prometheus-cpp again,771.649
+RocksDB reads,20,17,clock only,695.295
+RocksDB reads,20,17,no timing,678.846
+RocksDB reads,20,17,ours 0.1,783.464
+RocksDB reads,20,17,prometheus-cpp,700.037
+RocksDB reads,20,17,ours 0.2,601.936
+RocksDB reads,20,17,ours 0.2 + 11 ordinary,606.387
+RocksDB reads,20,18,ours 0.2,603.907
+RocksDB reads,20,18,clock only,594.602
+RocksDB reads,20,18,ours 0.2 + 11 ordinary,609.276
+RocksDB reads,20,18,prometheus-cpp again,753.204
+RocksDB reads,20,18,ours 0.1,783.422
+RocksDB reads,20,18,no timing,635.090
+RocksDB reads,20,18,prometheus-cpp,734.215
+RocksDB reads,20,19,ours 0.2,635.258
+RocksDB reads,20,19,prometheus-cpp again,737.306
+RocksDB reads,20,19,ours 0.1,900.104
+RocksDB reads,20,19,clock only,655.626
+RocksDB reads,20,19,ours 0.2 + 11 ordinary,689.999
+RocksDB reads,20,19,prometheus-cpp,748.537
+RocksDB reads,20,19,no timing,674.083

@@ -1,0 +1,17 @@
+ns per value    scraping       p50     p99     p99.9    p99.99     slowest      sleeps
+prometheus-cpp  no             780   31442     55005     82398     2981327     1881394
+ours 0.1        no             612   34694     64456     97738     1644365     1399072
+ours 0.2        no              36      40        48       216     5836687           4
+no recording    no              28      32        32        40     7002392           3
+prometheus-cpp  yes            780   31678     57280     93242     2048383     1918846
+ours 0.1        yes            612   34490     64180     98797     3515583     1430997
+ours 0.2        yes             36      44        44       176    10003295          41
+no recording    yes             28      32        32        40     6046829         171
+prometheus-cpp  no             800   30794     53136     79743     5341966     1928013
+ours 0.1        no             640   34438     63220     96946     2476257     1482339
+ours 0.2        no              36      40        68       324     7002639           4
+no recording    no              28      32        32        40     6003051           4
+prometheus-cpp  yes            804   30122     50789     73675     2611649     1982737
+ours 0.1        yes            620   34086     61932     92154     1992607     1461319
+ours 0.2        yes             36      40        40       200     6006628          36
+no recording    yes             28      32        36        40     6002684         156

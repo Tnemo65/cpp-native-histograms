@@ -1,0 +1,83 @@
+go: downloading github.com/prometheus/client_golang v1.22.0
+go: downloading github.com/prometheus/client_model v0.6.1
+go: downloading google.golang.org/protobuf v1.36.5
+go: downloading github.com/beorn7/perks v1.0.1
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/prometheus/common v0.62.0
+go: downloading github.com/prometheus/procfs v0.15.1
+go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+go: downloading golang.org/x/sys v0.30.0
+== 1. Threads: nothing lost, every snapshot adds up
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 1428 snapshots checked
+PASS  one thread never makes extra copies
+PASS  a crowded histogram gets extra copies
+PASS  every snapshot adds up
+PASS  no count ever falls between snapshots
+PASS  nothing lost
+PASS  the bucket limit holds
+PASS  same buckets as one thread
+PASS  same ordinary buckets as one thread
+PASS  same sum as one thread
+      coarse copy first, fine ones later:
+PASS  extra copies were made
+PASS  one of them is coarse
+PASS  added up exactly
+      fine copies first, a coarse one later:
+PASS  extra copies were made
+PASS  one of them is coarse
+PASS  added up exactly
+      0 of 1000 evenly used histograms made extra copies
+PASS  evenly spread load makes no extra copies
+PASS  values very far apart
+
+== 2. Same values through our code and the official Go client
+empty histogram             39 cases, 0 different
+special value              780 cases, 0 different
+on or beside a limit    502866 cases, 0 different
+random stream             4000 cases, 0 different
+streams where buckets were merged: 2182
+RESULT: no differences from the Go client
+
+== 3. The published bucket numbers
+PASS: 13970 values, 0 in a different bucket from the Go client
+PASS: ordinary buckets, 7810 cases, 0 different
+
+== 4. A real Prometheus server
+PASS  scrape: classic
+PASS  scrape: target
+PASS  one value is stored as a native histogram
+PASS  count and sum  (1, 0.0042)
+PASS  0.0042 is inside its bucket  (0.00390625 to 0.004259795830723663)
+
+p99 in ms          true            native       tuned classic
+normal            2.010    2.024 ( +0.7%)     2.089 (  +3.9%)
+4x_slower         8.041    8.095 ( +0.7%)     2.696 ( -66.5%)
+20x_slower       40.204   40.288 ( +0.2%)     2.696 ( -93.3%)
+
+PASS  native p99 within 5% of the truth in all three cases
+series stored for the three cases, target: 3
+series stored for the three cases, classic: 42
+
+RESULT: all checks passed
+
+== 5. Beside prometheus-cpp
+PASS: 11 good and 16 bad texts, 0 handled wrongly
+PASS  servers start
+PASS  a browser or curl gets readable text
+PASS  compressed when asked, and the same after unpacking  (1160 to 400 bytes)
+PASS  compressed when asked, and the same after unpacking  (663 to 452 bytes)
+PASS  scrape: before
+PASS  scrape: ordinary_native
+PASS  scrape: ours_both
+PASS  scrape: ours_native_only
+PASS  scrape: ours_text
+PASS  the ordinary endpoint sends the expected 21 series  (21)
+PASS  same series and values from our endpoint, native off
+PASS  same series and values from our endpoint, native on
+PASS  native histogram arrives through our endpoint
+PASS  native histogram can't arrive through the ordinary one
+PASS  without always_scrape_classic_histograms, only the switched histogram loses its old buckets  (6 series lost)
+PASS  its p99 is within 5% of the true 1.98  (1.979)
+PASS  one warning, for the scrape that can't carry native histograms  (native histograms: Prometheus asked for text, which can only carry ordinary buckets. Set 'scrape_native_histograms: true' for this job in prometheus.yml.)
+
+RESULT: all checks passed

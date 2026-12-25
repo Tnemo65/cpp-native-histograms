@@ -1,0 +1,130 @@
+== Several copies of the counters, with the race detector on
+PASS  one thread never makes extra copies
+PASS  a crowded histogram gets extra copies
+PASS  every snapshot adds up
+PASS  no count ever falls between snapshots
+PASS  nothing lost
+PASS  the bucket limit holds
+PASS  same buckets as one thread
+PASS  same ordinary buckets as one thread
+PASS  same sum as one thread
+      coarse copy first, fine ones later:
+PASS  extra copies were made
+PASS  one of them is coarse
+PASS  added up exactly
+      fine copies first, a coarse one later:
+PASS  extra copies were made
+PASS  one of them is coarse
+PASS  added up exactly
+      0 of 1000 evenly used histograms made extra copies
+PASS  evenly spread load makes no extra copies
+PASS  values very far apart
+
+== Several copies, with memory and undefined-behaviour checks on
+PASS  one thread never makes extra copies
+PASS  a crowded histogram gets extra copies
+PASS  every snapshot adds up
+PASS  no count ever falls between snapshots
+PASS  nothing lost
+PASS  the bucket limit holds
+PASS  same buckets as one thread
+PASS  same ordinary buckets as one thread
+PASS  same sum as one thread
+      coarse copy first, fine ones later:
+PASS  extra copies were made
+PASS  one of them is coarse
+PASS  added up exactly
+      fine copies first, a coarse one later:
+PASS  extra copies were made
+PASS  one of them is coarse
+PASS  added up exactly
+      0 of 1000 evenly used histograms made extra copies
+PASS  evenly spread load makes no extra copies
+PASS  values very far apart
+
+== Broken on purpose: forgets_first_copy
+FAIL  nothing lost
+FAIL  same buckets as one thread
+FAIL  same ordinary buckets as one thread
+caught
+
+== Broken on purpose: mixes_resolutions
+FAIL  no count ever falls between snapshots
+FAIL  added up exactly
+caught
+
+== Broken on purpose: copies_too_eagerly
+FAIL  evenly spread load makes no extra copies
+caught
+
+== Broken on purpose: lock_without_order
+SUMMARY: ThreadSanitizer: data race /tmp/tmp.nQtzw00yGM/lock_without_order/native_histogra
+caught
+
+== Threads, with the race detector on
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 798 snapshots checked
+
+== Go comparison, with memory and undefined-behaviour checks on
+empty histogram             39 cases, 0 different
+special value              780 cases, 0 different
+on or beside a limit    502866 cases, 0 different
+random stream             4000 cases, 0 different
+streams where buckets were merged: 2182
+RESULT: no differences from the Go client
+
+== The newest Go client (v1.25.0), as well as the one the normal checks use
+empty histogram             39 cases, 0 different
+special value              780 cases, 0 different
+on or beside a limit    502866 cases, 0 different
+random stream             4000 cases, 0 different
+streams where buckets were merged: 2182
+RESULT: no differences from the Go client
+
+== Broken on purpose: calculated_limits
+on or beside a limit    502866 cases, 90468 different
+caught
+
+== Broken on purpose: limit_goes_up
+special value              780 cases, 166 different
+on or beside a limit    502866 cases, 158471 different
+random stream             4000 cases, 2176 different
+caught
+
+== Broken on purpose: skips_merge_near_zero
+random stream             4000 cases, 12 different
+caught
+
+== Broken on purpose: skips_merge_when_usual
+random stream             4000 cases, 67 different
+caught
+
+== Broken on purpose: ignores_zero_range
+random stream             4000 cases, 550 different
+caught
+
+== Broken on purpose: ordinary_goes_up
+special value              780 cases, 156 different
+random stream             4000 cases, 1953 different
+caught
+
+== Broken on purpose: bucket limits sent with 17 digits
+FAIL  same series and values from our endpoint, native on
+FAIL  without always_scrape_classic_histograms, only the switched histogram loses its old buckets  (8 series lost)
+caught
+
+== Beside prometheus-cpp, with memory and undefined-behaviour checks on
+RESULT: all checks passed
+
+== Add-on: recording, adding, removing and scraping at once, with the race detector on
+PASS: 80000 of 80000 recorded while scraping, 1911 short-lived series removed
+PASS: removes only the series asked for, and it starts from zero if added again
+
+== Broken on purpose: a scrape doesn't take the lock
+SUMMARY: ThreadSanitizer: data race
+caught
+
+== Broken on purpose: removing a series doesn't wait for the scrape
+SUMMARY: ThreadSanitizer: data race
+caught
+
+RESULT: all deep checks passed

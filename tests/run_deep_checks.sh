@@ -17,7 +17,7 @@ P
 broken_buckets="calculated_limits limit_goes_up skips_merge_near_zero skips_merge_when_usual ignores_zero_range"
 for b in $broken_buckets; do cp -r include "$work/$b"; done
 python3 -c "print('\n'.join((2**(i/256-1)).hex()+',' for i in range(256)))" > "$work/calculated_limits/nh_bounds.inc"
-sub limit_goes_up $'k += kTable.limit[k] < bits;\n    k += kTable.limit[k] < bits;' $'k += kTable.limit[k] <= bits;\n    k += kTable.limit[k] <= bits;'
+sub limit_goes_up '(cell & kFraction) < bits' '(cell & kFraction) <= bits'
 sub skips_merge_near_zero '++c.zero_count;' '{ ++c.zero_count; return; }'
 sub skips_merge_when_usual 'c.used <= max_buckets_' 'true'
 sub ignores_zero_range 'v > zero_threshold_ && count' 'v > 0 && count'

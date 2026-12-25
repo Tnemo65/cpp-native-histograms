@@ -25,6 +25,14 @@
 #define HAVE_VARIANTS
 #endif
 
+#ifdef HAVE_OTEL  // with its own default settings: 160 buckets, the finest resolution that fits, and it also keeps the lowest and highest value
+#include <opentelemetry/sdk/metrics/aggregation/base2_exponential_histogram_aggregation.h>
+struct OpenTelemetry {
+    opentelemetry::sdk::metrics::Base2ExponentialHistogramAggregation histogram;
+    void Observe(double v) { histogram.Aggregate(v); }
+};
+#endif
+
 struct Nothing { void Observe(double v) { asm volatile("" :: "m"(v)); } };  // what the test itself costs
 
 constexpr int kHistograms = 1000, kPicks = 1 << 14;
@@ -99,13 +107,16 @@ int main(int argc, char** argv) {
     const std::vector<std::pair<const char*, std::function<Result(const std::vector<std::vector<Pick>>&)>>> versions = {
         {"prometheus-cpp", [&](const auto& p) { return run<prometheus::Histogram>([&] { return std::make_unique<prometheus::Histogram>(eleven); }, p); }},
         {"prometheus-cpp again", [&](const auto& p) { return run<prometheus::Histogram>([&] { return std::make_unique<prometheus::Histogram>(eleven); }, p); }},
+#ifdef HAVE_OTEL
+        {"OpenTelemetry", [&](const auto& p) { return run<OpenTelemetry>([&] { return std::make_unique<OpenTelemetry>(); }, p); }},
+#endif
         {"no recording", [&](const auto& p) { return run<Nothing>([&] { return std::make_unique<Nothing>(); }, p); }},
         {"ours 0.1", [&](const auto& p) { return run<nh01::Histogram>([&] { return std::make_unique<nh01::Histogram>(); }, p); }},
         {"ours 0.2", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(); }, p); }},
         {"ours 0.2 + 11 ordinary", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(nh::Options{}, eleven); }, p); }},
 #ifdef HAVE_VARIANTS
-        {"variant: one path for all", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(); }, p); }},
-        {"variant: one path + 11", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(nh_before::Options{}, eleven); }, p); }},
+        {"variant: two looks", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(); }, p); }},
+        {"variant: two looks + 11", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(nh_before::Options{}, eleven); }, p); }},
         {"variant: copy by thread", [&](const auto& p) { return run<nh_by_thread::Histogram>([&] { return std::make_unique<nh_by_thread::Histogram>(); }, p); }},
         {"variant: processor by call", [&](const auto& p) { return run<nh_by_call::Histogram>([&] { return std::make_unique<nh_by_call::Histogram>(); }, p); }},
         {"variant: copies sooner", [&](const auto& p) { return run<nh_eager::Histogram>([&] { return std::make_unique<nh_eager::Histogram>(); }, p); }},

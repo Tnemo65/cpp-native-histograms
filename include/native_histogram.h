@@ -57,37 +57,32 @@ struct Snapshot {
 };
 
 namespace detail {
-// Upper limits of the 256 finest buckets in [0.5, 1), then 1. Coarser buckets use every 2nd, 4th... of them.
-inline constexpr double kBounds[257] = {
+// Upper limits of the 256 finest buckets in [0.5, 1). Coarser buckets use every 2nd, 4th... of them.
+inline constexpr double kBounds[256] = {
 #include "nh_bounds.inc"
-    1.0};
+};
 
-// The limits as whole numbers (the 52 fraction bits of each), and where to start looking for a given value.
+inline constexpr std::uint64_t kFraction = 0xfffffffffffff;  // the 52 fraction bits of a double
+
+// The numbers from 0.5 to 1, cut into 512 equal cells. No cell has more than one limit inside it, so one look is enough.
+// Each cell holds the first limit that isn't below it (its fraction bits), and above that, in 12 bits, that limit's number.
 struct Table {
-    std::uint64_t limit[259] = {};
-    std::uint16_t start[256] = {};
+    std::uint64_t cell[512] = {};
+    bool one_look_is_enough = true;
     constexpr Table() {
-        for (int i = 0; i < 257; ++i) limit[i] = static_cast<std::uint64_t>((kBounds[i] * 2 - 1) * 4503599627370496.0);  // 2^52, exact
-        limit[257] = limit[258] = limit[256];
-        int k = 0;
-        for (std::uint64_t i = 0; i < 256; ++i) {
-            while (limit[k] < i << 44) ++k;
-            start[i] = static_cast<std::uint16_t>(k);
+        std::uint64_t limit[257] = {};
+        for (int k = 0; k < 256; ++k) limit[k] = static_cast<std::uint64_t>((kBounds[k] * 2 - 1) * 4503599627370496.0);  // 2^52, exact
+        limit[256] = kFraction;  // stands for 1, which every fraction is below
+        std::uint64_t k = 0;
+        for (std::uint64_t i = 0; i < 512; ++i) {
+            while (limit[k] < i << 43) ++k;
+            cell[i] = k << 52 | limit[k];
+            if (k < 256 && limit[k + 1] < (i << 43 | kFraction >> 9)) one_look_is_enough = false;
         }
-    }
-    // The largest number of limits between a starting point and the answer.
-    constexpr int MostSteps() const {
-        int most = 0;
-        for (std::uint64_t i = 0; i < 256; ++i) {
-            int k = start[i];
-            while (limit[k] < (i << 44 | 0xfffffffffff)) ++k;
-            if (k - start[i] > most) most = k - start[i];
-        }
-        return most;
     }
 };
 inline constexpr Table kTable;
-static_assert(kTable.MostSteps() == 2, "finest_index takes exactly two steps");
+static_assert(kTable.one_look_is_enough, "finest_index looks at one limit only");
 
 // Bucket number of |v| at schema 8, the finest. v must not be NaN.
 inline int finest_index(double v) {
@@ -101,12 +96,10 @@ inline int finest_index(double v) {
         std::memcpy(&bits, &v, 8);
         exp = static_cast<int>(bits >> 52) - 1022 - 54;
     }
-    bits &= 0xfffffffffffff;
+    bits &= kFraction;
     // First limit that is >= the fraction. No branches, because a processor can't guess them for random values.
-    unsigned k = kTable.start[bits >> 44];
-    k += kTable.limit[k] < bits;
-    k += kTable.limit[k] < bits;
-    return static_cast<int>(k) + (exp - 1) * 256;
+    const std::uint64_t cell = kTable.cell[bits >> 43];
+    return static_cast<int>(cell >> 52) + ((cell & kFraction) < bits) + (exp - 1) * 256;
 }
 
 // The same bucket at a coarser schema: 2^by neighbours become one, so divide and round up.

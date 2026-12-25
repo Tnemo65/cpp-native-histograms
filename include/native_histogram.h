@@ -25,6 +25,13 @@
 #endif
 #endif
 
+// ARM processors have had a one-instruction atomic swap since about 2017 (ARMv8.1). Unless told to require it, GCC calls a
+// helper function instead. The race detector can't see inside assembly, so it gets the normal version.
+#if defined(__aarch64__) && defined(__linux__) && defined(__GNUC__) && !defined(__ARM_FEATURE_ATOMICS) && !defined(__SANITIZE_THREAD__)
+#include <sys/auxv.h>
+#define NH_ARM_SWAP
+#endif
+
 // Keep the functions that record a value short and fast: NH_RARE and NH_APART stay out of them, NH_INLINE goes in.
 #if defined(__GNUC__)
 #define NH_RARE __attribute__((noinline, cold))
@@ -189,9 +196,24 @@ private:
 class TinyLock {
 public:
     bool Try() { return !held_.load(std::memory_order_relaxed) && !held_.exchange(true, std::memory_order_acquire); }
+    // The same without ever calling a function, so the caller has no registers to save. May fail even if the lock is free.
+    bool TryQuickly() {
+#ifdef NH_ARM_SWAP
+        static_assert(sizeof held_ == 1, "swpab swaps one byte");
+        if (!kArmSwap || held_.load(std::memory_order_relaxed)) return false;
+        unsigned char was_held;
+        asm(".arch_extension lse\n\tswpab %w2, %w0, %1" : "=r"(was_held), "+Q"(reinterpret_cast<unsigned char&>(held_)) : "r"(1) : "memory");
+        return !was_held;
+#else
+        return Try();
+#endif
+    }
     void Release() { held_.store(false, std::memory_order_release); }
 
 private:
+#ifdef NH_ARM_SWAP
+    static inline const bool kArmSwap = getauxval(AT_HWCAP) & HWCAP_ATOMICS;
+#endif
     std::atomic<bool> held_{false};
 };
 
@@ -358,7 +380,7 @@ private:
     // The usual case: the lock is free and the value belongs in a positive bucket that's already in use.
     // It calls nothing, so nothing is saved before the lock or loaded back after it.
     NH_INLINE void ObserveIn(Copy& c, Copy* more, double v, int finest, std::size_t ordinary) {
-        if (!c.lock.Try()) return ObserveOther(&c, more, v, false);
+        if (!c.lock.TryQuickly()) return ObserveOther(&c, more, v, false);
         std::uint64_t* const count = c.positive.InUse(detail::coarser(finest, 8 - c.schema));
         // Not true for NaN either. A merge can be due from before: see Record.
         const bool usual = v > zero_threshold_ && count && c.used <= max_buckets_ && !c.waited_for.load(std::memory_order_relaxed);
@@ -371,7 +393,7 @@ private:
 
     // Every other case. `locked` says whether this thread already holds the lock of `copy`.
     NH_APART void ObserveOther(Copy* copy, Copy* more, double v, bool locked) {
-        if (!locked) copy = FindFree(copy, more);
+        if (!locked && !copy->lock.Try()) copy = FindFree(copy, more);
         bool crowded;
         {
             const Release release{*copy};
@@ -556,6 +578,7 @@ inline void append_family(std::string& out, const std::string& name, const std::
 
 }  // namespace nh
 #undef NH_READ_CPU
+#undef NH_ARM_SWAP
 #undef NH_RARE
 #undef NH_APART
 #undef NH_INLINE

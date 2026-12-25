@@ -22,6 +22,7 @@ P
 variant by_thread 'cpu >= 0 ? static_cast<unsigned>(cpu) : ThreadNumber()' '[] { static std::atomic<unsigned> next{0}; thread_local const unsigned n = next.fetch_add(1); return n; }()'
 variant by_call '#define NH_READ_CPU' ''
 variant eager 'now - c.counting_since < std::chrono::milliseconds(2)' 'true'
+variant arm_call 'getauxval(AT_HWCAP) & HWCAP_ATOMICS' 'false'
 variant lse '#pragma once' '#pragma once'  # the same code, compiled for ARM processors from 2017 on
 # The library before a bucket could be found with one look.
 git fetch -q --depth 1 origin c82dba5ab82c7168d358e0ee6b4bfa5e8eabc77e

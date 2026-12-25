@@ -17,6 +17,7 @@
 #include "by_thread/native_histogram.h"
 #include "eager/native_histogram.h"
 #ifdef __aarch64__
+#include "arm_call/native_histogram.h"
 #pragma GCC push_options
 #pragma GCC target("+lse")
 #include "lse/native_histogram.h"
@@ -121,6 +122,7 @@ int main(int argc, char** argv) {
         {"variant: processor by call", [&](const auto& p) { return run<nh_by_call::Histogram>([&] { return std::make_unique<nh_by_call::Histogram>(); }, p); }},
         {"variant: copies sooner", [&](const auto& p) { return run<nh_eager::Histogram>([&] { return std::make_unique<nh_eager::Histogram>(); }, p); }},
 #ifdef __aarch64__
+        {"variant: no ARM swap", [&](const auto& p) { return run<nh_arm_call::Histogram>([&] { return std::make_unique<nh_arm_call::Histogram>(); }, p); }},
         {"variant: ARMv8.1", [&](const auto& p) { return run<nh_lse::Histogram>([&] { return std::make_unique<nh_lse::Histogram>(); }, p); }},
         {"variant: ARMv8.1 + 11", [&](const auto& p) { return run<nh_lse::Histogram>([&] { return std::make_unique<nh_lse::Histogram>(nh_lse::Options{}, eleven); }, p); }},
 #endif

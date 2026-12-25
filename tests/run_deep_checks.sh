@@ -52,6 +52,11 @@ echo
 echo "== Threads, with the race detector on"; "$work/tsan" || failed=1
 echo; echo "== Go comparison, with memory and undefined-behaviour checks on"
 "$build/compare_go" "$work/asan" > "$work/out" 2>&1 || failed=1; tail -6 "$work/out"
+echo; echo "== The newest Go client (v1.25.0), as well as the one the normal checks use"
+cp -r tests/compare_go "$work/newest_go"
+(cd "$work/newest_go" && export GOTOOLCHAIN=auto GOFLAGS=-mod=mod && go get github.com/prometheus/client_golang@v1.25.0 && go build -buildvcs=false -o "$work/compare_newest_go" .) > "$work/out" 2>&1 \
+  && "$work/compare_newest_go" "$build/encode_cases" > "$work/out" 2>&1 || failed=1
+tail -6 "$work/out"
 for b in $broken_buckets; do
   echo; echo "== Broken on purpose: $b"
   if "$build/compare_go" "$work/run_$b" > "$work/out" 2>&1; then echo "NOT CAUGHT"; failed=1

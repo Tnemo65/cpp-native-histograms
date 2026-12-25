@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds and runs every measurement against the newest prometheus-cpp we've tested. Usage: bench/run.sh <output folder>
-# Needs g++, cmake, git, python3, zlib1g-dev, libcivetweb-dev and librocksdb-dev.
+# Needs g++, cmake, git, python3, zlib1g-dev, libcivetweb-dev, civetweb and librocksdb-dev.
 set -e
 mkdir -p "$1"; out=$(cd "$1" && pwd); cd "$(dirname "$0")/.."
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT

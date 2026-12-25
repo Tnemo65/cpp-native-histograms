@@ -58,7 +58,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: bash .github/setup.sh zlib1g-dev librocksdb-dev libcivetweb-dev
+      - run: bash .github/setup.sh zlib1g-dev librocksdb-dev libcivetweb-dev civetweb
       - run: mkdir out && bash bench/run.sh "$PWD/out" 2>&1 | tee out/log
         shell: bash
       - uses: actions/upload-artifact@v4

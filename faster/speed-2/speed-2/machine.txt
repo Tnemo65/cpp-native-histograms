@@ -1,6 +1,7 @@
 CPU(s):                                  4
-Model name:                              Intel(R) Xeon(R) 6975P-C
+Model name:                              Intel(R) Xeon(R) 6973P-C
 Thread(s) per core:                      2
+CPU(s) scaling MHz:                      139%
 L1d cache:                               96 KiB (2 instances)
 L2 cache:                                4 MiB (2 instances)
 L3 cache:                                480 MiB (1 instance)

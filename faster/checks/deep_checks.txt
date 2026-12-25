@@ -8,6 +8,8 @@ PASS  the bucket limit holds
 PASS  same buckets as one thread
 PASS  same ordinary buckets as one thread
 PASS  same sum as one thread
+PASS  coarse copy first, fine ones later
+PASS  fine copies first, a coarse one later
       0 of 1000 evenly used histograms made extra copies
 PASS  evenly spread load makes no extra copies
 PASS  values very far apart
@@ -22,6 +24,8 @@ PASS  the bucket limit holds
 PASS  same buckets as one thread
 PASS  same ordinary buckets as one thread
 PASS  same sum as one thread
+PASS  coarse copy first, fine ones later
+PASS  fine copies first, a coarse one later
       0 of 1000 evenly used histograms made extra copies
 PASS  evenly spread load makes no extra copies
 PASS  values very far apart
@@ -33,18 +37,21 @@ FAIL  same ordinary buckets as one thread
 caught
 
 == Broken on purpose: mixes_resolutions
-NOT CAUGHT
+FAIL  no count ever falls between snapshots
+FAIL  coarse copy first, fine ones later
+FAIL  fine copies first, a coarse one later
+caught
 
 == Broken on purpose: copies_too_eagerly
 FAIL  evenly spread load makes no extra copies
 caught
 
 == Broken on purpose: lock_without_order
-SUMMARY: ThreadSanitizer: data race /tmp/tmp.xvmSzQJFMI/lock_without_order/native_histogra
+SUMMARY: ThreadSanitizer: data race /tmp/tmp.NyDhyNdARg/lock_without_order/native_histogra
 caught
 
 == Threads, with the race detector on
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 679 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 754 snapshots checked
 
 == Go comparison, with memory and undefined-behaviour checks on
 empty histogram             39 cases, 0 different
@@ -80,7 +87,7 @@ RESULT: all checks passed
 PASS: 80000 of 80000 recorded while scraping
 
 == Broken on purpose: a scrape doesn't take the lock
-SUMMARY: ThreadSanitizer: SEGV
+SUMMARY: ThreadSanitizer: data race
 caught
 
-RESULT: FAILED
+RESULT: all deep checks passed

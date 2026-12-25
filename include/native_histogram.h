@@ -220,10 +220,11 @@ public:
             std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin());
         Copy* more = more_.load(std::memory_order_acquire);
         Copy* copy = more ? &more[Here()] : &first_;
-        bool crowded = false;
-        if (!copy->lock.Try()) copy = FindFree(copy, more, crowded);
+        if (!copy->lock.Try()) copy = FindFree(copy, more);
+        bool crowded;
         {
             const Release release{*copy};
+            crowded = !more && copy->waited_for.load(std::memory_order_relaxed) && Crowded(*copy);
             Record(*copy, v, nan, finest, classic);
         }
         if (crowded) MakeCopies();
@@ -263,6 +264,7 @@ private:
     // Aligned to two cache lines, because processors often fetch lines in pairs.
     struct alignas(128) Copy {
         mutable detail::TinyLock lock;
+        std::atomic<bool> waited_for{false};  // a thread found the lock taken since this was last cleared
         int schema = 0;
         double sum = 0;
         detail::Counts positive;
@@ -288,26 +290,34 @@ private:
     };
 
     // The copy this thread wanted is in use. Finds one that isn't and holds its lock.
-    Copy* FindFree(Copy* copy, Copy* more, bool& crowded) {
+    static Copy* FindFree(Copy* copy, Copy* more) {
         for (int round = 0;; ++round) {
             if (more) {
                 const unsigned wanted = static_cast<unsigned>(copy - more);
                 for (unsigned i = 1; i <= MostCopies(); ++i)
                     if (Copy& next = more[(wanted + i) % MostCopies()]; next.lock.Try()) return &next;
-            } else if (copy->lock.Try()) {
-                // 64 collisions within 2 ms: threads lose real time here, so more memory is worth it. Counted per
-                // millisecond, not per value, because a thread that has the lock often records dozens of values
-                // before another gets a turn. Per value, a crowd can look like a quiet histogram.
-                if (++copy->collisions == 64) {
-                    const auto now = std::chrono::steady_clock::now();
-                    crowded = now - copy->counting_since < std::chrono::milliseconds(2);
-                    copy->collisions = 0;
-                    copy->counting_since = now;
-                }
-                return copy;
+            } else {
+                copy->waited_for.store(true, std::memory_order_relaxed);
+                if (copy->lock.Try()) return copy;
             }
             detail::wait(round);
         }
+    }
+
+    // Called with the lock held, after another thread found it taken. True if that happens so often that threads lose
+    // real time, so more memory is worth it: 64 collisions within 2 ms.
+    // - Counted per millisecond, not per value, because a thread that has the lock often records dozens of values
+    //   before another gets a turn. Per value, a crowd can look like a quiet histogram.
+    // - Counted by whoever records next, not by the thread that waited, because that one may not get a turn for a while.
+    //   If the system pauses the thread that has the lock, nobody records, so that counts as one collision, not many.
+    static bool Crowded(Copy& c) {
+        c.waited_for.store(false, std::memory_order_relaxed);
+        if (++c.collisions < 64) return false;
+        const auto now = std::chrono::steady_clock::now();
+        const bool often = now - c.counting_since < std::chrono::milliseconds(2);
+        c.collisions = 0;
+        c.counting_since = now;
+        return often;
     }
 
     // As many as the machine runs threads at once. More would only use memory.

@@ -20,7 +20,7 @@ open(path, 'w').write(s.replace(old, new).replace('namespace nh {', f'namespace 
 P
 }
 variant by_thread 'if (const int cpu = sched_getcpu(); cpu >= 0) return static_cast<unsigned>(cpu) % MostCopies();' ''
-variant eager 'now - copy->counting_since < std::chrono::milliseconds(2)' 'true'
+variant eager 'now - c.counting_since < std::chrono::milliseconds(2)' 'true'
 cp -r include "$work/two_writes"
 sed -i 's/mg_write(connection, reply.data(), reply.size());/mg_write(connection, reply.data(), reply.size() - r.body.size()); mg_write(connection, r.body.data(), r.body.size());/' "$work/two_writes/nh_exposer.h"
 grep -q 'reply.size() - r.body' "$work/two_writes/nh_exposer.h"

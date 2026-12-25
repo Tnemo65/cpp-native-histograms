@@ -59,29 +59,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash .github/setup.sh zlib1g-dev librocksdb-dev libcivetweb-dev
-      - run: bash bench/run.sh "$PWD/speed-${{ matrix.machine }}"
+      - run: mkdir out && bash bench/run.sh "$PWD/out" 2>&1 | tee out/log
+        shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "speed-${{ matrix.machine }}", path: "speed-*/"}
+        with: {name: "speed-${{ matrix.machine }}", path: out/}
 
+  # Two jobs, so the quick results don't wait for weakforced.
   publish:
-    needs: [checks, weakforced, speed]
+    needs: [checks, speed]
     if: always()
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
+    permissions: {contents: write}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {path: new}
-      - name: Save the output to the results branch
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q -b results out && cd out
-          git remote add origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
-          git fetch -q origin results && git reset -q --hard FETCH_HEAD || true
-          rm -rf "$GITHUB_REF_NAME" && cp -r ../new "$GITHUB_REF_NAME"
-          echo "commit $GITHUB_SHA, run $GITHUB_RUN_ID, checks: ${{ needs.checks.result }}, weakforced: ${{ needs.weakforced.result }}, speed: ${{ needs.speed.result }}" > "$GITHUB_REF_NAME/run.txt"
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Results for $GITHUB_REF_NAME at ${GITHUB_SHA:0:7}"
-          git push -q origin results
+        with: {path: new, pattern: "{checks,speed}-*"}
+      - run: bash .github/publish.sh new "checks ${{ needs.checks.result }}, speed ${{ needs.speed.result }}"
+        env: {TOKEN: "${{ github.token }}"}
+  publish_weakforced:
+    needs: weakforced
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: new, pattern: "weakforced*"}
+      - run: bash .github/publish.sh new "weakforced ${{ needs.weakforced.result }}"
+        env: {TOKEN: "${{ github.token }}"}

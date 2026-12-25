@@ -5,7 +5,7 @@ TEXT = 'application/openmetrics-text;version=1.0.0;escaping=allow-utf-8;q=0.5,te
 NATIVE = 'application/vnd.google.protobuf;proto=io.prometheus.client.MetricFamily;encoding=delimited;q=0.6,' + TEXT
 CASES = [('prometheus-cpp, as today', 0, TEXT), ('same metrics, our endpoint, text', 1, TEXT), ('same metrics, our endpoint, binary', 1, NATIVE),
          ('ours, native', 2, NATIVE), ('ours, native + 11 ordinary', 3, NATIVE)]
-SCRAPES = 100
+SCRAPES = 300
 print(f'{"1,000 histograms, " + str(SCRAPES) + " scrapes":38}{"KB sent":>9}{"ms, median":>12}{"ms, slowest":>13}{"server CPU ms":>15}')
 for number, server in enumerate(sys.argv[1:]):
     if number: print('\nThe same with two writes, headers first')
@@ -16,14 +16,14 @@ for number, server in enumerate(sys.argv[1:]):
         fields = open(f'/proc/{app.pid}/stat').read().rsplit(')', 1)[1].split()
         return (int(fields[11]) + int(fields[12])) / os.sysconf('SC_CLK_TCK')
     for name, port, accept in CASES:
-        connection = http.client.HTTPConnection('127.0.0.1', int(ports[port]), timeout=20)
         times, size, before = [], 0, cpu()
         for _ in range(SCRAPES):
             start = time.perf_counter()
+            connection = http.client.HTTPConnection('127.0.0.1', int(ports[port]), timeout=20)  # both servers close it after a reply
             connection.request('GET', '/metrics', headers={'Accept': accept, 'Accept-Encoding': 'gzip'})
             reply = connection.getresponse(); size = len(reply.read())
+            connection.close()
             times.append(1000 * (time.perf_counter() - start))
             assert reply.status == 200 and reply.headers['Content-Encoding'] == 'gzip'
         print(f'{name:38}{size / 1024:9.1f}{st.median(times):12.2f}{max(times):13.2f}{1000 * (cpu() - before) / SCRAPES:15.2f}')
-        connection.close()
     app.communicate('\n', timeout=20)

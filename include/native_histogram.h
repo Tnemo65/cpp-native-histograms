@@ -236,8 +236,11 @@ public:
 
     // Records one value. Any thread may call it at any time.
     void Observe(double v) {
-        if (Copy* more = more_.load(std::memory_order_acquire)) ObserveShared(more, v);
-        else ObserveIn(first_, nullptr, v);
+        // Look up the buckets first. On ARM, whatever comes after a lock or an acquire load has to wait for the last unlock.
+        const int finest = detail::finest_index(v);  // for NaN it means nothing, and isn't used
+        const std::size_t ordinary = OrdinaryBucket(v);
+        if (more_.load(std::memory_order_relaxed)) ObserveShared(v, finest, ordinary);
+        else ObserveIn(first_, nullptr, v, finest, ordinary);
     }
 
     // The total so far. Values recorded while it runs may be included or not, but each one counts fully or not at all.
@@ -354,13 +357,14 @@ private:
     }
 
     // Not part of Observe, because calling a function makes the caller save registers, even for values that don't need it.
-    NH_APART void ObserveShared(Copy* more, double v) { ObserveIn(more[Here()], more, v); }
+    NH_APART void ObserveShared(double v, int finest, std::size_t ordinary) {
+        Copy* more = more_.load(std::memory_order_acquire);  // so that this thread sees the copies fully made
+        ObserveIn(more[Here()], more, v, finest, ordinary);
+    }
 
     // The usual case: the lock is free and the value belongs in a positive bucket that's already in use.
     // It calls nothing, so nothing is saved before the lock or loaded back after it.
-    NH_INLINE void ObserveIn(Copy& c, Copy* more, double v) {
-        const int finest = detail::finest_index(v);
-        const std::size_t ordinary = OrdinaryBucket(v);
+    NH_INLINE void ObserveIn(Copy& c, Copy* more, double v, int finest, std::size_t ordinary) {
         if (!c.lock.Try()) return ObserveOther(&c, more, v, false);
         std::uint64_t* const count = c.positive.InUse(detail::coarser(finest, 8 - c.schema));
         // Not true for NaN either. A merge can be due from before: see Record.

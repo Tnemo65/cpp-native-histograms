@@ -1,8 +1,0 @@
-CPU(s):                                  4
-Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
-Thread(s) per core:                      2
-CPU(s) scaling MHz:                      136%
-L1d cache:                               96 KiB (2 instances)
-L2 cache:                                4 MiB (2 instances)
-L3 cache:                                260 MiB (1 instance)
-g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

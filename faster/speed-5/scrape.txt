@@ -1,6 +1,6 @@
 1,000 histograms                time, ms    size, KB     packets   gzipped, KB    gzip, ms   fast gz, KB   fast gz, ms
-prometheus-cpp, text                5.19      1018.1         720          66.4        5.67          80.3          1.71
-prometheus-cpp's, our binary        0.48       220.4         156          22.2        1.15          27.8          0.46
-ours, native                        0.71       107.6          77          40.0        1.41          43.1          0.75
-ours, native + 11 ordinary          0.96       258.2         183          50.6        2.01          58.0          1.04
-ours, text (11 ordinary)            5.52      1018.1         720          59.1        4.51          74.1          1.60
+prometheus-cpp, text                6.37      1018.1         720          66.4        6.28          80.3          1.92
+prometheus-cpp's, our binary        0.54       220.4         156          22.2        1.28          27.8          0.52
+ours, native                        0.80       107.6          77          40.0        1.55          43.1          0.84
+ours, native + 11 ordinary          1.07       258.2         183          50.6        2.21          58.0          1.16
+ours, text (11 ordinary)            6.82      1018.1         720          59.1        5.03          74.1          1.77

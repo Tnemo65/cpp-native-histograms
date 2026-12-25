@@ -4,7 +4,7 @@ Adds [Prometheus native histograms](https://prometheus.io/docs/specs/native_hist
 
 **Why:** with ordinary histograms, you choose the buckets in advance. If the service then slows down past them, p99 is wrong exactly when you need it. Native histograms adjust their own buckets.
 
-**In a real app:** PowerDNS's weakforced has 4 buckets per latency histogram. We ran it at six speeds with simulated traffic. Its own p99 was 22% to 543% too high, and native histograms were within 2%. Switching took 28 added lines and 34 removed ([details](examples/weakforced/)).
+**In a real app:** PowerDNS's weakforced has 4 buckets per latency histogram. We ran it at six speeds with simulated traffic. Its own p99 was 32% to 524% too high, and native histograms were within 2%. Switching took 28 added lines and 34 removed ([details](examples/weakforced/)).
 
 **It's also faster.** With both kinds of buckets on, against prometheus-cpp with ordinary ones only:
 

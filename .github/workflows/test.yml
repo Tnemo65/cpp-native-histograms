@@ -41,13 +41,16 @@ jobs:
       - uses: actions/checkout@v4
       - run: bash .github/setup.sh $(sed -n 's/^#   \([a-z].*\)/\1/p' examples/weakforced/build.sh)
       - name: Build three copies of the app
+        timeout-minutes: 25  # it needs about 8
         run: JOBS=4 bash examples/weakforced/build.sh "$HOME/wf"
       - name: Compare them
         run: python3 examples/weakforced/check.py "$PROMETHEUS" ~/wf/original ~/wf/switched ~/wf/doubling 2>&1 | tee weakforced.txt
         shell: bash
+      - run: tail -n 30 ~/wf/*.log > build_logs.txt
+        if: failure()
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: weakforced, path: weakforced.txt}
+        with: {name: weakforced, path: "*.txt"}
 
   speed:
     # Several separate machines, so one unusual machine can't decide the result. GitHub picks the processors.

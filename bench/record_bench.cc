@@ -12,11 +12,20 @@
 #include "native_histogram.h"
 #include "v0.1/native_histogram.h"
 #if __has_include("eager/native_histogram.h")  // the library with one choice changed: see run.sh
-#include "all_inline/native_histogram.h"
+#include "before/native_histogram.h"
+#include "by_call/native_histogram.h"
 #include "by_thread/native_histogram.h"
 #include "eager/native_histogram.h"
+#ifdef __aarch64__
+#pragma GCC push_options
+#pragma GCC target("+lse")
+#include "lse/native_histogram.h"
+#pragma GCC pop_options
+#endif
 #define HAVE_VARIANTS
 #endif
+
+struct Nothing { void Observe(double v) { asm volatile("" :: "m"(v)); } };  // what the test itself costs
 
 constexpr int kHistograms = 1000, kPicks = 1 << 14;
 struct Pick { std::uint32_t histogram; double value; };
@@ -90,13 +99,20 @@ int main(int argc, char** argv) {
     const std::vector<std::pair<const char*, std::function<Result(const std::vector<std::vector<Pick>>&)>>> versions = {
         {"prometheus-cpp", [&](const auto& p) { return run<prometheus::Histogram>([&] { return std::make_unique<prometheus::Histogram>(eleven); }, p); }},
         {"prometheus-cpp again", [&](const auto& p) { return run<prometheus::Histogram>([&] { return std::make_unique<prometheus::Histogram>(eleven); }, p); }},
+        {"no recording", [&](const auto& p) { return run<Nothing>([&] { return std::make_unique<Nothing>(); }, p); }},
         {"ours 0.1", [&](const auto& p) { return run<nh01::Histogram>([&] { return std::make_unique<nh01::Histogram>(); }, p); }},
         {"ours 0.2", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(); }, p); }},
         {"ours 0.2 + 11 ordinary", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(nh::Options{}, eleven); }, p); }},
 #ifdef HAVE_VARIANTS
+        {"variant: one path for all", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(); }, p); }},
+        {"variant: one path + 11", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(nh_before::Options{}, eleven); }, p); }},
         {"variant: copy by thread", [&](const auto& p) { return run<nh_by_thread::Histogram>([&] { return std::make_unique<nh_by_thread::Histogram>(); }, p); }},
-        {"variant: rare code inline", [&](const auto& p) { return run<nh_all_inline::Histogram>([&] { return std::make_unique<nh_all_inline::Histogram>(); }, p); }},
+        {"variant: processor by call", [&](const auto& p) { return run<nh_by_call::Histogram>([&] { return std::make_unique<nh_by_call::Histogram>(); }, p); }},
         {"variant: copies sooner", [&](const auto& p) { return run<nh_eager::Histogram>([&] { return std::make_unique<nh_eager::Histogram>(); }, p); }},
+#ifdef __aarch64__
+        {"variant: ARMv8.1", [&](const auto& p) { return run<nh_lse::Histogram>([&] { return std::make_unique<nh_lse::Histogram>(); }, p); }},
+        {"variant: ARMv8.1 + 11", [&](const auto& p) { return run<nh_lse::Histogram>([&] { return std::make_unique<nh_lse::Histogram>(nh_lse::Options{}, eleven); }, p); }},
+#endif
 #endif
     };
     std::printf("load,threads,block,version,ns_per_value,crowded\n");

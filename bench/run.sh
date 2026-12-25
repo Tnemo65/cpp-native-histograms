@@ -19,9 +19,14 @@ s = open('include/native_histogram.h').read(); assert s.count(old) == 1, old
 open(path, 'w').write(s.replace(old, new).replace('namespace nh {', f'namespace {name} {{'))
 P
 }
-variant by_thread 'if (const int cpu = sched_getcpu(); cpu >= 0) return static_cast<unsigned>(cpu) % MostCopies();' ''
-variant all_inline '__attribute__((noinline, cold))' ''
+variant by_thread 'cpu >= 0 ? static_cast<unsigned>(cpu) : ThreadNumber()' '[] { static std::atomic<unsigned> next{0}; thread_local const unsigned n = next.fetch_add(1); return n; }()'
+variant by_call '#define NH_READ_CPU' ''
 variant eager 'now - c.counting_since < std::chrono::milliseconds(2)' 'true'
+variant lse '#pragma once' '#pragma once'  # the same code, compiled for ARM processors from 2017 on
+# The library before ordinary values got a path of their own.
+git fetch -q --depth 1 origin 72cf11f432f7b08648b690991935cdb73111cdc0
+mkdir "$work/before"; cp include/nh_bounds.inc "$work/before/"
+git show FETCH_HEAD:include/native_histogram.h | sed 's/^namespace nh {/namespace nh_before {/' > "$work/before/native_histogram.h"
 build() { g++ -std=c++17 -O2 -Wall -Wextra -Iinclude -Ibench -I"$work" -I"$work/pc/include" "$1" -o "$work/$2" "${@:3}" "$work/pc/lib/libprometheus-cpp-core.a" -pthread; }
 build bench/step_bench.cc steps; build bench/cost_bench.cc cost; build bench/tail_bench.cc tail
 build bench/scrape_bench.cc scrape -lz; build bench/record_bench.cc record; build examples/rocksdb/read_bench.cc reads -lrocksdb

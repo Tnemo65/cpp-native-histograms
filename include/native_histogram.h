@@ -19,13 +19,21 @@
 
 #ifdef __linux__
 #include <sched.h>
+#if __GNUC__ >= 11 && __has_include(<sys/rseq.h>)  // glibc 2.35 or newer
+#include <sys/rseq.h>
+#define NH_READ_CPU
+#endif
 #endif
 
-// Rarely used code. Kept out of the functions that record a value, so those stay short and fast.
+// Keep the functions that record a value short and fast: NH_RARE and NH_APART stay out of them, NH_INLINE goes in.
 #if defined(__GNUC__)
 #define NH_RARE __attribute__((noinline, cold))
+#define NH_APART __attribute__((noinline))
+#define NH_INLINE __attribute__((always_inline)) inline
 #else
 #define NH_RARE
+#define NH_APART
+#define NH_INLINE inline
 #endif
 
 namespace nh {
@@ -115,6 +123,13 @@ public:
         const bool was_empty = count == 0;
         count += n;
         return was_empty;
+    }
+    // The count of a bucket that's in use, or null. Also null for the few buckets outside the array.
+    std::uint64_t* InUse(int index) {
+        const std::size_t at = static_cast<std::size_t>(static_cast<std::int64_t>(index) - first_);
+        if (at >= size_) return nullptr;
+        std::uint64_t& count = near_[at / 8].count[at % 8];
+        return count ? &count : nullptr;
     }
     template <class F> void ForEach(F f) const {  // in order, buckets in use only
         auto far = far_ ? far_->begin() : std::map<int, std::uint64_t>::const_iterator();
@@ -221,20 +236,8 @@ public:
 
     // Records one value. Any thread may call it at any time.
     void Observe(double v) {
-        const bool nan = std::isnan(v);
-        const int finest = nan ? 0 : detail::finest_index(v);
-        const std::size_t classic = classic_bounds_.empty() ? 0 : static_cast<std::size_t>(
-            std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin());
-        Copy* more = more_.load(std::memory_order_acquire);
-        Copy* copy = more ? &more[Here()] : &first_;
-        if (!copy->lock.Try()) copy = FindFree(copy, more);
-        bool crowded;
-        {
-            const Release release{*copy};
-            crowded = !more && copy->waited_for.load(std::memory_order_relaxed) && Crowded(*copy);
-            Record(*copy, v, nan, finest, classic);
-        }
-        if (crowded) MakeCopies();
+        if (Copy* more = more_.load(std::memory_order_acquire)) ObserveShared(more, v);
+        else ObserveIn(first_, nullptr, v);
     }
 
     // The total so far. Values recorded while it runs may be included or not, but each one counts fully or not at all.
@@ -247,7 +250,7 @@ public:
         detail::Counts positive, negative;
         AddTo(s, positive, negative, first_);
         const Copy* more = more_.load(std::memory_order_acquire);
-        for (unsigned i = 0; more && i < MostCopies(); ++i) AddTo(s, positive, negative, more[i]);
+        for (unsigned i = 0; more && i < kMostCopies; ++i) AddTo(s, positive, negative, more[i]);
         s.positive = positive.List();
         s.negative = negative.List();
         while (more && s.positive.size() + s.negative.size() > max_buckets_ && s.schema > -4) {
@@ -264,7 +267,7 @@ public:
     }
 
     // How many copies of its counters this histogram has made. 1 unless threads crowd it.
-    std::size_t Copies() const { return more_.load(std::memory_order_acquire) ? 1 + MostCopies() : 1; }
+    std::size_t Copies() const { return more_.load(std::memory_order_acquire) ? 1 + kMostCopies : 1; }
 
 private:
     // Everything an ordinary value touches is in the first 64 bytes. There is no total: a scrape adds up the buckets.
@@ -301,8 +304,8 @@ private:
         for (int round = 0;; ++round) {
             if (more) {
                 const unsigned wanted = static_cast<unsigned>(copy - more);
-                for (unsigned i = 1; i <= MostCopies(); ++i)
-                    if (Copy& next = more[(wanted + i) % MostCopies()]; next.lock.Try()) return &next;
+                for (unsigned i = 1; i <= kMostCopies; ++i)
+                    if (Copy& next = more[(wanted + i) % kMostCopies]; next.lock.Try()) return &next;
             } else {
                 copy->waited_for.store(true, std::memory_order_relaxed);
                 if (copy->lock.Try()) return copy;
@@ -328,30 +331,73 @@ private:
     }
 
     // As many as the machine runs threads at once. More would only use memory.
-    static unsigned MostCopies() {
-        static const unsigned n = std::min(64u, std::max(2u, std::thread::hardware_concurrency()));
-        return n;
-    }
+    static inline const unsigned kMostCopies = std::min(64u, std::max(2u, std::thread::hardware_concurrency()));
 
     // Which copy to use first. By processor, two threads can only want the same one if they take turns on it.
     static unsigned Here() {
-#ifdef __linux__
-        if (const int cpu = sched_getcpu(); cpu >= 0) return static_cast<unsigned>(cpu) % MostCopies();
+#if defined(NH_READ_CPU)
+        // Linux keeps the number of the current processor in each thread's own memory. Reading it there saves a call.
+        const auto* mine = reinterpret_cast<const volatile struct rseq*>(static_cast<const char*>(__builtin_thread_pointer()) + __rseq_offset);
+        const int cpu = static_cast<int>(mine->cpu_id);  // negative if it isn't available
+#elif defined(__linux__)
+        const int cpu = sched_getcpu();
+#else
+        const int cpu = -1;
 #endif
+        const unsigned wanted = cpu >= 0 ? static_cast<unsigned>(cpu) : ThreadNumber();
+        return wanted < kMostCopies ? wanted : wanted % kMostCopies;  // usually no division, which is slow
+    }
+    NH_RARE static unsigned ThreadNumber() {
         static std::atomic<unsigned> next{0};
-        thread_local const unsigned slot = next.fetch_add(1, std::memory_order_relaxed);
-        return slot % MostCopies();
+        thread_local const unsigned number = next.fetch_add(1, std::memory_order_relaxed);
+        return number;
     }
 
-    void Record(Copy& c, double v, bool nan, int finest, std::size_t classic) {
+    // Not part of Observe, because calling a function makes the caller save registers, even for values that don't need it.
+    NH_APART void ObserveShared(Copy* more, double v) { ObserveIn(more[Here()], more, v); }
+
+    // The usual case: the lock is free and the value belongs in a positive bucket that's already in use.
+    // It calls nothing, so nothing is saved before the lock or loaded back after it.
+    NH_INLINE void ObserveIn(Copy& c, Copy* more, double v) {
+        const int finest = detail::finest_index(v);
+        const std::size_t ordinary = OrdinaryBucket(v);
+        if (!c.lock.Try()) return ObserveOther(&c, more, v, false);
+        std::uint64_t* const count = c.positive.InUse(detail::coarser(finest, 8 - c.schema));
+        // Not true for NaN either. A merge can be due from before: see Record.
+        const bool usual = v > zero_threshold_ && count && c.used <= max_buckets_ && !c.waited_for.load(std::memory_order_relaxed);
+        if (!usual) return ObserveOther(&c, more, v, true);
         c.sum += v;
-        if (nan) { ++c.nan_count; return; }  // counted, but it belongs to no bucket
-        if (c.classic_counts) ++c.classic_counts[classic];
+        ++*count;
+        if (c.classic_counts) ++c.classic_counts[ordinary];
+        c.lock.Release();
+    }
+
+    // Every other case. `locked` says whether this thread already holds the lock of `copy`.
+    NH_APART void ObserveOther(Copy* copy, Copy* more, double v, bool locked) {
+        if (!locked) copy = FindFree(copy, more);
+        bool crowded;
+        {
+            const Release release{*copy};
+            crowded = !more && copy->waited_for.load(std::memory_order_relaxed) && Crowded(*copy);
+            Record(*copy, v);
+        }
+        if (crowded) MakeCopies();
+    }
+
+    void Record(Copy& c, double v) {
+        c.sum += v;
+        if (std::isnan(v)) { ++c.nan_count; return; }  // counted, but it belongs to no bucket
+        if (c.classic_counts) ++c.classic_counts[OrdinaryBucket(v)];
         if (std::fabs(v) <= zero_threshold_) ++c.zero_count;
-        else c.used += (v > 0 ? c.positive : c.negative).Add(detail::coarser(finest, 8 - c.schema));
+        else c.used += (v > 0 ? c.positive : c.negative).Add(bucket_index(v, c.schema));
         // At most one merge per call, like the Go client. If one wasn't enough, the next call continues,
         // even when its own value is near zero.
         if (c.used > max_buckets_ && c.schema > -4) Merge(c);
+    }
+
+    // The first ordinary bucket whose limit is v or more.
+    std::size_t OrdinaryBucket(double v) const {
+        return static_cast<std::size_t>(std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin());
     }
 
     NH_RARE static void Merge(Copy& c) {
@@ -362,8 +408,8 @@ private:
     }
 
     NH_RARE void MakeCopies() {
-        std::unique_ptr<Copy[]> more(new Copy[MostCopies()]);
-        for (unsigned i = 0; i < MostCopies(); ++i) more[i].Start(schema_, classic_bounds_.size());
+        std::unique_ptr<Copy[]> more(new Copy[kMostCopies]);
+        for (unsigned i = 0; i < kMostCopies; ++i) more[i].Start(schema_, classic_bounds_.size());
         Copy* none = nullptr;
         if (more_.compare_exchange_strong(none, more.get(), std::memory_order_acq_rel)) more.release();
     }
@@ -512,4 +558,7 @@ inline void append_family(std::string& out, const std::string& name, const std::
 }
 
 }  // namespace nh
+#undef NH_READ_CPU
 #undef NH_RARE
+#undef NH_APART
+#undef NH_INLINE

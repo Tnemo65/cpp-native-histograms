@@ -14,10 +14,13 @@ s = open(path).read(); assert s.count(old) == 1, 'the line to break has changed:
 open(path, 'w').write(s.replace(old, new))
 P
 }
-for b in calculated_limits limit_goes_up skips_merge_near_zero; do cp -r include "$work/$b"; done
+broken_buckets="calculated_limits limit_goes_up skips_merge_near_zero skips_merge_when_usual ignores_zero_range"
+for b in $broken_buckets; do cp -r include "$work/$b"; done
 python3 -c "print('\n'.join((2**(i/256-1)).hex()+',' for i in range(256)))" > "$work/calculated_limits/nh_bounds.inc"
 sub limit_goes_up $'k += kTable.limit[k] < bits;\n    k += kTable.limit[k] < bits;' $'k += kTable.limit[k] <= bits;\n    k += kTable.limit[k] <= bits;'
 sub skips_merge_near_zero '++c.zero_count;' '{ ++c.zero_count; return; }'
+sub skips_merge_when_usual 'c.used <= max_buckets_' 'true'
+sub ignores_zero_range 'v > zero_threshold_ && count' 'v > 0 && count'
 broken_copies="forgets_first_copy mixes_resolutions copies_too_eagerly lock_without_order"
 for b in $broken_copies; do cp -r include "$work/$b"; done
 sub forgets_first_copy 'AddTo(s, positive, negative, first_);' ''
@@ -26,7 +29,7 @@ sub copies_too_eagerly 'now - c.counting_since < std::chrono::milliseconds(2)' '
 sub lock_without_order 'held_.store(false, std::memory_order_release)' 'held_.store(false, std::memory_order_relaxed)'
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=address,undefined -fno-sanitize-recover=all tests/encode_cases.cc -o "$work/asan" & jobs="$!"
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=thread tests/threads_test.cc -o "$work/tsan" -pthread & jobs="$jobs $!"
-for b in calculated_limits limit_goes_up skips_merge_near_zero; do
+for b in $broken_buckets; do
   g++ -std=c++17 -O2 -I"$work/$b" tests/encode_cases.cc -o "$work/run_$b" & jobs="$jobs $!"
 done
 for j in $jobs; do wait "$j"; done
@@ -49,7 +52,7 @@ echo
 echo "== Threads, with the race detector on"; "$work/tsan" || failed=1
 echo; echo "== Go comparison, with memory and undefined-behaviour checks on"
 "$build/compare_go" "$work/asan" > "$work/out" 2>&1 || failed=1; tail -6 "$work/out"
-for b in calculated_limits limit_goes_up skips_merge_near_zero; do
+for b in $broken_buckets; do
   echo; echo "== Broken on purpose: $b"
   if "$build/compare_go" "$work/run_$b" > "$work/out" 2>&1; then echo "NOT CAUGHT"; failed=1
   else grep -q "^RESULT: FAILED" "$work/out" || failed=1; grep -E "cases, [1-9][0-9]* different" "$work/out"; echo "caught"; fi

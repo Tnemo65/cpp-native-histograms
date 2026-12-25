@@ -2,9 +2,10 @@
 #include <cstdio>
 #include <mutex>
 #include <random>
+#include <thread>
 
 #include "native_histogram.h"
-int main() {
+static void measure() {
     std::mt19937_64 rng(1);
     std::lognormal_distribution<double> d(std::log(0.001), 0.4);
     std::vector<double> v(1 << 14);
@@ -34,5 +35,9 @@ int main() {
     t("bucket + plain array and sum, no lock", [&](double x) { ++flat[(nh::detail::coarser(nh::detail::finest_index(x), 5)) & 4095]; sum += x; asm volatile("" ::: "memory"); });
     t("whole Observe", [&](double x) { h.Observe(x); });
     t("whole Observe + 11 ordinary", [&](double x) { h11.Observe(x); });
-    return sink == 42 && sum == 1;
+    t("whole Observe, always the value 0", [&](double x) { h.Observe(0 * x); });
+    asm volatile("" :: "r"(sink), "m"(sum));
 }
+
+// In a second thread, because std::mutex skips its atomic operations while a program has only one.
+int main() { std::thread(measure).join(); }

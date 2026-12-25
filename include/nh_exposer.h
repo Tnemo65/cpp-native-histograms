@@ -72,14 +72,13 @@ private:
             std::string smaller = detail::gzip(r.body);
             if (!smaller.empty()) {
                 r.body = std::move(smaller);
-                encoding = "\r\nContent-Encoding: gzip";
+                encoding = "Content-Encoding: gzip\r\n";
             }
         }
 #endif
-        // One write. With two, the network code may hold back the end until the client confirms the start.
-        const std::string reply = "HTTP/1.1 200 OK\r\nContent-Type: " + r.content_type + encoding +
-                                  "\r\nContent-Length: " + std::to_string(r.body.size()) + "\r\n\r\n" + r.body;
-        mg_write(connection, reply.data(), reply.size());
+        mg_printf(connection, "HTTP/1.1 200 OK\r\nContent-Type: %s\r\n%sContent-Length: %lu\r\n\r\n",
+                  r.content_type.c_str(), encoding.c_str(), static_cast<unsigned long>(r.body.size()));
+        mg_write(connection, r.body.data(), r.body.size());
         return true;
     }
 

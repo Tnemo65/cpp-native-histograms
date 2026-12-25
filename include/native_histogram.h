@@ -21,6 +21,13 @@
 #include <sched.h>
 #endif
 
+// Rarely used code. Kept out of the functions that record a value, so those stay short and fast.
+#if defined(__GNUC__)
+#define NH_RARE __attribute__((noinline, cold))
+#else
+#define NH_RARE
+#endif
+
 namespace nh {
 
 using Buckets = std::vector<std::pair<int, std::uint64_t>>;  // bucket number and count, in order, only for buckets in use
@@ -142,7 +149,7 @@ private:
     struct alignas(64) Line { std::uint64_t count[8] = {}; };
     static constexpr int kStep = 32, kMostNear = 512;
 
-    bool AddOutside(int index, std::uint64_t n) {
+    NH_RARE bool AddOutside(int index, std::uint64_t n) {
         // Grow the array in steps of 32 to reach this bucket, unless that makes it too long.
         const int size = static_cast<int>(size_);
         int first = size ? first_ : index - kStep / 2, last = size ? first_ + size : first + kStep;
@@ -290,7 +297,7 @@ private:
     };
 
     // The copy this thread wanted is in use. Finds one that isn't and holds its lock.
-    static Copy* FindFree(Copy* copy, Copy* more) {
+    NH_RARE static Copy* FindFree(Copy* copy, Copy* more) {
         for (int round = 0;; ++round) {
             if (more) {
                 const unsigned wanted = static_cast<unsigned>(copy - more);
@@ -310,7 +317,7 @@ private:
     //   before another gets a turn. Per value, a crowd can look like a quiet histogram.
     // - Counted by whoever records next, not by the thread that waited, because that one may not get a turn for a while.
     //   If the system pauses the thread that has the lock, nobody records, so that counts as one collision, not many.
-    static bool Crowded(Copy& c) {
+    NH_RARE static bool Crowded(Copy& c) {
         c.waited_for.store(false, std::memory_order_relaxed);
         if (++c.collisions < 64) return false;
         const auto now = std::chrono::steady_clock::now();
@@ -344,15 +351,17 @@ private:
         else c.used += (v > 0 ? c.positive : c.negative).Add(detail::coarser(finest, 8 - c.schema));
         // At most one merge per call, like the Go client. If one wasn't enough, the next call continues,
         // even when its own value is near zero.
-        if (c.used > max_buckets_ && c.schema > -4) {
-            --c.schema;
-            c.positive.Coarsen(1);
-            c.negative.Coarsen(1);
-            c.used = c.positive.List().size() + c.negative.List().size();
-        }
+        if (c.used > max_buckets_ && c.schema > -4) Merge(c);
     }
 
-    void MakeCopies() {
+    NH_RARE static void Merge(Copy& c) {
+        --c.schema;
+        c.positive.Coarsen(1);
+        c.negative.Coarsen(1);
+        c.used = c.positive.List().size() + c.negative.List().size();
+    }
+
+    NH_RARE void MakeCopies() {
         std::unique_ptr<Copy[]> more(new Copy[MostCopies()]);
         for (unsigned i = 0; i < MostCopies(); ++i) more[i].Start(schema_, classic_bounds_.size());
         Copy* none = nullptr;
@@ -503,3 +512,4 @@ inline void append_family(std::string& out, const std::string& name, const std::
 }
 
 }  // namespace nh
+#undef NH_RARE

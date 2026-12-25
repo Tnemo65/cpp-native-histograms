@@ -13,6 +13,12 @@
 #include "native_histogram.h"
 #include "v0.1/native_histogram.h"
 
+// Records nothing, so whatever it reports comes from the clock and from the system pausing threads.
+struct Nothing {
+    void Observe(double v) { asm volatile("" :: "m"(v)); }
+    void Collect() {}
+};
+
 template <class H> void measure(const char* name, H& h, bool scraping) {
     using Clock = std::chrono::steady_clock;
     constexpr int kThreads = 8, kEach = 1500000;
@@ -56,5 +62,6 @@ int main() {
             { prometheus::Histogram h(eleven); measure("prometheus-cpp", h, scraping); }
             { nh01::Histogram h; measure("ours 0.1", h, scraping); }
             { nh::Histogram h; measure("ours 0.2", h, scraping); }
+            { Nothing h; measure("no recording", h, scraping); }
         }
 }

@@ -49,8 +49,7 @@ FAIL  same ordinary buckets as one thread
 caught
 
 == Broken on purpose: mixes_resolutions
-FAIL  no count ever falls between snapshots
-FAIL  same buckets as one thread
+FAIL  added up exactly
 FAIL  added up exactly
 caught
 
@@ -59,47 +58,10 @@ FAIL  evenly spread load makes no extra copies
 caught
 
 == Broken on purpose: lock_without_order
-SUMMARY: ThreadSanitizer: data race /tmp/tmp.n3O1aCwEVG/lock_without_order/native_histogra
+SUMMARY: ThreadSanitizer: data race /tmp/tmp.bTM7lBFNKj/lock_without_order/native_histogra
 caught
 
 == Threads, with the race detector on
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 908 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 1044 snapshots checked
 
 == Go comparison, with memory and undefined-behaviour checks on
-empty histogram             39 cases, 0 different
-special value              780 cases, 0 different
-on or beside a limit    502866 cases, 0 different
-random stream             4000 cases, 0 different
-streams where buckets were merged: 2182
-RESULT: no differences from the Go client
-
-== Broken on purpose: calculated_limits
-on or beside a limit    502866 cases, 90468 different
-caught
-
-== Broken on purpose: limit_goes_up
-special value              780 cases, 166 different
-on or beside a limit    502866 cases, 158471 different
-random stream             4000 cases, 2176 different
-caught
-
-== Broken on purpose: skips_merge_near_zero
-random stream             4000 cases, 12 different
-caught
-
-== Broken on purpose: bucket limits sent with 17 digits
-FAIL  same series and values from our endpoint, native on
-FAIL  without always_scrape_classic_histograms, only the switched histogram loses its old buckets  (8 series lost)
-caught
-
-== Beside prometheus-cpp, with memory and undefined-behaviour checks on
-RESULT: all checks passed
-
-== Add-on: recording, adding and scraping at once, with the race detector on
-PASS: 80000 of 80000 recorded while scraping
-
-== Broken on purpose: a scrape doesn't take the lock
-SUMMARY: ThreadSanitizer: data race
-caught
-
-RESULT: all deep checks passed

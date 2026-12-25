@@ -15,8 +15,6 @@
 #include "all_inline/native_histogram.h"
 #include "by_thread/native_histogram.h"
 #include "eager/native_histogram.h"
-#include "late_bucket/native_histogram.h"
-#include "no_look/native_histogram.h"
 #define HAVE_VARIANTS
 #endif
 
@@ -96,10 +94,8 @@ int main(int argc, char** argv) {
         {"ours 0.2", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(); }, p); }},
         {"ours 0.2 + 11 ordinary", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(nh::Options{}, eleven); }, p); }},
 #ifdef HAVE_VARIANTS
-        {"variant: bucket after lock", [&](const auto& p) { return run<nh_late_bucket::Histogram>([&] { return std::make_unique<nh_late_bucket::Histogram>(); }, p); }},
-        {"variant: lock without looking", [&](const auto& p) { return run<nh_no_look::Histogram>([&] { return std::make_unique<nh_no_look::Histogram>(); }, p); }},
-        {"variant: rare code inline", [&](const auto& p) { return run<nh_all_inline::Histogram>([&] { return std::make_unique<nh_all_inline::Histogram>(); }, p); }},
         {"variant: copy by thread", [&](const auto& p) { return run<nh_by_thread::Histogram>([&] { return std::make_unique<nh_by_thread::Histogram>(); }, p); }},
+        {"variant: rare code inline", [&](const auto& p) { return run<nh_all_inline::Histogram>([&] { return std::make_unique<nh_all_inline::Histogram>(); }, p); }},
         {"variant: copies sooner", [&](const auto& p) { return run<nh_eager::Histogram>([&] { return std::make_unique<nh_eager::Histogram>(); }, p); }},
 #endif
     };

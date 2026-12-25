@@ -14,14 +14,43 @@ PASS  scrape: both
 PASS  scrape: doubling
 PASS  scrape: free
 PASS  median 1 ms: every login was recorded
-median 1 ms         4.7      4.7 (  +0%)       9.9 (+112%)      6.1 ( +31%)        6.1 ( +31%)
+median 1 ms         2.6      2.7 (  +2%)       9.9 (+277%)      3.1 ( +20%)        3.1 ( +20%)
 PASS  scrape: both
 PASS  scrape: doubling
 PASS  scrape: free
 PASS  median 3 ms: every login was recorded
-median 3 ms         8.7      8.7 (  +0%)       9.9 ( +15%)     11.8 ( +38%)       11.8 ( +38%)
+median 3 ms         7.5      7.6 (  +0%)       9.9 ( +32%)     10.7 ( +42%)       10.7 ( +42%)
 PASS  scrape: both
 PASS  scrape: doubling
 PASS  scrape: free
 PASS  median 5 ms: every login was recorded
-median 5 ms        12.9     13.0 (  +1%)      82.9 (+541%)     14.5 ( +12%)       14.5 ( +12%)
+median 5 ms        12.5     12.6 (  +1%)      78.0 (+524%)     12.8 (  +2%)       12.8 (  +2%)
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 7.5 ms: every login was recorded
+median 7.5 ms      18.7     18.9 (  +1%)      96.2 (+415%)     24.4 ( +30%)       24.4 ( +30%)
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 20 ms: every login was recorded
+median 20 ms       49.7     50.4 (  +2%)      99.1 ( +99%)     51.0 (  +3%)       51.0 (  +3%)
+PASS  scrape: both
+PASS  scrape: doubling
+PASS  scrape: free
+PASS  median 30 ms: every login was recorded
+median 30 ms       74.4     75.0 (  +1%)      99.3 ( +33%)     97.4 ( +31%)       97.4 ( +31%)
+
+native              error from +0% to +2%
+its 4 buckets       error from +32% to +524%
+18 doubling         error from +2% to +42%
+18 + free setting   error from +2% to +42%
+
+PASS  median 1 ms: native p99 within 5% of the truth  (+2.0%)
+PASS  median 3 ms: native p99 within 5% of the truth  (+0.4%)
+PASS  median 5 ms: native p99 within 5% of the truth  (+1.1%)
+PASS  median 7.5 ms: native p99 within 5% of the truth  (+1.2%)
+PASS  median 20 ms: native p99 within 5% of the truth  (+1.5%)
+PASS  median 30 ms: native p99 within 5% of the truth  (+0.8%)
+
+RESULT: all checks passed

@@ -6,7 +6,18 @@ Adds [Prometheus native histograms](https://prometheus.io/docs/specs/native_hist
 
 **In a real app:** PowerDNS's weakforced has 4 buckets per latency histogram. We ran it at six speeds with simulated traffic. Its own p99 was 22% to 543% too high, and native histograms were within 2%. Switching took 28 added lines and 34 removed ([details](examples/weakforced/)).
 
-**Status:** version 0.1. Correct and tested, but not fast: each histogram has one lock. No outside users yet.
+**It's also faster.** With both kinds of buckets on, against prometheus-cpp with ordinary ones only:
+
+| | Times faster |
+|---|---|
+| One thread | 1.4 to 4.0x |
+| 8 threads sharing one histogram | 18 to 96x |
+| Answering a scrape, in processor time | 5 to 6x |
+| RocksDB reads per second, timing each one with 8 threads | 3 to 12% more on Intel and AMD, 28 to 32% more on ARM |
+
+The ranges are across 5 kinds of processor and two kinds of traffic. The full tables, OpenTelemetry's results and the limits of these tests are in [bench](bench/).
+
+**Status:** version 0.2, tested on x86 and ARM. No outside users yet.
 
 ## Use it
 
@@ -48,22 +59,25 @@ If the first line is missing, the library prints one warning. If your Prometheus
 ## Know before you switch
 
 - **You may not need this.** If p99 being up to about 50% off is fine, use about 18 buckets, each double the last, and Prometheus's own `convert_classic_histograms_to_nhcb` setting.
-- **Three metrics disappear with `nh::Exposer`:** `exposer_transferred_bytes_total`, `exposer_scrapes_total` and `exposer_request_latencies`, which prometheus-cpp adds about itself. It also has no gzip or password support. `nh::Scrape` isn't affected.
+- **Three metrics disappear with `nh::Exposer`:** `exposer_transferred_bytes_total`, `exposer_scrapes_total` and `exposer_request_latencies`, which prometheus-cpp adds about itself. It also has no password support, and compresses replies only if you build every file with `-DNH_GZIP` and link zlib. `nh::Scrape` isn't affected.
+- **It uses more memory:** 1,024 bytes for a histogram in use, against 280. One that many threads fight over gets a copy per processor, about 4.7 KB in total with 4 processors.
+- **Coming from version 0.1?** `nh::Buckets` is now a sorted `std::vector` of pairs, not a `std::map`.
 - **Don't use the same metric name twice,** once in the registry and once here.
 - **The old buckets need the second setting.** With only the first one, Prometheus drops them for these histograms.
 - **`Add` throws `std::invalid_argument`** if a label or its value isn't valid, for example text that isn't UTF-8. One of those would make Prometheus reject the whole scrape. Metrics from your prometheus-cpp registry aren't checked.
 - **Don't put free text from users in labels.** Every new value makes a new histogram, and it stays until you call `Remove`. There is no limit on how many.
 - **NaN values** are counted, but go into no bucket. prometheus-cpp puts them in the first one. In both, one NaN makes the sum NaN from then on.
 - **Give `Add` some ordinary bucket limits** unless every Prometheus that reads the service asks for native histograms. Without them, the others get only the count and the sum.
-- Tested only with g++ 13 on 64-bit Linux, with prometheus-cpp 1.0.2 and its newest code (2026-09-26) and Prometheus 3.17.0.
+- Tested only with g++ 13 on 64-bit Linux (x86 and ARM), with prometheus-cpp 1.0.2 and its newest code (2026-09-26) and Prometheus 3.17.0.
 
 ## How it's tested
 
 `bash tests/run_checks.sh`, then `bash tests/run_deep_checks.sh`. Saved output is in [tests/results.txt](tests/results.txt), and the reasons behind the design are in [DESIGN.md](DESIGN.md).
 
-- Every field we send matches the official Go client (v1.22.0) in 507,685 cases.
+- Every field we send matches the official Go client (v1.22.0 and v1.25.0) in 507,685 cases.
 - A real Prometheus gets the same series and values as from prometheus-cpp itself, plus the native ones.
-- Copies broken on purpose are all caught.
+- 13 versions broken on purpose are all caught.
+- All of it runs on [GitHub](.github/workflows/test.yml), on x86 and ARM.
 
 [expected/](expected/) holds the Go client's answers, so you can test any other library with them.
 

@@ -1,0 +1,22 @@
+CMake Error at /usr/lib/x86_64-linux-gnu/cmake/civetweb/civetweb-targets.cmake:108 (message):
+  The imported target "civetweb::server" references the file
+
+     "/usr/bin/civetweb"
+
+  but this file does not exist.  Possible reasons include:
+
+  * The file was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and contained
+
+     "/usr/lib/x86_64-linux-gnu/cmake/civetweb/civetweb-targets.cmake"
+
+  but not all the files it references.
+
+Call Stack (most recent call first):
+  /usr/lib/x86_64-linux-gnu/cmake/civetweb/civetweb-config.cmake:57 (include)
+  pull/CMakeLists.txt:1 (find_package)
+
+

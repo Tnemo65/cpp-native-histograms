@@ -59,11 +59,11 @@ FAIL  evenly spread load makes no extra copies
 caught
 
 == Broken on purpose: lock_without_order
-SUMMARY: ThreadSanitizer: data race /tmp/tmp.SEb0HRlDKi/lock_without_order/native_histogra
+SUMMARY: ThreadSanitizer: data race /tmp/tmp.gKSreOFndo/lock_without_order/native_histogra
 caught
 
 == Threads, with the race detector on
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 282 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 308 snapshots checked
 
 == Go comparison, with memory and undefined-behaviour checks on
 empty histogram             39 cases, 0 different
@@ -117,7 +117,7 @@ caught
 RESULT: all checks passed
 
 == Add-on: recording, adding, removing and scraping at once, with the race detector on
-PASS: 80000 of 80000 recorded while scraping, 1560 short-lived series removed
+PASS: 80000 of 80000 recorded while scraping, 1734 short-lived series removed
 PASS: removes only the series asked for, and it starts from zero if added again
 
 == Broken on purpose: a scrape doesn't take the lock

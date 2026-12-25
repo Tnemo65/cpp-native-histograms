@@ -1,9 +1,16 @@
-nothing (loop)                                0.54 ns
-find the bucket                               1.87 ns
-find 1 of 11 ordinary buckets                 3.00 ns
-our lock and unlock                           2.17 ns
-std::mutex lock and unlock                    5.99 ns
-bucket + plain array and sum, no lock         3.27 ns
-whole Observe                                 5.29 ns
-whole Observe + 11 ordinary                   6.63 ns
-whole Observe, always the value 0             6.26 ns
+nothing (loop)                                0.31 ns
+find the bucket                               1.72 ns
+find 1 of 11 ordinary buckets                 3.42 ns
+find 1 of 11 by counting                      5.01 ns
+our lock and unlock                           4.34 ns
+std::mutex lock and unlock                    6.82 ns
+bucket + plain array and sum, no lock         3.74 ns
+whole Observe                                 6.54 ns
+whole Observe + 11 ordinary                  11.07 ns
+whole Observe, always the value 0             7.77 ns
+With values all over the ordinary buckets:
+find the bucket                               1.44 ns
+find 1 of 11 ordinary buckets                13.26 ns
+find 1 of 11 by counting                      4.98 ns
+whole Observe                                 6.55 ns
+whole Observe + 11 ordinary                  11.07 ns

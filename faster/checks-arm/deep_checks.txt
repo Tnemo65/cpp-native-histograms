@@ -57,13 +57,21 @@ FAIL  evenly spread load makes no extra copies
 caught
 
 == Broken on purpose: lock_without_order
-SUMMARY: ThreadSanitizer: data race /tmp/tmp.rKTaQQyEWu/lock_without_order/native_histogra
+SUMMARY: ThreadSanitizer: data race /tmp/tmp.zIF0OhEyVe/lock_without_order/native_histogra
 caught
 
 == Threads, with the race detector on
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 906 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 600 snapshots checked
 
 == Go comparison, with memory and undefined-behaviour checks on
+empty histogram             39 cases, 0 different
+special value              780 cases, 0 different
+on or beside a limit    502866 cases, 0 different
+random stream             4000 cases, 0 different
+streams where buckets were merged: 2182
+RESULT: no differences from the Go client
+
+== The newest Go client (v1.25.0), as well as the one the normal checks use
 empty histogram             39 cases, 0 different
 special value              780 cases, 0 different
 on or beside a limit    502866 cases, 0 different
@@ -76,9 +84,9 @@ on or beside a limit    502866 cases, 90468 different
 caught
 
 == Broken on purpose: limit_goes_up
-special value              780 cases, 257 different
-on or beside a limit    502866 cases, 171027 different
-random stream             4000 cases, 2435 different
+special value              780 cases, 166 different
+on or beside a limit    502866 cases, 158471 different
+random stream             4000 cases, 2176 different
 caught
 
 == Broken on purpose: skips_merge_near_zero
@@ -101,10 +109,15 @@ caught
 == Beside prometheus-cpp, with memory and undefined-behaviour checks on
 RESULT: all checks passed
 
-== Add-on: recording, adding and scraping at once, with the race detector on
-PASS: 80000 of 80000 recorded while scraping
+== Add-on: recording, adding, removing and scraping at once, with the race detector on
+PASS: 80000 of 80000 recorded while scraping, 1908 short-lived series removed
+PASS: removes only the series asked for, and it starts from zero if added again
 
 == Broken on purpose: a scrape doesn't take the lock
+SUMMARY: ThreadSanitizer: data race
+caught
+
+== Broken on purpose: removing a series doesn't wait for the scrape
 SUMMARY: ThreadSanitizer: data race
 caught
 

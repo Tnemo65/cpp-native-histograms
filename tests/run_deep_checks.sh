@@ -1,7 +1,7 @@
 #!/bin/bash
 # Slower checks. Run tests/run_checks.sh first, because this reuses its build.
 #  1. Memory, undefined-behaviour and race detectors, for the core and the add-on.
-#  2. Copies of the library broken on purpose. The Go comparison must reject every one.
+#  2. Copies of the library broken on purpose. The tests must reject every one.
 set -e
 cd "$(dirname "$0")/.."
 build=${BUILD:-$HOME/build}
@@ -16,15 +16,36 @@ P
 }
 for b in calculated_limits limit_goes_up skips_merge_near_zero; do cp -r include "$work/$b"; done
 python3 -c "print('\n'.join((2**(i/256-1)).hex()+',' for i in range(256)))" > "$work/calculated_limits/nh_bounds.inc"
-sub limit_goes_up 'kBounds[mid * step] < frac' 'kBounds[mid * step] <= frac'
-sub skips_merge_near_zero '++s_.zero_count;' '{ ++s_.zero_count; return; }'
+sub limit_goes_up 'while (kBounds[k] < fraction)' 'while (kBounds[k] <= fraction)'
+sub skips_merge_near_zero '++c.zero_count;' '{ ++c.zero_count; return; }'
+broken_copies="forgets_first_copy mixes_resolutions copies_too_eagerly lock_without_order"
+for b in $broken_copies; do cp -r include "$work/$b"; done
+sub forgets_first_copy 'AddTo(s, first_);' ''
+sub mixes_resolutions 'c.positive.AddTo(s.positive, c.schema - s.schema);' 'c.positive.AddTo(s.positive, 0);'
+sub copies_too_eagerly 'copy->counted_from < 800' 'copy->counted_from < 1000000000'
+sub lock_without_order 'held_.store(false, std::memory_order_release)' 'held_.store(false, std::memory_order_relaxed)'
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=address,undefined -fno-sanitize-recover=all tests/encode_cases.cc -o "$work/asan" & jobs="$!"
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=thread tests/threads_test.cc -o "$work/tsan" -pthread & jobs="$jobs $!"
 for b in calculated_limits limit_goes_up skips_merge_near_zero; do
   g++ -std=c++17 -O2 -I"$work/$b" tests/encode_cases.cc -o "$work/run_$b" & jobs="$jobs $!"
 done
 for j in $jobs; do wait "$j"; done
+g++ -std=c++17 -g -O1 -Iinclude -fsanitize=thread tests/copies_test.cc -o "$work/copies_tsan" -pthread & jobs="$!"
+g++ -std=c++17 -g -O1 -Iinclude -fsanitize=address,undefined -fno-sanitize-recover=all tests/copies_test.cc -o "$work/copies_asan" -pthread & jobs="$jobs $!"
+for b in $broken_copies; do
+  flags=-O2; [ $b = lock_without_order ] && flags="-O1 -g -fsanitize=thread"
+  g++ -std=c++17 $flags -I"$work/$b" tests/copies_test.cc -o "$work/run_$b" -pthread & jobs="$jobs $!"
+done
+for j in $jobs; do wait "$j"; done
 failed=0
+echo "== Several copies of the counters, with the race detector on"; TSAN_OPTIONS=halt_on_error=1 "$work/copies_tsan" || failed=1
+echo; echo "== Several copies, with memory and undefined-behaviour checks on"; "$work/copies_asan" || failed=1
+for b in $broken_copies; do
+  echo; echo "== Broken on purpose: $b"
+  if TSAN_OPTIONS=halt_on_error=1 timeout 60 "$work/run_$b" > "$work/out" 2>&1; then echo "NOT CAUGHT"; failed=1
+  else grep -m3 -E "^FAIL|SUMMARY: ThreadSanitizer: data race" "$work/out" | cut -c1-90 || failed=1; echo "caught"; fi
+done
+echo
 echo "== Threads, with the race detector on"; "$work/tsan" || failed=1
 echo; echo "== Go comparison, with memory and undefined-behaviour checks on"
 "$build/compare_go" "$work/asan" > "$work/out" 2>&1 || failed=1; tail -6 "$work/out"

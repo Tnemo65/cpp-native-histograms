@@ -1,0 +1,85 @@
+# Runs every check and measurement on GitHub's computers. The output goes to the "results" branch.
+name: test
+on:
+  push:
+    branches: [main, faster]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROMETHEUS: /opt/prometheus/prometheus
+  PROMETHEUS_VERSION: 3.17.0
+  PROMETHEUS_SHA256: 9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/setup.sh golang-go zlib1g-dev prometheus-cpp-dev libcivetweb-dev
+      - name: Checks
+        run: bash tests/run_checks.sh 2>&1 | tee checks.txt
+        shell: bash
+      - name: Deep checks
+        if: success() || failure()
+        run: bash tests/run_deep_checks.sh 2>&1 | tee deep_checks.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: checks, path: "*checks.txt"}
+
+  weakforced:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/setup.sh $(sed -n 's/^#   \([a-z].*\)/\1/p' examples/weakforced/build.sh)
+      - name: Build three copies of the app
+        run: JOBS=4 bash examples/weakforced/build.sh "$HOME/wf"
+      - name: Compare them
+        run: python3 examples/weakforced/check.py "$PROMETHEUS" ~/wf/original ~/wf/switched ~/wf/doubling 2>&1 | tee weakforced.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: weakforced, path: weakforced.txt}
+
+  speed:
+    # Three separate machines, so one unusual machine can't decide the result.
+    strategy:
+      fail-fast: false
+      matrix: {machine: [1, 2, 3]}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/setup.sh zlib1g-dev librocksdb-dev
+      - run: bash bench/run.sh "$PWD/speed-${{ matrix.machine }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "speed-${{ matrix.machine }}", path: "speed-*/"}
+
+  publish:
+    needs: [checks, weakforced, speed]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: new}
+      - name: Save the output to the results branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b results out && cd out
+          git remote add origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q origin results && git reset -q --hard FETCH_HEAD || true
+          rm -rf "$GITHUB_REF_NAME" && cp -r ../new "$GITHUB_REF_NAME"
+          echo "commit $GITHUB_SHA, run $GITHUB_RUN_ID, checks: ${{ needs.checks.result }}, weakforced: ${{ needs.weakforced.result }}, speed: ${{ needs.speed.result }}" > "$GITHUB_REF_NAME/run.txt"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Results for $GITHUB_REF_NAME at ${GITHUB_SHA:0:7}"
+          git push -q origin results

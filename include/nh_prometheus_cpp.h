@@ -16,6 +16,7 @@
 #include <iostream>
 #include <locale>
 #include <memory>
+#include <mutex>
 #include <sstream>
 
 #include "native_histogram.h"

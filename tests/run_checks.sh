@@ -11,6 +11,7 @@ cmake --build "$build" > "$build/build.log" 2>&1 || { cat "$build/build.log"; ex
 (cd tests/compare_go && GOTOOLCHAIN=local go build -buildvcs=false -o "$build/compare_go" .)
 echo "== 1. Threads: nothing lost, every snapshot adds up"
 "$build/threads_test"
+"$build/copies_test"
 echo; echo "== 2. Same values through our code and the official Go client"
 "$build/compare_go" "$build/encode_cases"
 echo; echo "== 3. The published bucket numbers"

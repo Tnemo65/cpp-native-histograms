@@ -1,15 +1,19 @@
-// Prometheus native histograms for C++17. Simple version: one lock per histogram.
+// Prometheus native histograms for C++17.
+// Each histogram starts with one copy of its counters and makes more only when threads get in each other's way.
 // The rules follow the public spec: https://prometheus.io/docs/specs/native_histograms/
 #pragma once
 #include <algorithm>
+#include <atomic>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <limits>
 #include <map>
-#include <mutex>
+#include <memory>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -33,38 +37,132 @@ struct Snapshot {
     std::vector<std::uint64_t> classic_counts;  // one per limit, not added up. Larger values are only in count
 };
 
+namespace detail {
+// Upper limits of the 256 finest buckets in [0.5, 1), then 1. Coarser buckets use every 2nd, 4th... of them.
+inline constexpr double kBounds[257] = {
+#include "nh_bounds.inc"
+    1.0};
+
+// Where to start looking in kBounds, given the top 8 bits of the fraction. The answer is at most 2 steps further.
+struct Starts {
+    std::uint16_t at[256] = {};
+    constexpr Starts() {
+        int k = 0;
+        for (int i = 0; i < 256; ++i) {
+            while (kBounds[k] < 0.5 + i / 512.0) ++k;
+            at[i] = static_cast<std::uint16_t>(k);
+        }
+    }
+};
+inline constexpr Starts kStarts;
+
+// Bucket number of |v| at schema 8, the finest. v must not be NaN.
+inline int finest_index(double v) {
+    v = std::fabs(v);
+    if (v > std::numeric_limits<double>::max()) return 1024 * 256 + 1;  // infinity: the one after the last real bucket
+    int exp = -1022;
+    if (v < std::numeric_limits<double>::min()) {  // too small to have a full set of bits
+        v *= 18014398509481984.0;                  // 2^54, exact
+        exp -= 54;
+    }
+    std::uint64_t bits;
+    std::memcpy(&bits, &v, 8);
+    exp += static_cast<int>(bits >> 52);  // v = fraction * 2^exp, with the fraction in [0.5, 1)
+    bits = (bits & 0xfffffffffffff) | std::uint64_t{1022} << 52;
+    double fraction;
+    std::memcpy(&fraction, &bits, 8);
+    int k = kStarts.at[bits >> 44 & 0xff];
+    while (kBounds[k] < fraction) ++k;  // first limit that is >= the fraction
+    return k + (exp - 1) * 256;
+}
+
+// The same bucket at a coarser schema: 2^by neighbours become one, so divide and round up.
+inline int coarser(int index, int by) { return (index + (1 << by) - 1) >> by; }
+
+inline Buckets coarser(const Buckets& b, int by) {
+    Buckets wider;
+    for (const auto& [i, n] : b) wider[coarser(i, by)] += n;
+    return wider;
+}
+
+// Counts per bucket. Nearby buckets, which is nearly always all of them, sit in one array.
+class Counts {
+public:
+    void Add(int index, std::uint64_t n = 1) {
+        const std::size_t at = static_cast<std::size_t>(static_cast<std::int64_t>(index) - first_);
+        if (at < near_.size()) {
+            used_ += near_[at] == 0;
+            near_[at] += n;
+        } else {
+            AddOutside(index, n);
+        }
+    }
+    std::size_t Used() const { return used_; }
+    void AddTo(Buckets& out, int by) const {
+        for (std::size_t k = 0; k < near_.size(); ++k)
+            if (near_[k]) out[coarser(first_ + static_cast<int>(k), by)] += near_[k];
+        for (const auto& [i, n] : far_) out[coarser(i, by)] += n;
+    }
+    void Coarsen() {
+        Buckets wider;
+        AddTo(wider, 1);
+        *this = Counts();
+        for (const auto& [i, n] : wider) Add(i, n);
+    }
+
+private:
+    static constexpr int kStep = 32, kMostNear = 512;
+
+    void AddOutside(int index, std::uint64_t n) {
+        // Grow the array in steps of 32 to reach this bucket, unless that makes it too long.
+        const int size = static_cast<int>(near_.size());
+        int first = size ? first_ : index - kStep / 2, last = size ? first_ + size : first + kStep;
+        while (index < first && last - first <= kMostNear) first -= kStep;
+        while (index >= last && last - first <= kMostNear) last += kStep;
+        if (last - first <= kMostNear) {
+            std::vector<std::uint64_t> wider(static_cast<std::size_t>(last - first));
+            std::copy(near_.begin(), near_.end(), wider.begin() + (size ? first_ - first : 0));
+            near_.swap(wider);
+            first_ = first;
+            Add(index, n);
+        } else {
+            std::uint64_t& count = far_[index];
+            used_ += count == 0;
+            count += n;
+        }
+    }
+
+    int first_ = 0;  // bucket number of near_[0]
+    std::size_t used_ = 0;
+    std::vector<std::uint64_t> near_;
+    Buckets far_;  // never holds a bucket that near_ covers, because near_ can't grow far enough to reach one
+};
+
+// A lock held for a few nanoseconds. Threads that can't get it try another copy before they wait.
+class TinyLock {
+public:
+    bool Try() { return !held_.load(std::memory_order_relaxed) && !held_.exchange(true, std::memory_order_acquire); }
+    void Release() { held_.store(false, std::memory_order_release); }
+
+private:
+    std::atomic<bool> held_{false};
+};
+
+// Between two failed rounds of trying. Sleeping matters if the holder can't run until this thread stops.
+inline void wait(int round) {
+    if (round < 16) std::this_thread::yield();
+    else std::this_thread::sleep_for(std::chrono::microseconds(50));
+}
+}  // namespace detail
+
 // Number of the bucket that holds |v|. Bucket i covers (2^((i-1)/2^schema), 2^(i/2^schema)].
 // v must not be NaN.
-inline int bucket_index(double v, int schema) {
-    static constexpr double kBounds[256] = {
-#include "nh_bounds.inc"
-    };
-    const bool inf = std::isinf(v);
-    if (inf) v = std::numeric_limits<double>::max();  // infinity gets its own bucket after the last real one
-    int exp;
-    const double frac = std::frexp(std::fabs(v), &exp);  // |v| = frac * 2^exp, with frac in [0.5, 1)
-    int index;
-    if (schema > 0) {
-        // Coarser schemas use every 2^(8-schema)-th limit of the finest table.
-        const int step = 1 << (8 - schema), n = 1 << schema;
-        int lo = 0, hi = n;  // first limit that is >= frac
-        while (lo < hi) {
-            const int mid = (lo + hi) / 2;
-            if (kBounds[mid * step] < frac) lo = mid + 1; else hi = mid;
-        }
-        index = lo + (exp - 1) * n;
-    } else {
-        if (frac == 0.5) --exp;  // an exact power of two belongs to the bucket below
-        const int width = 1 << -schema;
-        index = static_cast<int>(std::floor(static_cast<double>(exp + width - 1) / width));
-    }
-    return index + inf;
-}
+inline int bucket_index(double v, int schema) { return detail::coarser(detail::finest_index(v), 8 - schema); }
 
 class Histogram {
 public:
     // classic_bounds adds ordinary buckets beside the native ones, so existing dashboards keep working.
-    explicit Histogram(Options o = {}, std::vector<double> classic_bounds = {}) : max_buckets_(o.max_buckets) {
+    explicit Histogram(Options o = {}, std::vector<double> classic_bounds = {}) : options_(o) {
         if (o.schema < -4 || o.schema > 8) throw std::invalid_argument("schema must be from -4 to 8");
         if (!(o.zero_threshold >= 0)) throw std::invalid_argument("zero_threshold must be 0 or more");
         if (!classic_bounds.empty() && classic_bounds.back() == std::numeric_limits<double>::infinity())
@@ -72,47 +170,158 @@ public:
         for (std::size_t i = 0; i < classic_bounds.size(); ++i)
             if (std::isnan(classic_bounds[i]) || (i && classic_bounds[i] <= classic_bounds[i - 1]))
                 throw std::invalid_argument("classic bucket limits must be increasing");
-        s_.schema = o.schema;
-        s_.zero_threshold = o.zero_threshold;
-        s_.classic_counts.resize(classic_bounds.size());
-        s_.classic_bounds = std::move(classic_bounds);
+        classic_bounds_ = std::move(classic_bounds);
+        first_.Start(o.schema, classic_bounds_.size());
     }
+    ~Histogram() { delete[] more_.load(); }
+    Histogram(const Histogram&) = delete;
+    Histogram& operator=(const Histogram&) = delete;
 
     // Records one value. Any thread may call it at any time.
     void Observe(double v) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        ++s_.count;
-        s_.sum += v;
+        const int finest = std::isnan(v) ? 0 : detail::finest_index(v);
+        const auto limit = std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin();
+        bool crowded = false;
+        {
+            const Held held(*this, crowded);
+            Record(*held.copy, v, finest, static_cast<std::size_t>(limit));
+        }
+        if (crowded) MakeCopies();
+    }
+
+    // The total so far. Values recorded while it runs may be included or not, but each one counts fully or not at all.
+    Snapshot Collect() const {
+        Snapshot s;
+        s.schema = options_.schema;
+        s.zero_threshold = options_.zero_threshold;
+        s.classic_bounds = classic_bounds_;
+        s.classic_counts.resize(classic_bounds_.size());
+        AddTo(s, first_);
+        if (const Copy* more = more_.load(std::memory_order_acquire)) {
+            for (unsigned i = 0; i < MostCopies(); ++i) AddTo(s, more[i]);
+            while (TooMany(s.positive.size() + s.negative.size()) && s.schema > -4) {
+                --s.schema;
+                s.positive = detail::coarser(s.positive, 1);
+                s.negative = detail::coarser(s.negative, 1);
+            }
+        }
+        return s;
+    }
+
+    // How many copies of its counters this histogram has made. 1 unless threads crowd it.
+    std::size_t Copies() const { return more_.load(std::memory_order_acquire) ? 1 + MostCopies() : 1; }
+
+private:
+    // Two cache lines each, because processors often fetch lines in pairs.
+    struct alignas(128) Copy {
+        mutable detail::TinyLock lock;
+        int schema = 0;
+        std::uint64_t count = 0, zero_count = 0;
+        double sum = 0;
+        detail::Counts positive, negative;
+        std::vector<std::uint64_t> classic_counts;
+        std::uint64_t collisions = 0, counted_from = 0;
+
+        void Start(int start_schema, std::size_t classic_limits) {
+            schema = start_schema;
+            classic_counts.resize(classic_limits);
+        }
+    };
+
+    // Finds a copy no other thread is using and holds its lock.
+    struct Held {
+        Copy* copy;
+        Held(Histogram& h, bool& crowded) {
+            Copy* more = h.more_.load(std::memory_order_acquire);
+            unsigned& slot = Slot();
+            copy = more ? &more[slot] : &h.first_;
+            if (copy->lock.Try()) return;
+            for (int round = 0;; ++round) {
+                if (more) {
+                    for (unsigned i = 1; i <= MostCopies(); ++i) {
+                        const unsigned next = (slot + i) % MostCopies();
+                        if (more[next].lock.Try()) {
+                            slot = next;  // stay here, away from whoever was in the way
+                            copy = &more[next];
+                            return;
+                        }
+                    }
+                } else if (copy->lock.Try()) {
+                    // 64 collisions within 800 values: threads keep meeting here. With 20 threads and 1,000 evenly
+                    // used histograms, about 2 in 100 values collide, and extra copies would only waste memory.
+                    if (++copy->collisions == 64) {
+                        crowded = copy->count - copy->counted_from < 800;
+                        copy->collisions = 0;
+                        copy->counted_from = copy->count;
+                    }
+                    return;
+                }
+                detail::wait(round);
+            }
+        }
+        ~Held() { copy->lock.Release(); }
+        Held(const Held&) = delete;
+        Held& operator=(const Held&) = delete;
+    };
+
+    // As many as the machine runs threads at once. More would only use memory.
+    static unsigned MostCopies() {
+        static const unsigned n = std::min(64u, std::max(2u, std::thread::hardware_concurrency()));
+        return n;
+    }
+
+    // The copy this thread tries first, in every histogram that has several.
+    static unsigned& Slot() {
+        static std::atomic<unsigned> next{0};
+        thread_local unsigned slot = next.fetch_add(1, std::memory_order_relaxed) % MostCopies();
+        return slot;
+    }
+
+    bool TooMany(std::size_t buckets) const { return options_.max_buckets && buckets > options_.max_buckets; }
+
+    void Record(Copy& c, double v, int finest, std::size_t classic) {
+        ++c.count;
+        c.sum += v;
         if (std::isnan(v)) return;  // counted, but it belongs to no bucket
-        const auto limit = std::lower_bound(s_.classic_bounds.begin(), s_.classic_bounds.end(), v);
-        if (limit != s_.classic_bounds.end()) ++s_.classic_counts[limit - s_.classic_bounds.begin()];
-        if (std::fabs(v) <= s_.zero_threshold) ++s_.zero_count;
-        else ++(v > 0 ? s_.positive : s_.negative)[bucket_index(v, s_.schema)];
+        if (classic < c.classic_counts.size()) ++c.classic_counts[classic];
+        if (std::fabs(v) <= options_.zero_threshold) ++c.zero_count;
+        else (v > 0 ? c.positive : c.negative).Add(detail::coarser(finest, 8 - c.schema));
         // At most one merge per call, like the Go client. If one wasn't enough, the next call continues,
         // even when its own value is near zero.
-        if (max_buckets_ && s_.positive.size() + s_.negative.size() > max_buckets_ && s_.schema > -4) {
-            --s_.schema;
-            merge_pairs(s_.positive);
-            merge_pairs(s_.negative);
+        if (TooMany(c.positive.Used() + c.negative.Used()) && c.schema > -4) {
+            --c.schema;
+            c.positive.Coarsen();
+            c.negative.Coarsen();
         }
     }
 
-    Snapshot Collect() const {
-        std::lock_guard<std::mutex> lock(mutex_);
-        return s_;
+    void MakeCopies() {
+        std::unique_ptr<Copy[]> more(new Copy[MostCopies()]);
+        for (unsigned i = 0; i < MostCopies(); ++i) more[i].Start(options_.schema, classic_bounds_.size());
+        Copy* none = nullptr;
+        if (more_.compare_exchange_strong(none, more.get(), std::memory_order_acq_rel)) more.release();
     }
 
-private:
-    // One schema lower, buckets 2k-1 and 2k together become bucket k. No count is lost.
-    static void merge_pairs(Buckets& b) {
-        Buckets wider;
-        for (const auto& [i, n] : b) wider[i > 0 ? (i + 1) / 2 : i / 2] += n;
-        b.swap(wider);
+    static void AddTo(Snapshot& s, const Copy& c) {
+        for (int round = 0; !c.lock.Try(); ++round) detail::wait(round);
+        struct Release { const Copy& c; ~Release() { c.lock.Release(); } } release{c};
+        if (c.schema < s.schema) {
+            s.positive = detail::coarser(s.positive, s.schema - c.schema);
+            s.negative = detail::coarser(s.negative, s.schema - c.schema);
+            s.schema = c.schema;
+        }
+        s.count += c.count;
+        s.sum += c.sum;
+        s.zero_count += c.zero_count;
+        for (std::size_t i = 0; i < s.classic_counts.size(); ++i) s.classic_counts[i] += c.classic_counts[i];
+        c.positive.AddTo(s.positive, c.schema - s.schema);
+        c.negative.AddTo(s.negative, c.schema - s.schema);
     }
 
-    const std::size_t max_buckets_;
-    mutable std::mutex mutex_;
-    Snapshot s_;
+    const Options options_;
+    std::vector<double> classic_bounds_;  // never changes after the constructor
+    std::atomic<Copy*> more_{nullptr};    // once made, copies stay until the histogram is destroyed
+    Copy first_;
 };
 
 // ---- Prometheus protobuf format, written by hand so no protobuf library is needed ----

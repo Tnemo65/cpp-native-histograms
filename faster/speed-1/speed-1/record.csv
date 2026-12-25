@@ -1,0 +1,901 @@
+load,threads,block,version,ns_per_value
+one thread,1,0,ours 0.1,45.291
+one thread,1,0,prometheus-cpp,16.644
+one thread,1,0,ours 0.2 + 11 ordinary,24.227
+one thread,1,0,prometheus-cpp again,16.666
+one thread,1,0,ours 0.2,20.055
+one thread,1,1,ours 0.2,19.904
+one thread,1,1,ours 0.2 + 11 ordinary,24.745
+one thread,1,1,ours 0.1,44.858
+one thread,1,1,prometheus-cpp,16.692
+one thread,1,1,prometheus-cpp again,16.742
+one thread,1,2,prometheus-cpp again,17.495
+one thread,1,2,ours 0.2,20.708
+one thread,1,2,prometheus-cpp,16.718
+one thread,1,2,ours 0.1,45.050
+one thread,1,2,ours 0.2 + 11 ordinary,24.789
+one thread,1,3,ours 0.2 + 11 ordinary,24.582
+one thread,1,3,ours 0.1,45.112
+one thread,1,3,ours 0.2,20.805
+one thread,1,3,prometheus-cpp again,16.684
+one thread,1,3,prometheus-cpp,18.664
+one thread,1,4,ours 0.2 + 11 ordinary,25.459
+one thread,1,4,ours 0.1,45.520
+one thread,1,4,ours 0.2,20.770
+one thread,1,4,prometheus-cpp again,16.653
+one thread,1,4,prometheus-cpp,16.651
+one thread,1,5,ours 0.1,44.740
+one thread,1,5,prometheus-cpp again,16.725
+one thread,1,5,prometheus-cpp,16.704
+one thread,1,5,ours 0.2,20.081
+one thread,1,5,ours 0.2 + 11 ordinary,25.141
+one thread,1,6,prometheus-cpp again,16.730
+one thread,1,6,ours 0.2 + 11 ordinary,24.937
+one thread,1,6,ours 0.2,20.842
+one thread,1,6,prometheus-cpp,16.694
+one thread,1,6,ours 0.1,44.894
+one thread,1,7,ours 0.2,20.119
+one thread,1,7,prometheus-cpp again,16.664
+one thread,1,7,ours 0.1,45.074
+one thread,1,7,ours 0.2 + 11 ordinary,24.683
+one thread,1,7,prometheus-cpp,16.706
+one thread,1,8,ours 0.2,20.149
+one thread,1,8,ours 0.2 + 11 ordinary,24.878
+one thread,1,8,prometheus-cpp,17.404
+one thread,1,8,prometheus-cpp again,16.836
+one thread,1,8,ours 0.1,45.816
+one thread,1,9,prometheus-cpp,16.737
+one thread,1,9,prometheus-cpp again,16.660
+one thread,1,9,ours 0.2 + 11 ordinary,24.222
+one thread,1,9,ours 0.2,20.733
+one thread,1,9,ours 0.1,45.291
+one thread,1,10,prometheus-cpp again,17.660
+one thread,1,10,ours 0.2 + 11 ordinary,24.577
+one thread,1,10,prometheus-cpp,17.515
+one thread,1,10,ours 0.1,45.046
+one thread,1,10,ours 0.2,20.084
+one thread,1,11,prometheus-cpp,16.704
+one thread,1,11,ours 0.2 + 11 ordinary,24.143
+one thread,1,11,ours 0.1,44.849
+one thread,1,11,prometheus-cpp again,16.629
+one thread,1,11,ours 0.2,19.952
+one thread,1,12,prometheus-cpp,18.410
+one thread,1,12,ours 0.2 + 11 ordinary,24.739
+one thread,1,12,ours 0.2,20.830
+one thread,1,12,prometheus-cpp again,16.696
+one thread,1,12,ours 0.1,44.928
+one thread,1,13,ours 0.2 + 11 ordinary,24.671
+one thread,1,13,prometheus-cpp,16.685
+one thread,1,13,ours 0.1,45.125
+one thread,1,13,ours 0.2,20.199
+one thread,1,13,prometheus-cpp again,16.686
+one thread,1,14,ours 0.2 + 11 ordinary,24.781
+one thread,1,14,ours 0.2,20.805
+one thread,1,14,prometheus-cpp again,16.980
+one thread,1,14,ours 0.1,45.118
+one thread,1,14,prometheus-cpp,17.289
+one thread,1,15,ours 0.1,44.948
+one thread,1,15,ours 0.2,20.103
+one thread,1,15,ours 0.2 + 11 ordinary,24.698
+one thread,1,15,prometheus-cpp,16.731
+one thread,1,15,prometheus-cpp again,16.664
+one thread,1,16,prometheus-cpp again,19.087
+one thread,1,16,ours 0.2,21.076
+one thread,1,16,ours 0.1,45.021
+one thread,1,16,ours 0.2 + 11 ordinary,24.728
+one thread,1,16,prometheus-cpp,16.637
+one thread,1,17,prometheus-cpp,16.663
+one thread,1,17,ours 0.2 + 11 ordinary,24.842
+one thread,1,17,ours 0.1,45.173
+one thread,1,17,prometheus-cpp again,16.677
+one thread,1,17,ours 0.2,20.067
+one thread,1,18,ours 0.2,20.085
+one thread,1,18,prometheus-cpp,16.770
+one thread,1,18,ours 0.1,45.164
+one thread,1,18,prometheus-cpp again,16.706
+one thread,1,18,ours 0.2 + 11 ordinary,24.115
+one thread,1,19,ours 0.2 + 11 ordinary,23.926
+one thread,1,19,ours 0.1,46.993
+one thread,1,19,prometheus-cpp,17.408
+one thread,1,19,prometheus-cpp again,16.659
+one thread,1,19,ours 0.2,20.115
+one busy,4,0,ours 0.2 + 11 ordinary,9.106
+one busy,4,0,prometheus-cpp again,114.238
+one busy,4,0,prometheus-cpp,117.975
+one busy,4,0,ours 0.1,242.915
+one busy,4,0,ours 0.2,7.663
+one busy,4,1,ours 0.1,235.949
+one busy,4,1,prometheus-cpp,112.314
+one busy,4,1,prometheus-cpp again,115.098
+one busy,4,1,ours 0.2 + 11 ordinary,8.837
+one busy,4,1,ours 0.2,7.628
+one busy,4,2,ours 0.2 + 11 ordinary,9.058
+one busy,4,2,ours 0.1,241.598
+one busy,4,2,ours 0.2,7.615
+one busy,4,2,prometheus-cpp,114.919
+one busy,4,2,prometheus-cpp again,116.570
+one busy,4,3,ours 0.2 + 11 ordinary,8.808
+one busy,4,3,ours 0.1,243.512
+one busy,4,3,prometheus-cpp,109.700
+one busy,4,3,prometheus-cpp again,123.356
+one busy,4,3,ours 0.2,7.542
+one busy,4,4,ours 0.2 + 11 ordinary,9.080
+one busy,4,4,ours 0.2,7.817
+one busy,4,4,prometheus-cpp,115.949
+one busy,4,4,prometheus-cpp again,116.126
+one busy,4,4,ours 0.1,244.600
+one busy,4,5,prometheus-cpp again,111.814
+one busy,4,5,ours 0.1,223.063
+one busy,4,5,prometheus-cpp,116.971
+one busy,4,5,ours 0.2,7.555
+one busy,4,5,ours 0.2 + 11 ordinary,8.750
+one busy,4,6,ours 0.1,235.998
+one busy,4,6,prometheus-cpp,113.852
+one busy,4,6,ours 0.2,7.573
+one busy,4,6,prometheus-cpp again,116.691
+one busy,4,6,ours 0.2 + 11 ordinary,8.730
+one busy,4,7,ours 0.1,246.195
+one busy,4,7,ours 0.2,7.547
+one busy,4,7,ours 0.2 + 11 ordinary,8.776
+one busy,4,7,prometheus-cpp,114.959
+one busy,4,7,prometheus-cpp again,116.719
+one busy,4,8,ours 0.2,7.644
+one busy,4,8,ours 0.2 + 11 ordinary,8.794
+one busy,4,8,prometheus-cpp again,116.926
+one busy,4,8,prometheus-cpp,118.743
+one busy,4,8,ours 0.1,243.192
+one busy,4,9,ours 0.2,7.623
+one busy,4,9,prometheus-cpp,117.570
+one busy,4,9,ours 0.2 + 11 ordinary,8.754
+one busy,4,9,ours 0.1,245.473
+one busy,4,9,prometheus-cpp again,117.168
+one busy,4,10,ours 0.2 + 11 ordinary,8.909
+one busy,4,10,ours 0.2,7.636
+one busy,4,10,prometheus-cpp again,116.814
+one busy,4,10,prometheus-cpp,113.710
+one busy,4,10,ours 0.1,243.721
+one busy,4,11,ours 0.2 + 11 ordinary,9.067
+one busy,4,11,prometheus-cpp,121.143
+one busy,4,11,prometheus-cpp again,117.532
+one busy,4,11,ours 0.2,7.559
+one busy,4,11,ours 0.1,248.165
+one busy,4,12,prometheus-cpp again,114.189
+one busy,4,12,prometheus-cpp,116.156
+one busy,4,12,ours 0.2 + 11 ordinary,8.772
+one busy,4,12,ours 0.2,8.235
+one busy,4,12,ours 0.1,244.372
+one busy,4,13,prometheus-cpp,112.402
+one busy,4,13,ours 0.2,7.573
+one busy,4,13,prometheus-cpp again,114.196
+one busy,4,13,ours 0.1,239.881
+one busy,4,13,ours 0.2 + 11 ordinary,8.729
+one busy,4,14,prometheus-cpp,115.828
+one busy,4,14,ours 0.2 + 11 ordinary,8.746
+one busy,4,14,ours 0.1,246.578
+one busy,4,14,prometheus-cpp again,115.701
+one busy,4,14,ours 0.2,7.583
+one busy,4,15,ours 0.2 + 11 ordinary,8.773
+one busy,4,15,ours 0.2,7.735
+one busy,4,15,prometheus-cpp again,118.436
+one busy,4,15,ours 0.1,247.921
+one busy,4,15,prometheus-cpp,117.473
+one busy,4,16,ours 0.1,243.290
+one busy,4,16,ours 0.2,7.646
+one busy,4,16,prometheus-cpp,117.924
+one busy,4,16,ours 0.2 + 11 ordinary,8.745
+one busy,4,16,prometheus-cpp again,116.567
+one busy,4,17,prometheus-cpp again,121.866
+one busy,4,17,ours 0.2,7.575
+one busy,4,17,ours 0.2 + 11 ordinary,9.401
+one busy,4,17,ours 0.1,246.139
+one busy,4,17,prometheus-cpp,116.687
+one busy,4,18,ours 0.2 + 11 ordinary,8.781
+one busy,4,18,ours 0.1,245.313
+one busy,4,18,prometheus-cpp,115.605
+one busy,4,18,ours 0.2,7.566
+one busy,4,18,prometheus-cpp again,115.719
+one busy,4,19,prometheus-cpp again,116.096
+one busy,4,19,ours 0.1,246.804
+one busy,4,19,prometheus-cpp,114.234
+one busy,4,19,ours 0.2,7.635
+one busy,4,19,ours 0.2 + 11 ordinary,8.751
+one busy,8,0,prometheus-cpp again,136.493
+one busy,8,0,prometheus-cpp,129.253
+one busy,8,0,ours 0.2 + 11 ordinary,39.116
+one busy,8,0,ours 0.1,285.395
+one busy,8,0,ours 0.2,7.872
+one busy,8,1,ours 0.2 + 11 ordinary,8.980
+one busy,8,1,prometheus-cpp,127.780
+one busy,8,1,ours 0.2,33.930
+one busy,8,1,prometheus-cpp again,132.800
+one busy,8,1,ours 0.1,289.933
+one busy,8,2,ours 0.2 + 11 ordinary,38.399
+one busy,8,2,prometheus-cpp again,129.284
+one busy,8,2,prometheus-cpp,134.293
+one busy,8,2,ours 0.2,33.611
+one busy,8,2,ours 0.1,287.186
+one busy,8,3,ours 0.2,33.587
+one busy,8,3,prometheus-cpp,137.189
+one busy,8,3,ours 0.2 + 11 ordinary,38.757
+one busy,8,3,prometheus-cpp again,135.228
+one busy,8,3,ours 0.1,279.847
+one busy,8,4,prometheus-cpp,131.396
+one busy,8,4,ours 0.1,262.162
+one busy,8,4,ours 0.2 + 11 ordinary,38.865
+one busy,8,4,ours 0.2,10.477
+one busy,8,4,prometheus-cpp again,123.507
+one busy,8,5,ours 0.2,33.714
+one busy,8,5,ours 0.2 + 11 ordinary,38.806
+one busy,8,5,ours 0.1,286.889
+one busy,8,5,prometheus-cpp,134.098
+one busy,8,5,prometheus-cpp again,135.759
+one busy,8,6,prometheus-cpp again,129.899
+one busy,8,6,ours 0.2,33.683
+one busy,8,6,ours 0.1,292.742
+one busy,8,6,prometheus-cpp,122.242
+one busy,8,6,ours 0.2 + 11 ordinary,8.811
+one busy,8,7,ours 0.1,277.592
+one busy,8,7,ours 0.2,33.745
+one busy,8,7,ours 0.2 + 11 ordinary,8.801
+one busy,8,7,prometheus-cpp again,134.032
+one busy,8,7,prometheus-cpp,133.970
+one busy,8,8,ours 0.1,292.099
+one busy,8,8,ours 0.2,33.460
+one busy,8,8,prometheus-cpp,137.674
+one busy,8,8,prometheus-cpp again,137.602
+one busy,8,8,ours 0.2 + 11 ordinary,38.936
+one busy,8,9,ours 0.2,33.523
+one busy,8,9,prometheus-cpp,133.965
+one busy,8,9,ours 0.2 + 11 ordinary,38.413
+one busy,8,9,prometheus-cpp again,133.508
+one busy,8,9,ours 0.1,279.860
+one busy,8,10,ours 0.1,281.864
+one busy,8,10,ours 0.2 + 11 ordinary,9.074
+one busy,8,10,prometheus-cpp,135.865
+one busy,8,10,prometheus-cpp again,136.686
+one busy,8,10,ours 0.2,15.120
+one busy,8,11,prometheus-cpp again,127.898
+one busy,8,11,ours 0.2 + 11 ordinary,38.604
+one busy,8,11,ours 0.1,279.534
+one busy,8,11,ours 0.2,33.682
+one busy,8,11,prometheus-cpp,135.827
+one busy,8,12,prometheus-cpp again,130.702
+one busy,8,12,prometheus-cpp,121.424
+one busy,8,12,ours 0.1,288.410
+one busy,8,12,ours 0.2 + 11 ordinary,8.764
+one busy,8,12,ours 0.2,7.748
+one busy,8,13,prometheus-cpp,128.436
+one busy,8,13,ours 0.2,7.652
+one busy,8,13,prometheus-cpp again,137.179
+one busy,8,13,ours 0.2 + 11 ordinary,8.786
+one busy,8,13,ours 0.1,277.641
+one busy,8,14,ours 0.1,289.926
+one busy,8,14,prometheus-cpp again,124.072
+one busy,8,14,ours 0.2 + 11 ordinary,19.375
+one busy,8,14,ours 0.2,7.718
+one busy,8,14,prometheus-cpp,130.457
+one busy,8,15,prometheus-cpp again,138.297
+one busy,8,15,ours 0.2 + 11 ordinary,9.018
+one busy,8,15,ours 0.1,281.866
+one busy,8,15,prometheus-cpp,135.629
+one busy,8,15,ours 0.2,33.777
+one busy,8,16,ours 0.2,7.631
+one busy,8,16,ours 0.2 + 11 ordinary,9.108
+one busy,8,16,prometheus-cpp,134.296
+one busy,8,16,prometheus-cpp again,134.826
+one busy,8,16,ours 0.1,264.199
+one busy,8,17,ours 0.1,286.589
+one busy,8,17,ours 0.2,33.765
+one busy,8,17,ours 0.2 + 11 ordinary,39.293
+one busy,8,17,prometheus-cpp,129.224
+one busy,8,17,prometheus-cpp again,133.842
+one busy,8,18,prometheus-cpp,130.517
+one busy,8,18,prometheus-cpp again,130.329
+one busy,8,18,ours 0.1,284.208
+one busy,8,18,ours 0.2,7.609
+one busy,8,18,ours 0.2 + 11 ordinary,8.798
+one busy,8,19,ours 0.1,295.980
+one busy,8,19,ours 0.2,34.080
+one busy,8,19,prometheus-cpp again,128.252
+one busy,8,19,ours 0.2 + 11 ordinary,8.807
+one busy,8,19,prometheus-cpp,131.204
+one busy,20,0,ours 0.2 + 11 ordinary,36.728
+one busy,20,0,ours 0.2,32.264
+one busy,20,0,prometheus-cpp,146.756
+one busy,20,0,ours 0.1,322.374
+one busy,20,0,prometheus-cpp again,144.277
+one busy,20,1,ours 0.2,33.773
+one busy,20,1,prometheus-cpp again,143.449
+one busy,20,1,ours 0.2 + 11 ordinary,37.563
+one busy,20,1,prometheus-cpp,130.522
+one busy,20,1,ours 0.1,302.405
+one busy,20,2,ours 0.2,32.372
+one busy,20,2,prometheus-cpp,129.328
+one busy,20,2,ours 0.2 + 11 ordinary,36.619
+one busy,20,2,prometheus-cpp again,145.892
+one busy,20,2,ours 0.1,314.761
+one busy,20,3,ours 0.2,34.020
+one busy,20,3,ours 0.1,303.097
+one busy,20,3,prometheus-cpp,140.506
+one busy,20,3,ours 0.2 + 11 ordinary,37.701
+one busy,20,3,prometheus-cpp again,144.735
+one busy,20,4,ours 0.1,321.611
+one busy,20,4,prometheus-cpp,132.026
+one busy,20,4,ours 0.2,33.790
+one busy,20,4,prometheus-cpp again,141.077
+one busy,20,4,ours 0.2 + 11 ordinary,37.437
+one busy,20,5,ours 0.2 + 11 ordinary,37.642
+one busy,20,5,prometheus-cpp,143.172
+one busy,20,5,ours 0.1,312.806
+one busy,20,5,prometheus-cpp again,150.716
+one busy,20,5,ours 0.2,32.296
+one busy,20,6,ours 0.2 + 11 ordinary,36.723
+one busy,20,6,prometheus-cpp again,131.646
+one busy,20,6,prometheus-cpp,148.232
+one busy,20,6,ours 0.2,33.770
+one busy,20,6,ours 0.1,307.867
+one busy,20,7,ours 0.2,32.902
+one busy,20,7,prometheus-cpp again,142.659
+one busy,20,7,ours 0.2 + 11 ordinary,36.991
+one busy,20,7,ours 0.1,292.099
+one busy,20,7,prometheus-cpp,142.994
+one busy,20,8,ours 0.2,32.245
+one busy,20,8,ours 0.2 + 11 ordinary,36.583
+one busy,20,8,ours 0.1,318.988
+one busy,20,8,prometheus-cpp again,144.353
+one busy,20,8,prometheus-cpp,142.254
+one busy,20,9,ours 0.2 + 11 ordinary,36.723
+one busy,20,9,prometheus-cpp again,135.894
+one busy,20,9,prometheus-cpp,147.707
+one busy,20,9,ours 0.1,302.421
+one busy,20,9,ours 0.2,32.344
+one busy,20,10,ours 0.1,321.232
+one busy,20,10,ours 0.2 + 11 ordinary,36.522
+one busy,20,10,prometheus-cpp,147.305
+one busy,20,10,prometheus-cpp again,145.896
+one busy,20,10,ours 0.2,32.265
+one busy,20,11,ours 0.1,303.762
+one busy,20,11,ours 0.2 + 11 ordinary,38.100
+one busy,20,11,prometheus-cpp again,134.036
+one busy,20,11,prometheus-cpp,140.862
+one busy,20,11,ours 0.2,32.208
+one busy,20,12,ours 0.2 + 11 ordinary,36.541
+one busy,20,12,prometheus-cpp,126.100
+one busy,20,12,prometheus-cpp again,151.880
+one busy,20,12,ours 0.2,32.753
+one busy,20,12,ours 0.1,309.258
+one busy,20,13,prometheus-cpp again,133.871
+one busy,20,13,ours 0.1,301.744
+one busy,20,13,ours 0.2 + 11 ordinary,36.797
+one busy,20,13,prometheus-cpp,144.960
+one busy,20,13,ours 0.2,34.867
+one busy,20,14,ours 0.1,318.256
+one busy,20,14,prometheus-cpp,133.123
+one busy,20,14,ours 0.2 + 11 ordinary,36.737
+one busy,20,14,prometheus-cpp again,129.533
+one busy,20,14,ours 0.2,32.242
+one busy,20,15,ours 0.2,32.229
+one busy,20,15,ours 0.1,307.342
+one busy,20,15,prometheus-cpp,145.192
+one busy,20,15,ours 0.2 + 11 ordinary,36.714
+one busy,20,15,prometheus-cpp again,143.670
+one busy,20,16,ours 0.1,303.427
+one busy,20,16,prometheus-cpp,136.655
+one busy,20,16,prometheus-cpp again,149.323
+one busy,20,16,ours 0.2 + 11 ordinary,36.813
+one busy,20,16,ours 0.2,32.325
+one busy,20,17,prometheus-cpp again,140.287
+one busy,20,17,ours 0.2 + 11 ordinary,36.925
+one busy,20,17,prometheus-cpp,148.184
+one busy,20,17,ours 0.1,299.116
+one busy,20,17,ours 0.2,33.079
+one busy,20,18,ours 0.2,32.255
+one busy,20,18,prometheus-cpp again,137.948
+one busy,20,18,ours 0.1,318.987
+one busy,20,18,prometheus-cpp,143.747
+one busy,20,18,ours 0.2 + 11 ordinary,37.559
+one busy,20,19,prometheus-cpp,130.392
+one busy,20,19,ours 0.2,33.008
+one busy,20,19,prometheus-cpp again,151.382
+one busy,20,19,ours 0.1,304.784
+one busy,20,19,ours 0.2 + 11 ordinary,36.642
+5% busy,4,0,ours 0.2,18.148
+5% busy,4,0,ours 0.1,51.045
+5% busy,4,0,ours 0.2 + 11 ordinary,19.829
+5% busy,4,0,prometheus-cpp again,25.473
+5% busy,4,0,prometheus-cpp,26.905
+5% busy,4,1,ours 0.2 + 11 ordinary,19.719
+5% busy,4,1,prometheus-cpp,26.120
+5% busy,4,1,ours 0.1,50.591
+5% busy,4,1,prometheus-cpp again,26.604
+5% busy,4,1,ours 0.2,18.512
+5% busy,4,2,ours 0.2,17.880
+5% busy,4,2,ours 0.2 + 11 ordinary,20.116
+5% busy,4,2,prometheus-cpp,25.420
+5% busy,4,2,ours 0.1,50.404
+5% busy,4,2,prometheus-cpp again,26.129
+5% busy,4,3,prometheus-cpp,26.658
+5% busy,4,3,ours 0.1,52.295
+5% busy,4,3,prometheus-cpp again,26.771
+5% busy,4,3,ours 0.2,17.876
+5% busy,4,3,ours 0.2 + 11 ordinary,19.909
+5% busy,4,4,ours 0.1,50.100
+5% busy,4,4,ours 0.2 + 11 ordinary,19.784
+5% busy,4,4,prometheus-cpp,25.817
+5% busy,4,4,ours 0.2,17.964
+5% busy,4,4,prometheus-cpp again,26.685
+5% busy,4,5,prometheus-cpp,26.752
+5% busy,4,5,ours 0.2,18.251
+5% busy,4,5,prometheus-cpp again,27.526
+5% busy,4,5,ours 0.2 + 11 ordinary,19.813
+5% busy,4,5,ours 0.1,49.833
+5% busy,4,6,ours 0.2,18.112
+5% busy,4,6,prometheus-cpp,26.394
+5% busy,4,6,ours 0.1,50.201
+5% busy,4,6,ours 0.2 + 11 ordinary,20.037
+5% busy,4,6,prometheus-cpp again,25.553
+5% busy,4,7,prometheus-cpp,28.818
+5% busy,4,7,prometheus-cpp again,28.055
+5% busy,4,7,ours 0.1,50.873
+5% busy,4,7,ours 0.2 + 11 ordinary,19.895
+5% busy,4,7,ours 0.2,18.251
+5% busy,4,8,ours 0.1,50.504
+5% busy,4,8,ours 0.2,18.304
+5% busy,4,8,prometheus-cpp again,26.457
+5% busy,4,8,prometheus-cpp,26.653
+5% busy,4,8,ours 0.2 + 11 ordinary,20.619
+5% busy,4,9,ours 0.1,50.329
+5% busy,4,9,prometheus-cpp again,26.659
+5% busy,4,9,ours 0.2,17.899
+5% busy,4,9,ours 0.2 + 11 ordinary,19.861
+5% busy,4,9,prometheus-cpp,25.622
+5% busy,4,10,prometheus-cpp again,28.960
+5% busy,4,10,ours 0.2,17.909
+5% busy,4,10,prometheus-cpp,26.460
+5% busy,4,10,ours 0.1,50.375
+5% busy,4,10,ours 0.2 + 11 ordinary,19.788
+5% busy,4,11,prometheus-cpp again,25.681
+5% busy,4,11,ours 0.2,17.830
+5% busy,4,11,prometheus-cpp,26.968
+5% busy,4,11,ours 0.2 + 11 ordinary,19.722
+5% busy,4,11,ours 0.1,49.637
+5% busy,4,12,ours 0.2,17.802
+5% busy,4,12,prometheus-cpp again,26.625
+5% busy,4,12,ours 0.2 + 11 ordinary,19.834
+5% busy,4,12,prometheus-cpp,25.945
+5% busy,4,12,ours 0.1,50.676
+5% busy,4,13,prometheus-cpp,26.622
+5% busy,4,13,ours 0.1,52.303
+5% busy,4,13,ours 0.2,18.100
+5% busy,4,13,ours 0.2 + 11 ordinary,19.885
+5% busy,4,13,prometheus-cpp again,25.472
+5% busy,4,14,prometheus-cpp,28.911
+5% busy,4,14,ours 0.1,50.119
+5% busy,4,14,ours 0.2,17.869
+5% busy,4,14,ours 0.2 + 11 ordinary,20.133
+5% busy,4,14,prometheus-cpp again,25.690
+5% busy,4,15,ours 0.2 + 11 ordinary,20.399
+5% busy,4,15,prometheus-cpp again,26.013
+5% busy,4,15,ours 0.1,50.397
+5% busy,4,15,ours 0.2,18.175
+5% busy,4,15,prometheus-cpp,26.038
+5% busy,4,16,prometheus-cpp,28.008
+5% busy,4,16,ours 0.1,50.406
+5% busy,4,16,prometheus-cpp again,26.275
+5% busy,4,16,ours 0.2,18.088
+5% busy,4,16,ours 0.2 + 11 ordinary,19.980
+5% busy,4,17,prometheus-cpp,25.780
+5% busy,4,17,prometheus-cpp again,27.829
+5% busy,4,17,ours 0.2,18.190
+5% busy,4,17,ours 0.1,50.970
+5% busy,4,17,ours 0.2 + 11 ordinary,19.750
+5% busy,4,18,ours 0.2,18.151
+5% busy,4,18,prometheus-cpp,26.217
+5% busy,4,18,ours 0.1,50.027
+5% busy,4,18,prometheus-cpp again,26.718
+5% busy,4,18,ours 0.2 + 11 ordinary,20.029
+5% busy,4,19,ours 0.2 + 11 ordinary,19.956
+5% busy,4,19,prometheus-cpp again,25.802
+5% busy,4,19,ours 0.1,50.741
+5% busy,4,19,ours 0.2,17.748
+5% busy,4,19,prometheus-cpp,26.878
+5% busy,8,0,ours 0.2,19.597
+5% busy,8,0,ours 0.2 + 11 ordinary,22.138
+5% busy,8,0,ours 0.1,50.201
+5% busy,8,0,prometheus-cpp,26.385
+5% busy,8,0,prometheus-cpp again,27.580
+5% busy,8,1,ours 0.2 + 11 ordinary,20.925
+5% busy,8,1,ours 0.1,51.169
+5% busy,8,1,ours 0.2,19.354
+5% busy,8,1,prometheus-cpp again,26.011
+5% busy,8,1,prometheus-cpp,27.859
+5% busy,8,2,prometheus-cpp again,28.546
+5% busy,8,2,ours 0.1,50.712
+5% busy,8,2,ours 0.2,21.230
+5% busy,8,2,ours 0.2 + 11 ordinary,21.631
+5% busy,8,2,prometheus-cpp,25.050
+5% busy,8,3,prometheus-cpp again,28.449
+5% busy,8,3,ours 0.1,51.111
+5% busy,8,3,prometheus-cpp,26.061
+5% busy,8,3,ours 0.2,19.340
+5% busy,8,3,ours 0.2 + 11 ordinary,21.618
+5% busy,8,4,prometheus-cpp,25.280
+5% busy,8,4,ours 0.2,19.943
+5% busy,8,4,ours 0.1,50.717
+5% busy,8,4,prometheus-cpp again,26.288
+5% busy,8,4,ours 0.2 + 11 ordinary,22.495
+5% busy,8,5,ours 0.2,19.519
+5% busy,8,5,ours 0.2 + 11 ordinary,21.049
+5% busy,8,5,prometheus-cpp again,25.059
+5% busy,8,5,ours 0.1,50.359
+5% busy,8,5,prometheus-cpp,26.434
+5% busy,8,6,ours 0.2,19.552
+5% busy,8,6,ours 0.2 + 11 ordinary,21.203
+5% busy,8,6,prometheus-cpp again,24.968
+5% busy,8,6,prometheus-cpp,28.383
+5% busy,8,6,ours 0.1,51.168
+5% busy,8,7,ours 0.2 + 11 ordinary,22.803
+5% busy,8,7,ours 0.1,50.287
+5% busy,8,7,prometheus-cpp again,25.992
+5% busy,8,7,ours 0.2,19.284
+5% busy,8,7,prometheus-cpp,25.997
+5% busy,8,8,prometheus-cpp again,27.000
+5% busy,8,8,ours 0.2,19.495
+5% busy,8,8,prometheus-cpp,25.789
+5% busy,8,8,ours 0.1,51.798
+5% busy,8,8,ours 0.2 + 11 ordinary,20.856
+5% busy,8,9,prometheus-cpp,25.210
+5% busy,8,9,ours 0.1,51.331
+5% busy,8,9,ours 0.2 + 11 ordinary,21.513
+5% busy,8,9,ours 0.2,18.686
+5% busy,8,9,prometheus-cpp again,26.089
+5% busy,8,10,prometheus-cpp again,27.624
+5% busy,8,10,prometheus-cpp,27.904
+5% busy,8,10,ours 0.2,18.848
+5% busy,8,10,ours 0.1,50.492
+5% busy,8,10,ours 0.2 + 11 ordinary,20.923
+5% busy,8,11,ours 0.2 + 11 ordinary,21.557
+5% busy,8,11,prometheus-cpp,26.291
+5% busy,8,11,ours 0.1,50.704
+5% busy,8,11,prometheus-cpp again,26.428
+5% busy,8,11,ours 0.2,18.791
+5% busy,8,12,ours 0.2 + 11 ordinary,20.984
+5% busy,8,12,ours 0.2,19.829
+5% busy,8,12,prometheus-cpp,26.267
+5% busy,8,12,ours 0.1,50.377
+5% busy,8,12,prometheus-cpp again,26.318
+5% busy,8,13,ours 0.2,18.781
+5% busy,8,13,prometheus-cpp,26.099
+5% busy,8,13,prometheus-cpp again,27.759
+5% busy,8,13,ours 0.2 + 11 ordinary,20.547
+5% busy,8,13,ours 0.1,50.647
+5% busy,8,14,prometheus-cpp,25.796
+5% busy,8,14,ours 0.2 + 11 ordinary,21.671
+5% busy,8,14,prometheus-cpp again,24.671
+5% busy,8,14,ours 0.2,19.510
+5% busy,8,14,ours 0.1,51.434
+5% busy,8,15,prometheus-cpp,26.097
+5% busy,8,15,ours 0.2,20.440
+5% busy,8,15,prometheus-cpp again,26.270
+5% busy,8,15,ours 0.2 + 11 ordinary,21.316
+5% busy,8,15,ours 0.1,50.414
+5% busy,8,16,ours 0.2,19.375
+5% busy,8,16,ours 0.2 + 11 ordinary,21.940
+5% busy,8,16,ours 0.1,50.398
+5% busy,8,16,prometheus-cpp again,25.889
+5% busy,8,16,prometheus-cpp,27.557
+5% busy,8,17,prometheus-cpp again,28.495
+5% busy,8,17,prometheus-cpp,27.851
+5% busy,8,17,ours 0.2,20.573
+5% busy,8,17,ours 0.2 + 11 ordinary,20.885
+5% busy,8,17,ours 0.1,50.748
+5% busy,8,18,ours 0.2 + 11 ordinary,20.880
+5% busy,8,18,ours 0.2,19.557
+5% busy,8,18,prometheus-cpp again,26.348
+5% busy,8,18,prometheus-cpp,30.299
+5% busy,8,18,ours 0.1,49.945
+5% busy,8,19,prometheus-cpp,26.081
+5% busy,8,19,ours 0.2 + 11 ordinary,22.513
+5% busy,8,19,prometheus-cpp again,24.189
+5% busy,8,19,ours 0.1,51.197
+5% busy,8,19,ours 0.2,19.625
+5% busy,20,0,ours 0.2,21.880
+5% busy,20,0,ours 0.2 + 11 ordinary,24.177
+5% busy,20,0,prometheus-cpp again,25.214
+5% busy,20,0,prometheus-cpp,27.789
+5% busy,20,0,ours 0.1,51.839
+5% busy,20,1,ours 0.1,52.629
+5% busy,20,1,prometheus-cpp again,25.958
+5% busy,20,1,ours 0.2,21.722
+5% busy,20,1,prometheus-cpp,26.010
+5% busy,20,1,ours 0.2 + 11 ordinary,23.858
+5% busy,20,2,ours 0.2,21.883
+5% busy,20,2,prometheus-cpp again,26.928
+5% busy,20,2,ours 0.2 + 11 ordinary,23.795
+5% busy,20,2,ours 0.1,52.369
+5% busy,20,2,prometheus-cpp,25.963
+5% busy,20,3,ours 0.1,52.918
+5% busy,20,3,prometheus-cpp,26.381
+5% busy,20,3,prometheus-cpp again,28.535
+5% busy,20,3,ours 0.2,21.259
+5% busy,20,3,ours 0.2 + 11 ordinary,24.101
+5% busy,20,4,ours 0.2,21.738
+5% busy,20,4,ours 0.2 + 11 ordinary,24.229
+5% busy,20,4,ours 0.1,52.621
+5% busy,20,4,prometheus-cpp again,26.199
+5% busy,20,4,prometheus-cpp,27.183
+5% busy,20,5,prometheus-cpp again,27.980
+5% busy,20,5,ours 0.1,53.435
+5% busy,20,5,ours 0.2,21.712
+5% busy,20,5,ours 0.2 + 11 ordinary,23.892
+5% busy,20,5,prometheus-cpp,24.984
+5% busy,20,6,ours 0.1,53.447
+5% busy,20,6,prometheus-cpp,26.038
+5% busy,20,6,ours 0.2,18.797
+5% busy,20,6,ours 0.2 + 11 ordinary,21.583
+5% busy,20,6,prometheus-cpp again,25.082
+5% busy,20,7,prometheus-cpp again,28.544
+5% busy,20,7,prometheus-cpp,27.759
+5% busy,20,7,ours 0.2 + 11 ordinary,21.609
+5% busy,20,7,ours 0.2,21.510
+5% busy,20,7,ours 0.1,51.927
+5% busy,20,8,ours 0.2,21.749
+5% busy,20,8,prometheus-cpp again,26.715
+5% busy,20,8,ours 0.2 + 11 ordinary,21.516
+5% busy,20,8,ours 0.1,52.109
+5% busy,20,8,prometheus-cpp,25.813
+5% busy,20,9,prometheus-cpp,28.691
+5% busy,20,9,prometheus-cpp again,26.474
+5% busy,20,9,ours 0.1,52.711
+5% busy,20,9,ours 0.2,21.772
+5% busy,20,9,ours 0.2 + 11 ordinary,24.058
+5% busy,20,10,prometheus-cpp,24.771
+5% busy,20,10,ours 0.2 + 11 ordinary,24.355
+5% busy,20,10,prometheus-cpp again,25.809
+5% busy,20,10,ours 0.2,21.793
+5% busy,20,10,ours 0.1,55.194
+5% busy,20,11,ours 0.2 + 11 ordinary,24.130
+5% busy,20,11,prometheus-cpp again,25.220
+5% busy,20,11,ours 0.1,53.782
+5% busy,20,11,prometheus-cpp,26.225
+5% busy,20,11,ours 0.2,21.683
+5% busy,20,12,prometheus-cpp,25.931
+5% busy,20,12,ours 0.2 + 11 ordinary,24.178
+5% busy,20,12,ours 0.1,51.906
+5% busy,20,12,ours 0.2,21.676
+5% busy,20,12,prometheus-cpp again,26.195
+5% busy,20,13,prometheus-cpp again,27.756
+5% busy,20,13,ours 0.2,21.735
+5% busy,20,13,ours 0.1,53.362
+5% busy,20,13,prometheus-cpp,25.917
+5% busy,20,13,ours 0.2 + 11 ordinary,23.287
+5% busy,20,14,ours 0.2 + 11 ordinary,23.931
+5% busy,20,14,ours 0.1,53.666
+5% busy,20,14,ours 0.2,21.807
+5% busy,20,14,prometheus-cpp,26.118
+5% busy,20,14,prometheus-cpp again,28.620
+5% busy,20,15,ours 0.1,52.450
+5% busy,20,15,ours 0.2,21.704
+5% busy,20,15,prometheus-cpp,26.404
+5% busy,20,15,prometheus-cpp again,28.766
+5% busy,20,15,ours 0.2 + 11 ordinary,22.734
+5% busy,20,16,ours 0.2 + 11 ordinary,21.998
+5% busy,20,16,ours 0.1,54.359
+5% busy,20,16,prometheus-cpp again,26.101
+5% busy,20,16,ours 0.2,21.547
+5% busy,20,16,prometheus-cpp,25.992
+5% busy,20,17,prometheus-cpp again,27.678
+5% busy,20,17,ours 0.1,52.186
+5% busy,20,17,ours 0.2,21.654
+5% busy,20,17,prometheus-cpp,26.062
+5% busy,20,17,ours 0.2 + 11 ordinary,23.865
+5% busy,20,18,ours 0.1,52.208
+5% busy,20,18,ours 0.2,22.057
+5% busy,20,18,prometheus-cpp,26.140
+5% busy,20,18,prometheus-cpp again,27.624
+5% busy,20,18,ours 0.2 + 11 ordinary,23.797
+5% busy,20,19,prometheus-cpp again,25.651
+5% busy,20,19,ours 0.1,54.718
+5% busy,20,19,prometheus-cpp,26.252
+5% busy,20,19,ours 0.2,21.627
+5% busy,20,19,ours 0.2 + 11 ordinary,24.036
+even,8,0,ours 0.2,11.975
+even,8,0,ours 0.1,39.853
+even,8,0,prometheus-cpp again,18.792
+even,8,0,prometheus-cpp,19.175
+even,8,0,ours 0.2 + 11 ordinary,13.621
+even,8,1,ours 0.1,38.930
+even,8,1,prometheus-cpp again,18.419
+even,8,1,ours 0.2 + 11 ordinary,13.721
+even,8,1,ours 0.2,12.005
+even,8,1,prometheus-cpp,18.629
+even,8,2,ours 0.2,12.005
+even,8,2,ours 0.1,39.858
+even,8,2,ours 0.2 + 11 ordinary,13.652
+even,8,2,prometheus-cpp,18.654
+even,8,2,prometheus-cpp again,18.988
+even,8,3,prometheus-cpp again,19.656
+even,8,3,ours 0.2 + 11 ordinary,13.403
+even,8,3,ours 0.2,12.050
+even,8,3,prometheus-cpp,18.718
+even,8,3,ours 0.1,39.565
+even,8,4,ours 0.2 + 11 ordinary,13.513
+even,8,4,ours 0.1,39.819
+even,8,4,ours 0.2,12.021
+even,8,4,prometheus-cpp again,18.620
+even,8,4,prometheus-cpp,18.617
+even,8,5,ours 0.2,11.959
+even,8,5,prometheus-cpp again,18.545
+even,8,5,ours 0.1,39.468
+even,8,5,ours 0.2 + 11 ordinary,13.663
+even,8,5,prometheus-cpp,18.652
+even,8,6,prometheus-cpp,19.006
+even,8,6,ours 0.2 + 11 ordinary,13.512
+even,8,6,prometheus-cpp again,18.633
+even,8,6,ours 0.1,38.883
+even,8,6,ours 0.2,12.027
+even,8,7,ours 0.1,39.101
+even,8,7,ours 0.2 + 11 ordinary,13.580
+even,8,7,ours 0.2,12.490
+even,8,7,prometheus-cpp,18.320
+even,8,7,prometheus-cpp again,18.573
+even,8,8,ours 0.1,39.252
+even,8,8,ours 0.2 + 11 ordinary,13.590
+even,8,8,ours 0.2,12.115
+even,8,8,prometheus-cpp again,18.563
+even,8,8,prometheus-cpp,18.582
+even,8,9,prometheus-cpp,18.661
+even,8,9,prometheus-cpp again,18.385
+even,8,9,ours 0.2 + 11 ordinary,13.631
+even,8,9,ours 0.2,11.993
+even,8,9,ours 0.1,39.343
+even,8,10,prometheus-cpp again,18.753
+even,8,10,ours 0.1,39.235
+even,8,10,ours 0.2,12.146
+even,8,10,ours 0.2 + 11 ordinary,13.693
+even,8,10,prometheus-cpp,17.406
+even,8,11,ours 0.2,11.988
+even,8,11,ours 0.1,38.887
+even,8,11,prometheus-cpp,18.736
+even,8,11,prometheus-cpp again,18.601
+even,8,11,ours 0.2 + 11 ordinary,13.407
+even,8,12,ours 0.1,38.802
+even,8,12,prometheus-cpp again,18.660
+even,8,12,ours 0.2,12.061
+even,8,12,prometheus-cpp,18.748
+even,8,12,ours 0.2 + 11 ordinary,13.625
+even,8,13,ours 0.2 + 11 ordinary,13.495
+even,8,13,ours 0.1,39.212
+even,8,13,ours 0.2,12.203
+even,8,13,prometheus-cpp,18.778
+even,8,13,prometheus-cpp again,18.759
+even,8,14,prometheus-cpp again,18.635
+even,8,14,prometheus-cpp,18.889
+even,8,14,ours 0.1,39.403
+even,8,14,ours 0.2,12.204
+even,8,14,ours 0.2 + 11 ordinary,13.637
+even,8,15,ours 0.2,12.030
+even,8,15,prometheus-cpp again,18.838
+even,8,15,ours 0.1,39.296
+even,8,15,ours 0.2 + 11 ordinary,13.563
+even,8,15,prometheus-cpp,18.434
+even,8,16,ours 0.2,11.988
+even,8,16,prometheus-cpp again,18.871
+even,8,16,ours 0.1,38.889
+even,8,16,ours 0.2 + 11 ordinary,13.652
+even,8,16,prometheus-cpp,18.532
+even,8,17,ours 0.2 + 11 ordinary,13.590
+even,8,17,prometheus-cpp,18.919
+even,8,17,ours 0.1,39.153
+even,8,17,ours 0.2,12.030
+even,8,17,prometheus-cpp again,18.372
+even,8,18,prometheus-cpp,19.000
+even,8,18,prometheus-cpp again,18.982
+even,8,18,ours 0.1,39.377
+even,8,18,ours 0.2 + 11 ordinary,13.667
+even,8,18,ours 0.2,11.905
+even,8,19,ours 0.2 + 11 ordinary,13.660
+even,8,19,ours 0.2,12.237
+even,8,19,prometheus-cpp,18.652
+even,8,19,prometheus-cpp again,19.328
+even,8,19,ours 0.1,39.254
+even,20,0,prometheus-cpp again,19.612
+even,20,0,ours 0.2,12.525
+even,20,0,prometheus-cpp,18.852
+even,20,0,ours 0.1,41.762
+even,20,0,ours 0.2 + 11 ordinary,14.070
+even,20,1,prometheus-cpp again,18.538
+even,20,1,prometheus-cpp,19.148
+even,20,1,ours 0.1,41.170
+even,20,1,ours 0.2,12.387
+even,20,1,ours 0.2 + 11 ordinary,14.077
+even,20,2,ours 0.2,12.997
+even,20,2,prometheus-cpp,18.691
+even,20,2,prometheus-cpp again,19.305
+even,20,2,ours 0.2 + 11 ordinary,14.204
+even,20,2,ours 0.1,40.781
+even,20,3,prometheus-cpp again,18.540
+even,20,3,ours 0.2,12.480
+even,20,3,ours 0.2 + 11 ordinary,14.408
+even,20,3,ours 0.1,41.048
+even,20,3,prometheus-cpp,18.223
+even,20,4,ours 0.1,43.780
+even,20,4,ours 0.2 + 11 ordinary,13.965
+even,20,4,prometheus-cpp again,17.979
+even,20,4,prometheus-cpp,18.741
+even,20,4,ours 0.2,12.743
+even,20,5,prometheus-cpp,18.880
+even,20,5,prometheus-cpp again,18.741
+even,20,5,ours 0.2,12.743
+even,20,5,ours 0.1,40.622
+even,20,5,ours 0.2 + 11 ordinary,13.948
+even,20,6,prometheus-cpp again,19.392
+even,20,6,ours 0.1,42.352
+even,20,6,ours 0.2 + 11 ordinary,14.131
+even,20,6,prometheus-cpp,18.680
+even,20,6,ours 0.2,12.661
+even,20,7,ours 0.2 + 11 ordinary,14.449
+even,20,7,prometheus-cpp again,18.387
+even,20,7,ours 0.1,41.061
+even,20,7,prometheus-cpp,18.694
+even,20,7,ours 0.2,12.422
+even,20,8,prometheus-cpp again,19.387
+even,20,8,prometheus-cpp,19.226
+even,20,8,ours 0.2,12.678
+even,20,8,ours 0.1,40.876
+even,20,8,ours 0.2 + 11 ordinary,13.985
+even,20,9,prometheus-cpp,18.569
+even,20,9,prometheus-cpp again,19.264
+even,20,9,ours 0.1,41.011
+even,20,9,ours 0.2 + 11 ordinary,13.969
+even,20,9,ours 0.2,12.653
+even,20,10,ours 0.2 + 11 ordinary,14.986
+even,20,10,prometheus-cpp,18.685
+even,20,10,ours 0.1,40.774
+even,20,10,prometheus-cpp again,18.823
+even,20,10,ours 0.2,12.578
+even,20,11,ours 0.2 + 11 ordinary,14.034
+even,20,11,ours 0.1,40.702
+even,20,11,prometheus-cpp again,18.503
+even,20,11,prometheus-cpp,19.186
+even,20,11,ours 0.2,12.477
+even,20,12,ours 0.1,47.768
+even,20,12,prometheus-cpp again,22.551
+even,20,12,ours 0.2,12.327
+even,20,12,prometheus-cpp,18.387
+even,20,12,ours 0.2 + 11 ordinary,14.229
+even,20,13,ours 0.2,12.701
+even,20,13,ours 0.2 + 11 ordinary,14.418
+even,20,13,ours 0.1,40.602
+even,20,13,prometheus-cpp again,18.917
+even,20,13,prometheus-cpp,18.778
+even,20,14,ours 0.2 + 11 ordinary,14.453
+even,20,14,prometheus-cpp again,17.757
+even,20,14,ours 0.1,40.871
+even,20,14,prometheus-cpp,18.193
+even,20,14,ours 0.2,12.509
+even,20,15,ours 0.1,41.273
+even,20,15,ours 0.2,12.427
+even,20,15,prometheus-cpp,18.492
+even,20,15,ours 0.2 + 11 ordinary,13.897
+even,20,15,prometheus-cpp again,18.718
+even,20,16,prometheus-cpp,19.626
+even,20,16,ours 0.2 + 11 ordinary,14.276
+even,20,16,ours 0.1,40.834
+even,20,16,ours 0.2,12.422
+even,20,16,prometheus-cpp again,18.734
+even,20,17,prometheus-cpp,18.720
+even,20,17,prometheus-cpp again,18.875
+even,20,17,ours 0.2 + 11 ordinary,14.300
+even,20,17,ours 0.2,12.721
+even,20,17,ours 0.1,40.859
+even,20,18,ours 0.2 + 11 ordinary,13.978
+even,20,18,prometheus-cpp,18.564
+even,20,18,ours 0.2,12.746
+even,20,18,ours 0.1,40.303
+even,20,18,prometheus-cpp again,18.706
+even,20,19,prometheus-cpp,19.503
+even,20,19,ours 0.2,12.412
+even,20,19,ours 0.2 + 11 ordinary,14.213
+even,20,19,prometheus-cpp again,18.615
+even,20,19,ours 0.1,41.259

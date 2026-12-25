@@ -49,6 +49,7 @@ FAIL  same ordinary buckets as one thread
 caught
 
 == Broken on purpose: mixes_resolutions
+FAIL  no count ever falls between snapshots
 FAIL  added up exactly
 caught
 
@@ -57,11 +58,11 @@ FAIL  evenly spread load makes no extra copies
 caught
 
 == Broken on purpose: lock_without_order
-SUMMARY: ThreadSanitizer: data race /tmp/tmp.zIF0OhEyVe/lock_without_order/native_histogra
+SUMMARY: ThreadSanitizer: data race /tmp/tmp.kbcpq5AOvj/lock_without_order/native_histogra
 caught
 
 == Threads, with the race detector on
-PASS: 400000 of 400000 recorded, schema went from 8 to 0, 600 snapshots checked
+PASS: 400000 of 400000 recorded, schema went from 8 to 0, 894 snapshots checked
 
 == Go comparison, with memory and undefined-behaviour checks on
 empty histogram             39 cases, 0 different
@@ -101,6 +102,11 @@ caught
 random stream             4000 cases, 550 different
 caught
 
+== Broken on purpose: ordinary_goes_up
+special value              780 cases, 156 different
+random stream             4000 cases, 1953 different
+caught
+
 == Broken on purpose: bucket limits sent with 17 digits
 FAIL  same series and values from our endpoint, native on
 FAIL  without always_scrape_classic_histograms, only the switched histogram loses its old buckets  (8 series lost)
@@ -110,7 +116,7 @@ caught
 RESULT: all checks passed
 
 == Add-on: recording, adding, removing and scraping at once, with the race detector on
-PASS: 80000 of 80000 recorded while scraping, 1908 short-lived series removed
+PASS: 80000 of 80000 recorded while scraping, 2393 short-lived series removed
 PASS: removes only the series asked for, and it starts from zero if added again
 
 == Broken on purpose: a scrape doesn't take the lock

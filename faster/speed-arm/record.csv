@@ -1,2861 +1,1541 @@
 load,threads,block,version,ns_per_value,crowded
-one thread,1,0,variant: before,9.244,0
-one thread,1,0,variant: search + 11,10.593,0
-one thread,1,0,OpenTelemetry,25.572,0
-one thread,1,0,prometheus-cpp again,37.475,0
-one thread,1,0,prometheus-cpp,34.975,0
-one thread,1,0,variant: relaxed swap + 11,12.194,0
-one thread,1,0,variant: two at a time + 11,10.066,0
-one thread,1,0,variant: before + 11,10.687,0
-one thread,1,0,ours 0.2,9.340,0
-one thread,1,0,no recording,0.423,0
-one thread,1,0,ours 0.1,38.655,0
-one thread,1,0,ours 0.2 + 11 ordinary,11.191,0
-one thread,1,0,variant: relaxed swap,11.333,0
-one thread,1,1,prometheus-cpp again,34.680,0
-one thread,1,1,prometheus-cpp,34.966,0
-one thread,1,1,variant: search + 11,10.585,0
-one thread,1,1,variant: before,9.268,0
-one thread,1,1,ours 0.2 + 11 ordinary,11.206,0
-one thread,1,1,variant: relaxed swap,11.333,0
-one thread,1,1,ours 0.2,9.374,0
-one thread,1,1,variant: two at a time + 11,9.958,0
-one thread,1,1,no recording,0.421,0
-one thread,1,1,variant: before + 11,10.692,0
-one thread,1,1,OpenTelemetry,25.627,0
-one thread,1,1,ours 0.1,38.681,0
-one thread,1,1,variant: relaxed swap + 11,11.925,0
-one thread,1,2,variant: two at a time + 11,9.989,0
-one thread,1,2,ours 0.1,38.620,0
-one thread,1,2,OpenTelemetry,25.670,0
-one thread,1,2,ours 0.2,9.357,0
-one thread,1,2,prometheus-cpp again,37.284,0
-one thread,1,2,variant: relaxed swap + 11,12.068,0
-one thread,1,2,variant: before,9.266,0
-one thread,1,2,variant: before + 11,10.724,0
-one thread,1,2,ours 0.2 + 11 ordinary,11.181,0
-one thread,1,2,variant: relaxed swap,11.330,0
-one thread,1,2,no recording,0.422,0
-one thread,1,2,prometheus-cpp,35.092,0
-one thread,1,2,variant: search + 11,10.593,0
-one thread,1,3,no recording,0.425,0
-one thread,1,3,ours 0.2 + 11 ordinary,11.201,0
-one thread,1,3,variant: relaxed swap + 11,11.902,0
-one thread,1,3,prometheus-cpp again,37.415,0
-one thread,1,3,variant: relaxed swap,11.331,0
-one thread,1,3,variant: before + 11,10.739,0
-one thread,1,3,OpenTelemetry,25.577,0
-one thread,1,3,variant: search + 11,10.584,0
-one thread,1,3,ours 0.2,9.303,0
-one thread,1,3,prometheus-cpp,34.705,0
-one thread,1,3,variant: two at a time + 11,9.999,0
-one thread,1,3,variant: before,9.265,0
-one thread,1,3,ours 0.1,38.736,0
-one thread,1,4,ours 0.2 + 11 ordinary,11.385,0
-one thread,1,4,ours 0.1,38.683,0
-one thread,1,4,prometheus-cpp again,34.959,0
-one thread,1,4,prometheus-cpp,35.122,0
-one thread,1,4,variant: relaxed swap,11.328,0
-one thread,1,4,variant: relaxed swap + 11,11.916,0
-one thread,1,4,no recording,0.422,0
-one thread,1,4,variant: before + 11,10.750,0
-one thread,1,4,variant: two at a time + 11,10.073,0
-one thread,1,4,variant: before,9.332,0
-one thread,1,4,ours 0.2,9.418,0
-one thread,1,4,variant: search + 11,10.470,0
-one thread,1,4,OpenTelemetry,25.571,0
-one thread,1,5,variant: relaxed swap,11.333,0
-one thread,1,5,OpenTelemetry,25.595,0
-one thread,1,5,variant: before + 11,10.725,0
-one thread,1,5,variant: before,9.269,0
-one thread,1,5,ours 0.2 + 11 ordinary,11.206,0
-one thread,1,5,ours 0.1,38.633,0
-one thread,1,5,prometheus-cpp,35.122,0
-one thread,1,5,no recording,0.421,0
-one thread,1,5,ours 0.2,9.308,0
-one thread,1,5,variant: search + 11,10.589,0
-one thread,1,5,variant: two at a time + 11,10.093,0
-one thread,1,5,variant: relaxed swap + 11,11.832,0
-one thread,1,5,prometheus-cpp again,34.968,0
-one thread,1,6,variant: before + 11,10.708,0
-one thread,1,6,variant: search + 11,10.595,0
-one thread,1,6,variant: relaxed swap + 11,11.809,0
-one thread,1,6,prometheus-cpp again,35.021,0
-one thread,1,6,ours 0.2,9.370,0
-one thread,1,6,ours 0.2 + 11 ordinary,11.275,0
-one thread,1,6,OpenTelemetry,25.623,0
-one thread,1,6,ours 0.1,38.653,0
-one thread,1,6,prometheus-cpp,34.945,0
-one thread,1,6,variant: before,9.238,0
-one thread,1,6,variant: two at a time + 11,9.917,0
-one thread,1,6,no recording,0.421,0
-one thread,1,6,variant: relaxed swap,11.326,0
-one thread,1,7,variant: two at a time + 11,10.068,0
-one thread,1,7,no recording,0.423,0
-one thread,1,7,ours 0.2 + 11 ordinary,11.208,0
-one thread,1,7,OpenTelemetry,25.560,0
-one thread,1,7,variant: relaxed swap + 11,11.947,0
-one thread,1,7,ours 0.1,38.619,0
-one thread,1,7,variant: relaxed swap,11.337,0
-one thread,1,7,variant: before,9.290,0
-one thread,1,7,variant: search + 11,10.638,0
-one thread,1,7,prometheus-cpp again,34.962,0
-one thread,1,7,ours 0.2,9.211,0
-one thread,1,7,prometheus-cpp,34.767,0
-one thread,1,7,variant: before + 11,10.754,0
-one thread,1,8,ours 0.1,38.594,0
-one thread,1,8,variant: two at a time + 11,9.961,0
-one thread,1,8,variant: before + 11,10.698,0
-one thread,1,8,variant: relaxed swap + 11,11.942,0
-one thread,1,8,variant: before,9.328,0
-one thread,1,8,variant: search + 11,10.584,0
-one thread,1,8,prometheus-cpp,37.537,0
-one thread,1,8,no recording,0.421,0
-one thread,1,8,OpenTelemetry,25.562,0
-one thread,1,8,ours 0.2,9.373,0
-one thread,1,8,variant: relaxed swap,11.335,0
-one thread,1,8,prometheus-cpp again,34.642,0
-one thread,1,8,ours 0.2 + 11 ordinary,11.217,0
-one thread,1,9,ours 0.2,9.354,0
-one thread,1,9,prometheus-cpp again,34.998,0
-one thread,1,9,no recording,0.421,0
-one thread,1,9,OpenTelemetry,25.627,0
-one thread,1,9,variant: two at a time + 11,10.050,0
-one thread,1,9,variant: before,9.269,0
-one thread,1,9,ours 0.1,38.686,0
-one thread,1,9,prometheus-cpp,34.649,0
-one thread,1,9,variant: before + 11,10.695,0
-one thread,1,9,ours 0.2 + 11 ordinary,11.250,0
-one thread,1,9,variant: relaxed swap,11.359,0
-one thread,1,9,variant: relaxed swap + 11,11.871,0
-one thread,1,9,variant: search + 11,10.646,0
-one thread,1,10,OpenTelemetry,25.638,0
-one thread,1,10,variant: search + 11,10.588,0
-one thread,1,10,variant: two at a time + 11,10.114,0
-one thread,1,10,variant: before + 11,10.682,0
-one thread,1,10,prometheus-cpp again,34.970,0
-one thread,1,10,variant: relaxed swap + 11,11.881,0
-one thread,1,10,no recording,0.421,0
-one thread,1,10,variant: relaxed swap,11.332,0
-one thread,1,10,prometheus-cpp,34.581,0
-one thread,1,10,variant: before,9.272,0
-one thread,1,10,ours 0.2,9.357,0
-one thread,1,10,ours 0.1,38.688,0
-one thread,1,10,ours 0.2 + 11 ordinary,11.424,0
-one thread,1,11,prometheus-cpp again,34.988,0
-one thread,1,11,ours 0.1,38.674,0
-one thread,1,11,prometheus-cpp,34.678,0
-one thread,1,11,variant: relaxed swap + 11,11.945,0
-one thread,1,11,variant: two at a time + 11,9.961,0
-one thread,1,11,ours 0.2,9.293,0
-one thread,1,11,no recording,0.424,0
-one thread,1,11,variant: before,9.264,0
-one thread,1,11,OpenTelemetry,25.593,0
-one thread,1,11,ours 0.2 + 11 ordinary,11.294,0
-one thread,1,11,variant: before + 11,10.751,0
-one thread,1,11,variant: relaxed swap,11.329,0
-one thread,1,11,variant: search + 11,10.622,0
-one thread,1,12,OpenTelemetry,25.602,0
-one thread,1,12,variant: search + 11,10.588,0
-one thread,1,12,variant: before + 11,10.787,0
-one thread,1,12,ours 0.2,9.365,0
-one thread,1,12,ours 0.1,38.618,0
-one thread,1,12,variant: relaxed swap,11.334,0
-one thread,1,12,variant: relaxed swap + 11,11.893,0
-one thread,1,12,variant: two at a time + 11,10.147,0
-one thread,1,12,ours 0.2 + 11 ordinary,11.210,0
-one thread,1,12,prometheus-cpp,35.921,0
-one thread,1,12,no recording,0.421,0
-one thread,1,12,prometheus-cpp again,34.595,0
-one thread,1,12,variant: before,9.328,0
-one thread,1,13,variant: two at a time + 11,9.937,0
-one thread,1,13,OpenTelemetry,25.627,0
-one thread,1,13,variant: before + 11,10.704,0
-one thread,1,13,no recording,0.421,0
-one thread,1,13,ours 0.1,38.678,0
-one thread,1,13,prometheus-cpp again,34.992,0
-one thread,1,13,ours 0.2 + 11 ordinary,11.199,0
-one thread,1,13,variant: before,9.259,0
-one thread,1,13,variant: relaxed swap + 11,11.956,0
-one thread,1,13,prometheus-cpp,34.595,0
-one thread,1,13,variant: search + 11,10.580,0
-one thread,1,13,ours 0.2,9.367,0
-one thread,1,13,variant: relaxed swap,11.356,0
-one thread,1,14,variant: two at a time + 11,10.082,0
-one thread,1,14,variant: before,9.265,0
-one thread,1,14,variant: search + 11,10.581,0
-one thread,1,14,prometheus-cpp,35.007,0
-one thread,1,14,variant: relaxed swap + 11,11.864,0
-one thread,1,14,ours 0.2,9.367,0
-one thread,1,14,ours 0.1,38.607,0
-one thread,1,14,variant: relaxed swap,11.334,0
-one thread,1,14,prometheus-cpp again,34.689,0
-one thread,1,14,no recording,0.422,0
-one thread,1,14,ours 0.2 + 11 ordinary,11.291,0
-one thread,1,14,OpenTelemetry,25.562,0
-one thread,1,14,variant: before + 11,10.693,0
-one thread,1,15,ours 0.1,38.689,0
-one thread,1,15,variant: relaxed swap,11.339,0
-one thread,1,15,prometheus-cpp,35.042,0
-one thread,1,15,variant: before,9.271,0
-one thread,1,15,prometheus-cpp again,34.941,0
-one thread,1,15,OpenTelemetry,25.595,0
-one thread,1,15,variant: two at a time + 11,10.105,0
-one thread,1,15,variant: relaxed swap + 11,11.876,0
-one thread,1,15,no recording,0.421,0
-one thread,1,15,variant: search + 11,10.580,0
-one thread,1,15,ours 0.2,9.377,0
-one thread,1,15,ours 0.2 + 11 ordinary,11.288,0
-one thread,1,15,variant: before + 11,10.697,0
-one thread,1,16,prometheus-cpp again,34.951,0
-one thread,1,16,ours 0.1,38.663,0
-one thread,1,16,variant: before,9.256,0
-one thread,1,16,no recording,0.421,0
-one thread,1,16,OpenTelemetry,25.734,0
-one thread,1,16,variant: before + 11,10.710,0
-one thread,1,16,variant: search + 11,10.578,0
-one thread,1,16,ours 0.2 + 11 ordinary,11.246,0
-one thread,1,16,variant: two at a time + 11,10.098,0
-one thread,1,16,prometheus-cpp,34.626,0
-one thread,1,16,variant: relaxed swap + 11,11.848,0
-one thread,1,16,ours 0.2,9.360,0
-one thread,1,16,variant: relaxed swap,11.358,0
-one thread,1,17,variant: search + 11,10.585,0
-one thread,1,17,variant: two at a time + 11,9.928,0
-one thread,1,17,ours 0.2 + 11 ordinary,11.175,0
-one thread,1,17,variant: relaxed swap + 11,11.833,0
-one thread,1,17,variant: before,9.268,0
-one thread,1,17,prometheus-cpp,35.087,0
-one thread,1,17,ours 0.2,9.352,0
-one thread,1,17,prometheus-cpp again,35.015,0
-one thread,1,17,OpenTelemetry,25.601,0
-one thread,1,17,variant: before + 11,10.767,0
-one thread,1,17,ours 0.1,38.678,0
-one thread,1,17,variant: relaxed swap,11.328,0
-one thread,1,17,no recording,0.406,0
-one thread,1,18,no recording,0.422,0
-one thread,1,18,variant: relaxed swap,11.332,0
-one thread,1,18,variant: before,9.269,0
-one thread,1,18,variant: before + 11,10.714,0
-one thread,1,18,ours 0.2 + 11 ordinary,11.253,0
-one thread,1,18,prometheus-cpp,34.968,0
-one thread,1,18,ours 0.2,9.363,0
-one thread,1,18,variant: two at a time + 11,9.922,0
-one thread,1,18,prometheus-cpp again,34.945,0
-one thread,1,18,variant: relaxed swap + 11,11.868,0
-one thread,1,18,OpenTelemetry,25.682,0
-one thread,1,18,variant: search + 11,10.590,0
-one thread,1,18,ours 0.1,38.716,0
-one thread,1,19,variant: relaxed swap + 11,11.887,0
-one thread,1,19,prometheus-cpp again,35.124,0
-one thread,1,19,variant: before,9.302,0
-one thread,1,19,ours 0.2,9.369,0
-one thread,1,19,prometheus-cpp,34.592,0
-one thread,1,19,variant: before + 11,10.764,0
-one thread,1,19,variant: two at a time + 11,9.933,0
-one thread,1,19,OpenTelemetry,25.685,0
-one thread,1,19,ours 0.2 + 11 ordinary,11.205,0
-one thread,1,19,no recording,0.421,0
-one thread,1,19,variant: relaxed swap,11.334,0
-one thread,1,19,variant: search + 11,10.638,0
-one thread,1,19,ours 0.1,38.620,0
-one thread, spread values,1,0,variant: before + 11,20.276,0
-one thread, spread values,1,0,OpenTelemetry,25.689,0
-one thread, spread values,1,0,variant: relaxed swap + 11,11.905,0
-one thread, spread values,1,0,ours 0.1,44.567,0
-one thread, spread values,1,0,ours 0.2,9.253,0
-one thread, spread values,1,0,no recording,0.424,0
-one thread, spread values,1,0,variant: before,9.275,0
-one thread, spread values,1,0,variant: two at a time + 11,9.981,0
-one thread, spread values,1,0,prometheus-cpp,39.807,0
-one thread, spread values,1,0,variant: search + 11,20.829,0
-one thread, spread values,1,0,prometheus-cpp again,40.086,0
-one thread, spread values,1,0,variant: relaxed swap,11.345,0
-one thread, spread values,1,0,ours 0.2 + 11 ordinary,11.293,0
-one thread, spread values,1,1,variant: before,9.272,0
-one thread, spread values,1,1,variant: search + 11,20.803,0
-one thread, spread values,1,1,variant: relaxed swap + 11,11.850,0
-one thread, spread values,1,1,OpenTelemetry,25.631,0
-one thread, spread values,1,1,ours 0.1,44.542,0
-one thread, spread values,1,1,no recording,0.422,0
-one thread, spread values,1,1,ours 0.2 + 11 ordinary,11.246,0
-one thread, spread values,1,1,variant: two at a time + 11,9.999,0
-one thread, spread values,1,1,prometheus-cpp again,39.803,0
-one thread, spread values,1,1,ours 0.2,9.245,0
-one thread, spread values,1,1,variant: before + 11,20.280,0
-one thread, spread values,1,1,prometheus-cpp,40.092,0
-one thread, spread values,1,1,variant: relaxed swap,11.341,0
-one thread, spread values,1,2,OpenTelemetry,25.687,0
-one thread, spread values,1,2,no recording,0.422,0
-one thread, spread values,1,2,variant: search + 11,20.804,0
-one thread, spread values,1,2,variant: relaxed swap + 11,11.911,0
-one thread, spread values,1,2,ours 0.1,44.693,0
-one thread, spread values,1,2,ours 0.2 + 11 ordinary,11.247,0
-one thread, spread values,1,2,prometheus-cpp again,40.469,0
-one thread, spread values,1,2,variant: before + 11,20.447,0
-one thread, spread values,1,2,variant: relaxed swap,11.343,0
-one thread, spread values,1,2,prometheus-cpp,40.082,0
-one thread, spread values,1,2,ours 0.2,9.250,0
-one thread, spread values,1,2,variant: two at a time + 11,10.004,0
-one thread, spread values,1,2,variant: before,9.279,0
-one thread, spread values,1,3,variant: search + 11,20.799,0
-one thread, spread values,1,3,variant: before + 11,20.258,0
-one thread, spread values,1,3,ours 0.2,9.249,0
-one thread, spread values,1,3,variant: before,9.274,0
-one thread, spread values,1,3,variant: relaxed swap + 11,11.920,0
-one thread, spread values,1,3,prometheus-cpp again,39.859,0
-one thread, spread values,1,3,ours 0.1,44.610,0
-one thread, spread values,1,3,variant: two at a time + 11,9.996,0
-one thread, spread values,1,3,variant: relaxed swap,11.346,0
-one thread, spread values,1,3,ours 0.2 + 11 ordinary,11.249,0
-one thread, spread values,1,3,prometheus-cpp,40.068,0
-one thread, spread values,1,3,OpenTelemetry,25.721,0
-one thread, spread values,1,3,no recording,0.422,0
-one thread, spread values,1,4,OpenTelemetry,25.728,0
-one thread, spread values,1,4,no recording,0.425,0
-one thread, spread values,1,4,ours 0.1,44.628,0
-one thread, spread values,1,4,variant: before,9.270,0
-one thread, spread values,1,4,variant: relaxed swap + 11,11.858,0
-one thread, spread values,1,4,ours 0.2 + 11 ordinary,11.218,0
-one thread, spread values,1,4,ours 0.2,9.247,0
-one thread, spread values,1,4,variant: two at a time + 11,10.032,0
-one thread, spread values,1,4,variant: search + 11,20.895,0
-one thread, spread values,1,4,variant: relaxed swap,11.346,0
-one thread, spread values,1,4,prometheus-cpp,40.116,0
-one thread, spread values,1,4,prometheus-cpp again,39.849,0
-one thread, spread values,1,4,variant: before + 11,20.280,0
-one thread, spread values,1,5,variant: search + 11,20.848,0
-one thread, spread values,1,5,variant: before,9.278,0
-one thread, spread values,1,5,prometheus-cpp,39.833,0
-one thread, spread values,1,5,no recording,0.422,0
-one thread, spread values,1,5,variant: relaxed swap + 11,11.913,0
-one thread, spread values,1,5,prometheus-cpp again,40.155,0
-one thread, spread values,1,5,variant: two at a time + 11,10.044,0
-one thread, spread values,1,5,ours 0.2 + 11 ordinary,11.306,0
-one thread, spread values,1,5,ours 0.2,9.252,0
-one thread, spread values,1,5,ours 0.1,44.547,0
-one thread, spread values,1,5,OpenTelemetry,25.667,0
-one thread, spread values,1,5,variant: relaxed swap,11.340,0
-one thread, spread values,1,5,variant: before + 11,20.296,0
-one thread, spread values,1,6,variant: search + 11,20.847,0
-one thread, spread values,1,6,variant: before,9.273,0
-one thread, spread values,1,6,no recording,0.419,0
-one thread, spread values,1,6,prometheus-cpp,40.112,0
-one thread, spread values,1,6,variant: relaxed swap + 11,11.863,0
-one thread, spread values,1,6,prometheus-cpp again,39.775,0
-one thread, spread values,1,6,variant: relaxed swap,11.346,0
-one thread, spread values,1,6,OpenTelemetry,25.706,0
-one thread, spread values,1,6,ours 0.2 + 11 ordinary,11.242,0
-one thread, spread values,1,6,variant: two at a time + 11,10.035,0
-one thread, spread values,1,6,ours 0.2,9.249,0
-one thread, spread values,1,6,variant: before + 11,20.279,0
-one thread, spread values,1,6,ours 0.1,44.672,0
-one thread, spread values,1,7,variant: two at a time + 11,10.026,0
-one thread, spread values,1,7,OpenTelemetry,25.652,0
-one thread, spread values,1,7,ours 0.2 + 11 ordinary,11.283,0
-one thread, spread values,1,7,prometheus-cpp,40.035,0
-one thread, spread values,1,7,variant: search + 11,20.774,0
-one thread, spread values,1,7,ours 0.1,44.651,0
-one thread, spread values,1,7,no recording,0.422,0
-one thread, spread values,1,7,ours 0.2,9.258,0
-one thread, spread values,1,7,variant: relaxed swap,11.345,0
-one thread, spread values,1,7,variant: relaxed swap + 11,12.000,0
-one thread, spread values,1,7,variant: before,9.274,0
-one thread, spread values,1,7,prometheus-cpp again,40.105,0
-one thread, spread values,1,7,variant: before + 11,20.232,0
-one thread, spread values,1,8,prometheus-cpp again,40.067,0
-one thread, spread values,1,8,no recording,0.422,0
-one thread, spread values,1,8,ours 0.2 + 11 ordinary,11.251,0
-one thread, spread values,1,8,prometheus-cpp,40.087,0
-one thread, spread values,1,8,variant: before + 11,20.251,0
-one thread, spread values,1,8,variant: before,9.273,0
-one thread, spread values,1,8,OpenTelemetry,25.616,0
-one thread, spread values,1,8,ours 0.2,9.252,0
-one thread, spread values,1,8,variant: two at a time + 11,9.998,0
-one thread, spread values,1,8,variant: relaxed swap + 11,11.927,0
-one thread, spread values,1,8,variant: search + 11,20.801,0
-one thread, spread values,1,8,ours 0.1,44.524,0
-one thread, spread values,1,8,variant: relaxed swap,11.349,0
-one thread, spread values,1,9,prometheus-cpp again,40.100,0
-one thread, spread values,1,9,OpenTelemetry,25.755,0
-one thread, spread values,1,9,variant: two at a time + 11,10.022,0
-one thread, spread values,1,9,variant: before + 11,20.276,0
-one thread, spread values,1,9,prometheus-cpp,39.867,0
-one thread, spread values,1,9,no recording,0.422,0
-one thread, spread values,1,9,ours 0.2 + 11 ordinary,11.265,0
-one thread, spread values,1,9,variant: relaxed swap + 11,11.899,0
-one thread, spread values,1,9,variant: before,9.279,0
-one thread, spread values,1,9,variant: relaxed swap,11.342,0
-one thread, spread values,1,9,variant: search + 11,20.880,0
-one thread, spread values,1,9,ours 0.2,9.248,0
-one thread, spread values,1,9,ours 0.1,44.580,0
-one thread, spread values,1,10,ours 0.2,9.253,0
-one thread, spread values,1,10,prometheus-cpp again,39.863,0
-one thread, spread values,1,10,variant: before,9.279,0
-one thread, spread values,1,10,no recording,0.422,0
-one thread, spread values,1,10,ours 0.1,44.630,0
-one thread, spread values,1,10,variant: search + 11,20.837,0
-one thread, spread values,1,10,prometheus-cpp,39.863,0
-one thread, spread values,1,10,variant: two at a time + 11,10.024,0
-one thread, spread values,1,10,variant: before + 11,20.256,0
-one thread, spread values,1,10,variant: relaxed swap + 11,11.880,0
-one thread, spread values,1,10,OpenTelemetry,25.629,0
-one thread, spread values,1,10,variant: relaxed swap,11.343,0
-one thread, spread values,1,10,ours 0.2 + 11 ordinary,11.213,0
-one thread, spread values,1,11,OpenTelemetry,25.650,0
-one thread, spread values,1,11,variant: before + 11,20.245,0
-one thread, spread values,1,11,ours 0.1,44.553,0
-one thread, spread values,1,11,variant: two at a time + 11,9.976,0
-one thread, spread values,1,11,prometheus-cpp again,40.372,0
-one thread, spread values,1,11,ours 0.2 + 11 ordinary,11.216,0
-one thread, spread values,1,11,prometheus-cpp,40.097,0
-one thread, spread values,1,11,ours 0.2,9.245,0
-one thread, spread values,1,11,variant: search + 11,20.800,0
-one thread, spread values,1,11,variant: before,9.271,0
-one thread, spread values,1,11,variant: relaxed swap + 11,11.894,0
-one thread, spread values,1,11,no recording,0.421,0
-one thread, spread values,1,11,variant: relaxed swap,11.346,0
-one thread, spread values,1,12,ours 0.2,9.250,0
-one thread, spread values,1,12,variant: relaxed swap + 11,11.869,0
-one thread, spread values,1,12,ours 0.2 + 11 ordinary,11.264,0
-one thread, spread values,1,12,ours 0.1,44.520,0
-one thread, spread values,1,12,variant: relaxed swap,11.365,0
-one thread, spread values,1,12,prometheus-cpp again,40.324,0
-one thread, spread values,1,12,variant: search + 11,20.820,0
-one thread, spread values,1,12,no recording,0.422,0
-one thread, spread values,1,12,OpenTelemetry,25.609,0
-one thread, spread values,1,12,variant: before,9.266,0
-one thread, spread values,1,12,prometheus-cpp,39.827,0
-one thread, spread values,1,12,variant: before + 11,20.540,0
-one thread, spread values,1,12,variant: two at a time + 11,10.025,0
-one thread, spread values,1,13,ours 0.2,9.246,0
-one thread, spread values,1,13,variant: before + 11,20.268,0
-one thread, spread values,1,13,prometheus-cpp,40.346,0
-one thread, spread values,1,13,ours 0.2 + 11 ordinary,11.262,0
-one thread, spread values,1,13,variant: two at a time + 11,9.978,0
-one thread, spread values,1,13,no recording,0.422,0
-one thread, spread values,1,13,variant: relaxed swap + 11,11.880,0
-one thread, spread values,1,13,OpenTelemetry,25.677,0
-one thread, spread values,1,13,ours 0.1,44.581,0
-one thread, spread values,1,13,variant: search + 11,20.799,0
-one thread, spread values,1,13,prometheus-cpp again,40.801,0
-one thread, spread values,1,13,variant: before,9.273,0
-one thread, spread values,1,13,variant: relaxed swap,11.341,0
-one thread, spread values,1,14,ours 0.2 + 11 ordinary,11.252,0
-one thread, spread values,1,14,variant: before,9.273,0
-one thread, spread values,1,14,ours 0.1,44.575,0
-one thread, spread values,1,14,prometheus-cpp,40.077,0
-one thread, spread values,1,14,ours 0.2,9.256,0
-one thread, spread values,1,14,variant: two at a time + 11,10.035,0
-one thread, spread values,1,14,variant: relaxed swap,11.365,0
-one thread, spread values,1,14,variant: before + 11,20.270,0
-one thread, spread values,1,14,prometheus-cpp again,40.081,0
-one thread, spread values,1,14,OpenTelemetry,25.634,0
-one thread, spread values,1,14,variant: search + 11,20.846,0
-one thread, spread values,1,14,variant: relaxed swap + 11,11.868,0
-one thread, spread values,1,14,no recording,0.422,0
-one thread, spread values,1,15,variant: relaxed swap,11.334,0
-one thread, spread values,1,15,ours 0.2 + 11 ordinary,11.257,0
-one thread, spread values,1,15,variant: relaxed swap + 11,11.876,0
-one thread, spread values,1,15,ours 0.2,9.259,0
-one thread, spread values,1,15,no recording,0.423,0
-one thread, spread values,1,15,ours 0.1,44.578,0
-one thread, spread values,1,15,prometheus-cpp,40.089,0
-one thread, spread values,1,15,variant: before + 11,20.300,0
-one thread, spread values,1,15,prometheus-cpp again,40.034,0
-one thread, spread values,1,15,variant: two at a time + 11,10.040,0
-one thread, spread values,1,15,OpenTelemetry,25.677,0
-one thread, spread values,1,15,variant: search + 11,20.839,0
-one thread, spread values,1,15,variant: before,9.283,0
-one thread, spread values,1,16,variant: before,9.275,0
-one thread, spread values,1,16,ours 0.2 + 11 ordinary,11.223,0
-one thread, spread values,1,16,variant: relaxed swap + 11,11.965,0
-one thread, spread values,1,16,ours 0.2,9.268,0
-one thread, spread values,1,16,variant: search + 11,20.734,0
-one thread, spread values,1,16,variant: before + 11,20.225,0
-one thread, spread values,1,16,variant: relaxed swap,11.332,0
-one thread, spread values,1,16,OpenTelemetry,25.620,0
-one thread, spread values,1,16,prometheus-cpp again,40.016,0
-one thread, spread values,1,16,no recording,0.420,0
-one thread, spread values,1,16,prometheus-cpp,43.210,0
-one thread, spread values,1,16,ours 0.1,44.580,0
-one thread, spread values,1,16,variant: two at a time + 11,10.029,0
-one thread, spread values,1,17,variant: search + 11,20.843,0
-one thread, spread values,1,17,variant: before + 11,20.320,0
-one thread, spread values,1,17,variant: relaxed swap + 11,11.925,0
-one thread, spread values,1,17,no recording,0.422,0
-one thread, spread values,1,17,prometheus-cpp again,40.094,0
-one thread, spread values,1,17,ours 0.2 + 11 ordinary,11.280,0
-one thread, spread values,1,17,ours 0.2,9.254,0
-one thread, spread values,1,17,prometheus-cpp,40.068,0
-one thread, spread values,1,17,variant: two at a time + 11,10.058,0
-one thread, spread values,1,17,OpenTelemetry,25.637,0
-one thread, spread values,1,17,variant: relaxed swap,11.339,0
-one thread, spread values,1,17,variant: before,9.273,0
-one thread, spread values,1,17,ours 0.1,44.711,0
-one thread, spread values,1,18,variant: search + 11,20.792,0
-one thread, spread values,1,18,ours 0.2 + 11 ordinary,11.253,0
-one thread, spread values,1,18,variant: relaxed swap + 11,11.850,0
-one thread, spread values,1,18,ours 0.2,9.249,0
-one thread, spread values,1,18,variant: before,9.282,0
-one thread, spread values,1,18,prometheus-cpp,40.045,0
-one thread, spread values,1,18,OpenTelemetry,25.610,0
-one thread, spread values,1,18,ours 0.1,44.613,0
-one thread, spread values,1,18,prometheus-cpp again,43.102,0
-one thread, spread values,1,18,variant: relaxed swap,11.342,0
-one thread, spread values,1,18,variant: two at a time + 11,10.021,0
-one thread, spread values,1,18,no recording,0.422,0
-one thread, spread values,1,18,variant: before + 11,20.248,0
-one thread, spread values,1,19,OpenTelemetry,25.691,0
-one thread, spread values,1,19,prometheus-cpp again,39.790,0
-one thread, spread values,1,19,no recording,0.421,0
-one thread, spread values,1,19,ours 0.1,44.631,0
-one thread, spread values,1,19,variant: relaxed swap + 11,11.878,0
-one thread, spread values,1,19,variant: before + 11,20.233,0
-one thread, spread values,1,19,variant: two at a time + 11,10.028,0
-one thread, spread values,1,19,variant: before,9.286,0
-one thread, spread values,1,19,variant: search + 11,20.797,0
-one thread, spread values,1,19,variant: relaxed swap,11.346,0
-one thread, spread values,1,19,ours 0.2,9.267,0
-one thread, spread values,1,19,prometheus-cpp,39.992,0
-one thread, spread values,1,19,ours 0.2 + 11 ordinary,11.217,0
-one busy, spread values,8,0,variant: two at a time + 11,3.722,1
-one busy, spread values,8,0,ours 0.1,361.685,0
-one busy, spread values,8,0,variant: before,3.386,1
-one busy, spread values,8,0,variant: search + 11,6.410,1
-one busy, spread values,8,0,no recording,0.105,0
-one busy, spread values,8,0,variant: relaxed swap + 11,4.545,1
-one busy, spread values,8,0,variant: relaxed swap,3.336,1
-one busy, spread values,8,0,ours 0.2,3.095,1
-one busy, spread values,8,0,variant: before + 11,6.044,1
-one busy, spread values,8,0,OpenTelemetry,25.218,0
-one busy, spread values,8,0,ours 0.2 + 11 ordinary,3.761,1
-one busy, spread values,8,0,prometheus-cpp,324.241,0
-one busy, spread values,8,0,prometheus-cpp again,292.183,0
-one busy, spread values,8,1,prometheus-cpp again,323.862,0
-one busy, spread values,8,1,no recording,0.106,0
-one busy, spread values,8,1,variant: relaxed swap + 11,4.461,1
-one busy, spread values,8,1,variant: relaxed swap,3.341,1
-one busy, spread values,8,1,variant: before + 11,6.318,1
-one busy, spread values,8,1,variant: before,3.099,1
-one busy, spread values,8,1,variant: two at a time + 11,3.390,1
-one busy, spread values,8,1,prometheus-cpp,293.940,0
-one busy, spread values,8,1,ours 0.2,3.100,1
-one busy, spread values,8,1,OpenTelemetry,25.170,0
-one busy, spread values,8,1,ours 0.1,389.275,0
-one busy, spread values,8,1,ours 0.2 + 11 ordinary,4.247,1
-one busy, spread values,8,1,variant: search + 11,6.142,1
-one busy, spread values,8,2,OpenTelemetry,20.189,0
-one busy, spread values,8,2,variant: before,3.111,1
-one busy, spread values,8,2,ours 0.1,363.431,0
-one busy, spread values,8,2,variant: search + 11,6.048,1
-one busy, spread values,8,2,prometheus-cpp again,337.850,0
-one busy, spread values,8,2,prometheus-cpp,307.871,0
-one busy, spread values,8,2,variant: relaxed swap + 11,4.621,1
-one busy, spread values,8,2,ours 0.2,3.105,1
-one busy, spread values,8,2,ours 0.2 + 11 ordinary,4.123,1
-one busy, spread values,8,2,variant: before + 11,6.079,1
-one busy, spread values,8,2,variant: relaxed swap,3.400,1
-one busy, spread values,8,2,variant: two at a time + 11,3.328,1
-one busy, spread values,8,2,no recording,0.106,0
-one busy, spread values,8,3,variant: before + 11,6.476,1
-one busy, spread values,8,3,variant: relaxed swap,3.321,1
-one busy, spread values,8,3,ours 0.1,390.938,0
-one busy, spread values,8,3,no recording,0.106,0
-one busy, spread values,8,3,prometheus-cpp again,391.516,0
-one busy, spread values,8,3,variant: search + 11,6.026,1
-one busy, spread values,8,3,ours 0.2 + 11 ordinary,4.073,1
-one busy, spread values,8,3,variant: before,3.095,1
-one busy, spread values,8,3,variant: two at a time + 11,3.823,1
-one busy, spread values,8,3,variant: relaxed swap + 11,4.179,1
-one busy, spread values,8,3,OpenTelemetry,24.872,0
-one busy, spread values,8,3,prometheus-cpp,325.798,0
-one busy, spread values,8,3,ours 0.2,3.103,1
-one busy, spread values,8,4,ours 0.2 + 11 ordinary,3.785,1
-one busy, spread values,8,4,ours 0.2,3.100,1
-one busy, spread values,8,4,variant: search + 11,6.338,1
-one busy, spread values,8,4,variant: relaxed swap,3.463,1
-one busy, spread values,8,4,variant: before,3.094,1
-one busy, spread values,8,4,variant: before + 11,6.063,1
-one busy, spread values,8,4,ours 0.1,362.465,0
-one busy, spread values,8,4,no recording,0.106,0
-one busy, spread values,8,4,OpenTelemetry,21.134,0
-one busy, spread values,8,4,prometheus-cpp,380.649,0
-one busy, spread values,8,4,variant: relaxed swap + 11,4.681,1
-one busy, spread values,8,4,variant: two at a time + 11,3.682,1
-one busy, spread values,8,4,prometheus-cpp again,357.261,0
-one busy, spread values,8,5,variant: relaxed swap,3.296,1
-one busy, spread values,8,5,variant: before + 11,6.043,1
-one busy, spread values,8,5,no recording,0.106,0
-one busy, spread values,8,5,variant: relaxed swap + 11,4.540,1
-one busy, spread values,8,5,ours 0.2 + 11 ordinary,3.799,1
-one busy, spread values,8,5,variant: two at a time + 11,3.888,1
-one busy, spread values,8,5,ours 0.2,3.135,1
-one busy, spread values,8,5,prometheus-cpp again,353.109,0
-one busy, spread values,8,5,ours 0.1,392.064,0
-one busy, spread values,8,5,OpenTelemetry,19.240,0
-one busy, spread values,8,5,variant: search + 11,6.072,1
-one busy, spread values,8,5,variant: before,3.117,1
-one busy, spread values,8,5,prometheus-cpp,300.733,0
-one busy, spread values,8,6,prometheus-cpp,376.956,0
-one busy, spread values,8,6,ours 0.1,380.612,0
-one busy, spread values,8,6,variant: search + 11,6.489,1
-one busy, spread values,8,6,variant: two at a time + 11,3.788,1
-one busy, spread values,8,6,ours 0.2,3.101,1
-one busy, spread values,8,6,ours 0.2 + 11 ordinary,4.127,1
-one busy, spread values,8,6,variant: before + 11,6.048,1
-one busy, spread values,8,6,prometheus-cpp again,339.951,0
-one busy, spread values,8,6,no recording,0.106,0
-one busy, spread values,8,6,variant: relaxed swap + 11,4.533,1
-one busy, spread values,8,6,variant: relaxed swap,3.319,1
-one busy, spread values,8,6,variant: before,3.177,1
-one busy, spread values,8,6,OpenTelemetry,23.929,0
-one busy, spread values,8,7,variant: relaxed swap,3.431,1
-one busy, spread values,8,7,variant: search + 11,6.375,1
-one busy, spread values,8,7,variant: before,3.108,1
-one busy, spread values,8,7,prometheus-cpp again,345.530,0
-one busy, spread values,8,7,OpenTelemetry,16.991,0
-one busy, spread values,8,7,variant: relaxed swap + 11,4.554,1
-one busy, spread values,8,7,ours 0.2 + 11 ordinary,4.070,1
-one busy, spread values,8,7,variant: before + 11,6.506,1
-one busy, spread values,8,7,ours 0.2,3.105,1
-one busy, spread values,8,7,no recording,0.106,0
-one busy, spread values,8,7,variant: two at a time + 11,3.887,1
-one busy, spread values,8,7,ours 0.1,401.251,0
-one busy, spread values,8,7,prometheus-cpp,387.620,0
-one busy, spread values,8,8,variant: before,3.101,1
-one busy, spread values,8,8,prometheus-cpp again,421.007,0
-one busy, spread values,8,8,OpenTelemetry,23.616,0
-one busy, spread values,8,8,variant: before + 11,6.052,1
-one busy, spread values,8,8,variant: relaxed swap + 11,4.778,1
-one busy, spread values,8,8,variant: two at a time + 11,3.337,1
-one busy, spread values,8,8,no recording,0.106,0
-one busy, spread values,8,8,ours 0.2 + 11 ordinary,4.184,1
-one busy, spread values,8,8,prometheus-cpp,409.665,0
-one busy, spread values,8,8,variant: relaxed swap,3.311,1
-one busy, spread values,8,8,variant: search + 11,6.051,1
-one busy, spread values,8,8,ours 0.2,3.118,1
-one busy, spread values,8,8,ours 0.1,365.911,0
-one busy, spread values,8,9,variant: two at a time + 11,3.851,1
-one busy, spread values,8,9,ours 0.2 + 11 ordinary,4.238,1
-one busy, spread values,8,9,no recording,0.106,0
-one busy, spread values,8,9,prometheus-cpp,374.941,0
-one busy, spread values,8,9,OpenTelemetry,17.739,0
-one busy, spread values,8,9,variant: relaxed swap,3.376,1
-one busy, spread values,8,9,ours 0.2,3.111,1
-one busy, spread values,8,9,ours 0.1,398.336,0
-one busy, spread values,8,9,prometheus-cpp again,355.879,0
-one busy, spread values,8,9,variant: before,3.113,1
-one busy, spread values,8,9,variant: search + 11,6.027,1
-one busy, spread values,8,9,variant: before + 11,6.120,1
-one busy, spread values,8,9,variant: relaxed swap + 11,4.608,1
-one busy, spread values,8,10,ours 0.1,371.820,0
-one busy, spread values,8,10,variant: before + 11,6.361,1
-one busy, spread values,8,10,prometheus-cpp,371.967,0
-one busy, spread values,8,10,ours 0.2,3.116,1
-one busy, spread values,8,10,no recording,0.106,0
-one busy, spread values,8,10,OpenTelemetry,20.730,0
-one busy, spread values,8,10,variant: search + 11,6.423,1
-one busy, spread values,8,10,variant: two at a time + 11,3.777,1
-one busy, spread values,8,10,variant: before,3.150,1
-one busy, spread values,8,10,prometheus-cpp again,332.512,0
-one busy, spread values,8,10,variant: relaxed swap,3.337,1
-one busy, spread values,8,10,ours 0.2 + 11 ordinary,4.238,1
-one busy, spread values,8,10,variant: relaxed swap + 11,4.484,1
-one busy, spread values,8,11,variant: two at a time + 11,3.358,1
-one busy, spread values,8,11,variant: before,3.095,1
-one busy, spread values,8,11,no recording,0.106,0
-one busy, spread values,8,11,ours 0.2,3.122,1
-one busy, spread values,8,11,OpenTelemetry,21.699,0
-one busy, spread values,8,11,prometheus-cpp,324.633,0
-one busy, spread values,8,11,variant: search + 11,6.379,1
-one busy, spread values,8,11,variant: relaxed swap + 11,4.119,1
-one busy, spread values,8,11,variant: relaxed swap,3.320,1
-one busy, spread values,8,11,ours 0.1,376.133,0
-one busy, spread values,8,11,prometheus-cpp again,347.293,0
-one busy, spread values,8,11,variant: before + 11,6.356,1
-one busy, spread values,8,11,ours 0.2 + 11 ordinary,3.872,1
-one busy, spread values,8,12,no recording,0.106,0
-one busy, spread values,8,12,ours 0.2,3.192,1
-one busy, spread values,8,12,variant: relaxed swap + 11,4.481,1
-one busy, spread values,8,12,variant: before,3.096,1
-one busy, spread values,8,12,ours 0.2 + 11 ordinary,3.785,1
-one busy, spread values,8,12,prometheus-cpp again,343.794,0
-one busy, spread values,8,12,prometheus-cpp,310.021,0
-one busy, spread values,8,12,ours 0.1,376.427,0
-one busy, spread values,8,12,variant: search + 11,6.068,1
-one busy, spread values,8,12,OpenTelemetry,23.113,0
-one busy, spread values,8,12,variant: before + 11,6.471,1
-one busy, spread values,8,12,variant: relaxed swap,3.364,1
-one busy, spread values,8,12,variant: two at a time + 11,3.424,1
-one busy, spread values,8,13,prometheus-cpp again,324.630,0
-one busy, spread values,8,13,variant: search + 11,6.422,1
-one busy, spread values,8,13,ours 0.1,390.391,0
-one busy, spread values,8,13,variant: relaxed swap,3.362,1
-one busy, spread values,8,13,OpenTelemetry,23.045,0
-one busy, spread values,8,13,variant: two at a time + 11,3.762,1
-one busy, spread values,8,13,ours 0.2,3.103,1
-one busy, spread values,8,13,prometheus-cpp,331.321,0
-one busy, spread values,8,13,no recording,0.107,0
-one busy, spread values,8,13,variant: relaxed swap + 11,5.012,1
-one busy, spread values,8,13,variant: before + 11,6.503,1
-one busy, spread values,8,13,ours 0.2 + 11 ordinary,4.120,1
-one busy, spread values,8,13,variant: before,3.117,1
-one busy, spread values,8,14,OpenTelemetry,22.739,0
-one busy, spread values,8,14,no recording,0.106,0
-one busy, spread values,8,14,variant: before,3.095,1
-one busy, spread values,8,14,variant: relaxed swap + 11,4.203,1
-one busy, spread values,8,14,ours 0.1,360.077,0
-one busy, spread values,8,14,ours 0.2,3.148,1
-one busy, spread values,8,14,variant: search + 11,6.356,1
-one busy, spread values,8,14,ours 0.2 + 11 ordinary,3.800,1
-one busy, spread values,8,14,variant: before + 11,6.103,1
-one busy, spread values,8,14,variant: relaxed swap,3.310,1
-one busy, spread values,8,14,variant: two at a time + 11,3.768,1
-one busy, spread values,8,14,prometheus-cpp again,337.017,0
-one busy, spread values,8,14,prometheus-cpp,309.921,0
-one busy, spread values,8,15,variant: two at a time + 11,3.383,1
-one busy, spread values,8,15,variant: before + 11,6.363,1
-one busy, spread values,8,15,prometheus-cpp,356.787,0
-one busy, spread values,8,15,variant: relaxed swap,3.300,1
-one busy, spread values,8,15,variant: relaxed swap + 11,4.560,1
-one busy, spread values,8,15,OpenTelemetry,25.104,0
-one busy, spread values,8,15,variant: search + 11,6.063,1
-one busy, spread values,8,15,ours 0.2 + 11 ordinary,3.754,1
-one busy, spread values,8,15,ours 0.1,382.747,0
-one busy, spread values,8,15,prometheus-cpp again,296.813,0
-one busy, spread values,8,15,no recording,0.106,0
-one busy, spread values,8,15,ours 0.2,3.108,1
-one busy, spread values,8,15,variant: before,3.106,1
-one busy, spread values,8,16,variant: search + 11,6.476,1
-one busy, spread values,8,16,variant: before + 11,6.035,1
-one busy, spread values,8,16,ours 0.1,361.251,0
-one busy, spread values,8,16,OpenTelemetry,25.139,0
-one busy, spread values,8,16,ours 0.2,3.120,1
-one busy, spread values,8,16,variant: relaxed swap + 11,4.428,1
-one busy, spread values,8,16,ours 0.2 + 11 ordinary,3.762,1
-one busy, spread values,8,16,no recording,0.106,0
-one busy, spread values,8,16,variant: relaxed swap,3.386,1
-one busy, spread values,8,16,prometheus-cpp again,328.919,0
-one busy, spread values,8,16,variant: before,3.099,1
-one busy, spread values,8,16,prometheus-cpp,377.462,0
-one busy, spread values,8,16,variant: two at a time + 11,3.894,1
-one busy, spread values,8,17,no recording,0.106,0
-one busy, spread values,8,17,variant: before,3.098,1
-one busy, spread values,8,17,variant: relaxed swap,3.317,1
-one busy, spread values,8,17,variant: search + 11,6.402,1
-one busy, spread values,8,17,prometheus-cpp again,403.713,0
-one busy, spread values,8,17,ours 0.1,384.362,0
-one busy, spread values,8,17,ours 0.2,3.097,1
-one busy, spread values,8,17,OpenTelemetry,24.712,0
-one busy, spread values,8,17,variant: before + 11,6.411,1
-one busy, spread values,8,17,variant: relaxed swap + 11,4.203,1
-one busy, spread values,8,17,ours 0.2 + 11 ordinary,3.808,1
-one busy, spread values,8,17,variant: two at a time + 11,3.809,1
-one busy, spread values,8,17,prometheus-cpp,320.816,0
-one busy, spread values,8,18,OpenTelemetry,25.546,0
-one busy, spread values,8,18,ours 0.2 + 11 ordinary,3.822,1
-one busy, spread values,8,18,prometheus-cpp again,321.592,0
-one busy, spread values,8,18,prometheus-cpp,326.169,0
-one busy, spread values,8,18,no recording,0.106,0
-one busy, spread values,8,18,ours 0.2,3.111,1
-one busy, spread values,8,18,variant: relaxed swap,3.325,1
-one busy, spread values,8,18,ours 0.1,371.823,0
-one busy, spread values,8,18,variant: relaxed swap + 11,4.261,1
-one busy, spread values,8,18,variant: two at a time + 11,3.702,1
-one busy, spread values,8,18,variant: search + 11,6.421,1
-one busy, spread values,8,18,variant: before + 11,6.365,1
-one busy, spread values,8,18,variant: before,3.104,1
-one busy, spread values,8,19,no recording,0.106,0
-one busy, spread values,8,19,ours 0.2,3.122,1
-one busy, spread values,8,19,variant: search + 11,6.475,1
-one busy, spread values,8,19,OpenTelemetry,25.220,0
-one busy, spread values,8,19,variant: relaxed swap,3.292,1
-one busy, spread values,8,19,prometheus-cpp,330.954,0
-one busy, spread values,8,19,variant: two at a time + 11,3.871,1
-one busy, spread values,8,19,variant: before,3.159,1
-one busy, spread values,8,19,prometheus-cpp again,282.996,0
-one busy, spread values,8,19,ours 0.2 + 11 ordinary,3.778,1
-one busy, spread values,8,19,ours 0.1,389.837,0
-one busy, spread values,8,19,variant: before + 11,6.409,1
-one busy, spread values,8,19,variant: relaxed swap + 11,4.561,1
-one busy,4,0,no recording,0.105,0
-one busy,4,0,OpenTelemetry,23.266,0
-one busy,4,0,ours 0.2,3.104,1
-one busy,4,0,variant: relaxed swap + 11,4.532,1
-one busy,4,0,variant: relaxed swap,3.352,1
-one busy,4,0,ours 0.1,320.096,0
-one busy,4,0,ours 0.2 + 11 ordinary,3.778,1
-one busy,4,0,variant: before,3.091,1
-one busy,4,0,prometheus-cpp again,157.912,0
-one busy,4,0,prometheus-cpp,197.607,0
-one busy,4,0,variant: search + 11,3.783,1
-one busy,4,0,variant: before + 11,3.866,1
-one busy,4,0,variant: two at a time + 11,3.314,1
-one busy,4,1,no recording,0.106,0
-one busy,4,1,ours 0.2 + 11 ordinary,3.727,1
-one busy,4,1,variant: before + 11,3.876,1
-one busy,4,1,ours 0.2,3.106,1
-one busy,4,1,variant: before,3.092,1
-one busy,4,1,variant: relaxed swap + 11,4.114,1
-one busy,4,1,OpenTelemetry,20.700,0
-one busy,4,1,ours 0.1,348.201,0
-one busy,4,1,variant: relaxed swap,3.290,1
-one busy,4,1,prometheus-cpp again,176.215,0
-one busy,4,1,variant: two at a time + 11,3.307,1
-one busy,4,1,variant: search + 11,3.812,1
-one busy,4,1,prometheus-cpp,297.481,0
-one busy,4,2,variant: two at a time + 11,3.310,1
-one busy,4,2,ours 0.1,320.443,0
-one busy,4,2,ours 0.2 + 11 ordinary,3.777,1
-one busy,4,2,variant: before + 11,3.909,1
-one busy,4,2,variant: before,3.092,1
-one busy,4,2,no recording,0.105,0
-one busy,4,2,variant: relaxed swap,3.308,1
-one busy,4,2,prometheus-cpp,271.540,0
-one busy,4,2,OpenTelemetry,22.904,0
-one busy,4,2,variant: search + 11,3.815,1
-one busy,4,2,ours 0.2,3.093,1
-one busy,4,2,prometheus-cpp again,169.778,0
-one busy,4,2,variant: relaxed swap + 11,4.100,1
-one busy,4,3,variant: before,3.103,1
-one busy,4,3,variant: relaxed swap + 11,4.161,1
-one busy,4,3,variant: relaxed swap,3.292,1
-one busy,4,3,variant: search + 11,4.115,1
-one busy,4,3,prometheus-cpp again,166.456,0
-one busy,4,3,ours 0.1,348.782,0
-one busy,4,3,ours 0.2 + 11 ordinary,3.766,1
-one busy,4,3,ours 0.2,3.095,1
-one busy,4,3,OpenTelemetry,22.527,0
-one busy,4,3,variant: before + 11,3.998,1
-one busy,4,3,variant: two at a time + 11,3.311,1
-one busy,4,3,prometheus-cpp,171.040,0
-one busy,4,3,no recording,0.106,0
-one busy,4,4,variant: search + 11,3.770,1
-one busy,4,4,variant: before + 11,3.922,1
-one busy,4,4,variant: before,3.159,1
-one busy,4,4,ours 0.2 + 11 ordinary,3.821,1
-one busy,4,4,no recording,0.106,0
-one busy,4,4,variant: relaxed swap,3.318,1
-one busy,4,4,OpenTelemetry,25.276,0
-one busy,4,4,prometheus-cpp,162.046,0
-one busy,4,4,variant: two at a time + 11,3.309,1
-one busy,4,4,variant: relaxed swap + 11,4.164,1
-one busy,4,4,ours 0.2,3.103,1
-one busy,4,4,prometheus-cpp again,170.095,0
-one busy,4,4,ours 0.1,316.898,0
-one busy,4,5,ours 0.2,3.117,1
-one busy,4,5,variant: before + 11,3.956,1
-one busy,4,5,variant: relaxed swap + 11,4.114,1
-one busy,4,5,variant: relaxed swap,3.323,1
-one busy,4,5,OpenTelemetry,22.620,0
-one busy,4,5,ours 0.2 + 11 ordinary,3.768,1
-one busy,4,5,ours 0.1,350.397,0
-one busy,4,5,variant: before,3.091,1
-one busy,4,5,prometheus-cpp,250.605,0
-one busy,4,5,variant: two at a time + 11,3.309,1
-one busy,4,5,variant: search + 11,3.779,1
-one busy,4,5,prometheus-cpp again,199.353,0
-one busy,4,5,no recording,0.106,0
-one busy,4,6,ours 0.2 + 11 ordinary,3.757,1
-one busy,4,6,prometheus-cpp again,178.755,0
-one busy,4,6,variant: relaxed swap + 11,4.118,1
-one busy,4,6,variant: before,3.091,1
-one busy,4,6,variant: relaxed swap,3.306,1
-one busy,4,6,ours 0.1,309.925,0
-one busy,4,6,ours 0.2,3.094,1
-one busy,4,6,variant: before + 11,3.900,1
-one busy,4,6,OpenTelemetry,22.372,0
-one busy,4,6,variant: two at a time + 11,3.303,1
-one busy,4,6,variant: search + 11,3.752,1
-one busy,4,6,prometheus-cpp,152.551,0
-one busy,4,6,no recording,0.106,0
-one busy,4,7,variant: relaxed swap + 11,4.164,1
-one busy,4,7,ours 0.1,337.050,0
-one busy,4,7,variant: search + 11,3.741,1
-one busy,4,7,no recording,0.105,0
-one busy,4,7,variant: before,3.115,1
-one busy,4,7,variant: relaxed swap,3.555,1
-one busy,4,7,ours 0.2,3.098,1
-one busy,4,7,prometheus-cpp,220.694,0
-one busy,4,7,prometheus-cpp again,177.816,0
-one busy,4,7,OpenTelemetry,25.086,0
-one busy,4,7,variant: two at a time + 11,3.306,1
-one busy,4,7,ours 0.2 + 11 ordinary,3.751,1
-one busy,4,7,variant: before + 11,3.931,1
-one busy,4,8,variant: before,3.090,1
-one busy,4,8,ours 0.2 + 11 ordinary,3.749,1
-one busy,4,8,variant: relaxed swap,3.298,1
-one busy,4,8,no recording,0.106,0
-one busy,4,8,variant: relaxed swap + 11,4.091,1
-one busy,4,8,ours 0.2,3.108,1
-one busy,4,8,prometheus-cpp again,255.798,0
-one busy,4,8,OpenTelemetry,18.465,0
-one busy,4,8,variant: two at a time + 11,3.307,1
-one busy,4,8,ours 0.1,312.427,0
-one busy,4,8,prometheus-cpp,157.200,0
-one busy,4,8,variant: search + 11,3.795,1
-one busy,4,8,variant: before + 11,3.865,1
-one busy,4,9,OpenTelemetry,25.324,0
-one busy,4,9,variant: relaxed swap + 11,4.151,1
-one busy,4,9,no recording,0.106,0
-one busy,4,9,variant: relaxed swap,3.296,1
-one busy,4,9,variant: search + 11,3.757,1
-one busy,4,9,variant: before + 11,3.932,1
-one busy,4,9,variant: before,3.088,1
-one busy,4,9,prometheus-cpp again,172.988,0
-one busy,4,9,ours 0.1,353.128,0
-one busy,4,9,ours 0.2,3.097,1
-one busy,4,9,ours 0.2 + 11 ordinary,3.763,1
-one busy,4,9,variant: two at a time + 11,3.300,1
-one busy,4,9,prometheus-cpp,181.252,0
-one busy,4,10,no recording,0.105,0
-one busy,4,10,OpenTelemetry,24.782,0
-one busy,4,10,variant: relaxed swap,3.409,1
-one busy,4,10,variant: two at a time + 11,3.312,1
-one busy,4,10,variant: search + 11,3.755,1
-one busy,4,10,variant: relaxed swap + 11,4.109,1
-one busy,4,10,ours 0.1,316.009,0
-one busy,4,10,ours 0.2 + 11 ordinary,3.755,1
-one busy,4,10,variant: before + 11,3.961,1
-one busy,4,10,ours 0.2,3.098,1
-one busy,4,10,prometheus-cpp again,226.940,0
-one busy,4,10,variant: before,3.093,1
-one busy,4,10,prometheus-cpp,173.091,0
-one busy,4,11,variant: relaxed swap,3.305,1
-one busy,4,11,variant: before,3.109,1
-one busy,4,11,OpenTelemetry,22.059,0
-one busy,4,11,variant: relaxed swap + 11,4.357,1
-one busy,4,11,ours 0.1,350.393,0
-one busy,4,11,variant: two at a time + 11,3.301,1
-one busy,4,11,prometheus-cpp again,228.460,0
-one busy,4,11,no recording,0.106,0
-one busy,4,11,variant: before + 11,3.901,1
-one busy,4,11,variant: search + 11,3.766,1
-one busy,4,11,ours 0.2 + 11 ordinary,3.744,1
-one busy,4,11,ours 0.2,3.125,1
-one busy,4,11,prometheus-cpp,269.372,0
-one busy,4,12,prometheus-cpp,164.357,0
-one busy,4,12,variant: before + 11,3.914,1
-one busy,4,12,variant: two at a time + 11,3.306,1
-one busy,4,12,variant: search + 11,3.757,1
-one busy,4,12,variant: relaxed swap,3.385,1
-one busy,4,12,ours 0.1,319.888,0
-one busy,4,12,prometheus-cpp again,309.213,0
-one busy,4,12,variant: relaxed swap + 11,4.206,1
-one busy,4,12,ours 0.2 + 11 ordinary,3.779,1
-one busy,4,12,ours 0.2,3.095,1
-one busy,4,12,no recording,0.105,0
-one busy,4,12,variant: before,3.091,1
-one busy,4,12,OpenTelemetry,24.771,0
-one busy,4,13,no recording,0.106,0
-one busy,4,13,ours 0.1,353.276,0
-one busy,4,13,prometheus-cpp again,216.164,0
-one busy,4,13,ours 0.2,3.392,1
-one busy,4,13,variant: two at a time + 11,3.333,1
-one busy,4,13,variant: search + 11,3.844,1
-one busy,4,13,prometheus-cpp,262.701,0
-one busy,4,13,OpenTelemetry,18.307,0
-one busy,4,13,variant: before,3.091,1
-one busy,4,13,variant: relaxed swap,3.297,1
-one busy,4,13,variant: before + 11,3.970,1
-one busy,4,13,ours 0.2 + 11 ordinary,3.737,1
-one busy,4,13,variant: relaxed swap + 11,4.181,1
-one busy,4,14,no recording,0.106,0
-one busy,4,14,ours 0.2,3.092,1
-one busy,4,14,variant: relaxed swap + 11,4.156,1
-one busy,4,14,variant: relaxed swap,3.292,1
-one busy,4,14,ours 0.2 + 11 ordinary,3.753,1
-one busy,4,14,prometheus-cpp again,192.364,0
-one busy,4,14,variant: before,3.099,1
-one busy,4,14,variant: before + 11,3.896,1
-one busy,4,14,prometheus-cpp,212.473,0
-one busy,4,14,OpenTelemetry,24.828,0
-one busy,4,14,variant: search + 11,3.758,1
-one busy,4,14,ours 0.1,316.365,0
-one busy,4,14,variant: two at a time + 11,3.339,1
-one busy,4,15,ours 0.1,355.835,0
-one busy,4,15,variant: search + 11,3.763,1
-one busy,4,15,variant: relaxed swap + 11,4.122,1
-one busy,4,15,variant: relaxed swap,3.316,1
-one busy,4,15,no recording,0.105,0
-one busy,4,15,variant: before,3.092,1
-one busy,4,15,variant: before + 11,3.902,1
-one busy,4,15,prometheus-cpp again,173.655,0
-one busy,4,15,prometheus-cpp,185.165,0
-one busy,4,15,ours 0.2,3.122,1
-one busy,4,15,ours 0.2 + 11 ordinary,3.746,1
-one busy,4,15,variant: two at a time + 11,3.308,1
-one busy,4,15,OpenTelemetry,22.991,0
-one busy,4,16,ours 0.1,273.886,0
-one busy,4,16,OpenTelemetry,23.378,0
-one busy,4,16,variant: relaxed swap,3.470,1
-one busy,4,16,no recording,0.105,0
-one busy,4,16,variant: search + 11,3.800,1
-one busy,4,16,variant: before + 11,3.896,1
-one busy,4,16,variant: two at a time + 11,3.347,1
-one busy,4,16,variant: before,3.092,1
-one busy,4,16,prometheus-cpp,199.183,0
-one busy,4,16,variant: relaxed swap + 11,4.138,1
-one busy,4,16,ours 0.2,3.109,1
-one busy,4,16,ours 0.2 + 11 ordinary,3.780,1
-one busy,4,16,prometheus-cpp again,166.965,0
-one busy,4,17,OpenTelemetry,23.344,0
-one busy,4,17,variant: two at a time + 11,3.310,1
-one busy,4,17,ours 0.1,346.849,0
-one busy,4,17,variant: before,3.093,1
-one busy,4,17,prometheus-cpp again,166.271,0
-one busy,4,17,variant: before + 11,3.914,1
-one busy,4,17,ours 0.2 + 11 ordinary,3.743,1
-one busy,4,17,variant: relaxed swap,3.305,1
-one busy,4,17,prometheus-cpp,181.109,0
-one busy,4,17,ours 0.2,5.137,1
-one busy,4,17,no recording,0.106,0
-one busy,4,17,variant: search + 11,3.793,1
-one busy,4,17,variant: relaxed swap + 11,4.169,1
-one busy,4,18,variant: relaxed swap + 11,4.159,1
-one busy,4,18,OpenTelemetry,25.393,0
-one busy,4,18,ours 0.2 + 11 ordinary,3.803,1
-one busy,4,18,variant: relaxed swap,3.290,1
-one busy,4,18,variant: before + 11,3.939,1
-one busy,4,18,variant: two at a time + 11,3.313,1
-one busy,4,18,ours 0.1,323.087,0
-one busy,4,18,variant: search + 11,3.753,1
-one busy,4,18,no recording,0.105,0
-one busy,4,18,prometheus-cpp,171.482,0
-one busy,4,18,prometheus-cpp again,165.453,0
-one busy,4,18,ours 0.2,3.096,1
-one busy,4,18,variant: before,3.090,1
-one busy,4,19,variant: relaxed swap,3.295,1
-one busy,4,19,ours 0.1,344.225,0
-one busy,4,19,ours 0.2,3.096,1
-one busy,4,19,ours 0.2 + 11 ordinary,3.774,1
-one busy,4,19,variant: before,3.097,1
-one busy,4,19,variant: two at a time + 11,3.301,1
-one busy,4,19,OpenTelemetry,23.135,0
-one busy,4,19,no recording,0.105,0
-one busy,4,19,variant: relaxed swap + 11,4.109,1
-one busy,4,19,prometheus-cpp,181.723,0
-one busy,4,19,prometheus-cpp again,176.794,0
-one busy,4,19,variant: before + 11,3.903,1
-one busy,4,19,variant: search + 11,3.784,1
-one busy,8,0,OpenTelemetry,25.129,0
-one busy,8,0,ours 0.2 + 11 ordinary,3.774,1
-one busy,8,0,variant: before + 11,3.895,1
-one busy,8,0,variant: relaxed swap + 11,4.145,1
-one busy,8,0,variant: before,3.093,1
-one busy,8,0,ours 0.1,352.250,0
-one busy,8,0,prometheus-cpp,302.509,0
-one busy,8,0,ours 0.2,3.106,1
-one busy,8,0,variant: two at a time + 11,3.330,1
-one busy,8,0,variant: relaxed swap,3.308,1
-one busy,8,0,no recording,0.106,0
-one busy,8,0,variant: search + 11,3.772,1
-one busy,8,0,prometheus-cpp again,277.835,0
-one busy,8,1,variant: two at a time + 11,3.333,1
-one busy,8,1,no recording,0.106,0
-one busy,8,1,OpenTelemetry,19.655,0
-one busy,8,1,variant: search + 11,3.763,1
-one busy,8,1,ours 0.2 + 11 ordinary,3.790,1
-one busy,8,1,variant: before + 11,3.964,1
-one busy,8,1,prometheus-cpp again,334.982,0
-one busy,8,1,variant: relaxed swap + 11,4.392,1
-one busy,8,1,ours 0.1,354.475,0
-one busy,8,1,variant: before,3.096,1
-one busy,8,1,variant: relaxed swap,3.421,1
-one busy,8,1,prometheus-cpp,299.082,0
-one busy,8,1,ours 0.2,3.108,1
-one busy,8,2,variant: two at a time + 11,3.324,1
-one busy,8,2,ours 0.2 + 11 ordinary,3.736,1
-one busy,8,2,no recording,0.106,0
-one busy,8,2,variant: search + 11,3.813,1
-one busy,8,2,ours 0.2,3.108,1
-one busy,8,2,prometheus-cpp,304.068,0
-one busy,8,2,variant: relaxed swap + 11,4.132,1
-one busy,8,2,variant: relaxed swap,3.553,1
-one busy,8,2,variant: before + 11,3.954,1
-one busy,8,2,prometheus-cpp again,282.130,0
-one busy,8,2,OpenTelemetry,25.102,0
-one busy,8,2,variant: before,3.112,1
-one busy,8,2,ours 0.1,360.080,0
-one busy,8,3,OpenTelemetry,25.294,0
-one busy,8,3,ours 0.2 + 11 ordinary,3.784,1
-one busy,8,3,no recording,0.108,0
-one busy,8,3,variant: search + 11,3.843,1
-one busy,8,3,ours 0.1,353.115,0
-one busy,8,3,variant: relaxed swap,3.300,1
-one busy,8,3,variant: two at a time + 11,3.308,1
-one busy,8,3,prometheus-cpp,324.619,0
-one busy,8,3,variant: before + 11,3.910,1
-one busy,8,3,variant: before,3.102,1
-one busy,8,3,ours 0.2,3.109,1
-one busy,8,3,variant: relaxed swap + 11,4.106,1
-one busy,8,3,prometheus-cpp again,375.395,0
-one busy,8,4,variant: relaxed swap,3.312,1
-one busy,8,4,no recording,0.105,0
-one busy,8,4,ours 0.2 + 11 ordinary,3.782,1
-one busy,8,4,variant: before,3.099,1
-one busy,8,4,ours 0.2,3.139,1
-one busy,8,4,variant: two at a time + 11,3.329,1
-one busy,8,4,variant: before + 11,3.938,1
-one busy,8,4,OpenTelemetry,22.686,0
-one busy,8,4,variant: relaxed swap + 11,4.425,1
-one busy,8,4,prometheus-cpp again,259.395,0
-one busy,8,4,ours 0.1,348.168,0
-one busy,8,4,prometheus-cpp,278.392,0
-one busy,8,4,variant: search + 11,3.739,1
-one busy,8,5,ours 0.1,361.502,0
-one busy,8,5,prometheus-cpp again,260.096,0
-one busy,8,5,variant: before,3.122,1
-one busy,8,5,variant: relaxed swap,3.327,1
-one busy,8,5,variant: two at a time + 11,3.318,1
-one busy,8,5,ours 0.2,3.100,1
-one busy,8,5,ours 0.2 + 11 ordinary,3.803,1
-one busy,8,5,variant: search + 11,4.008,1
-one busy,8,5,variant: relaxed swap + 11,4.351,1
-one busy,8,5,variant: before + 11,3.875,1
-one busy,8,5,OpenTelemetry,24.697,0
-one busy,8,5,prometheus-cpp,319.704,0
-one busy,8,5,no recording,0.106,0
-one busy,8,6,variant: relaxed swap + 11,4.200,1
-one busy,8,6,variant: search + 11,3.726,1
-one busy,8,6,no recording,0.106,0
-one busy,8,6,prometheus-cpp,286.929,0
-one busy,8,6,ours 0.2,3.152,1
-one busy,8,6,variant: relaxed swap,3.320,1
-one busy,8,6,ours 0.1,345.091,0
-one busy,8,6,OpenTelemetry,24.788,0
-one busy,8,6,variant: before + 11,3.912,1
-one busy,8,6,ours 0.2 + 11 ordinary,3.748,1
-one busy,8,6,variant: before,3.106,1
-one busy,8,6,prometheus-cpp again,315.647,0
-one busy,8,6,variant: two at a time + 11,3.399,1
-one busy,8,7,no recording,0.112,0
-one busy,8,7,prometheus-cpp again,317.471,0
-one busy,8,7,OpenTelemetry,18.344,0
-one busy,8,7,ours 0.2 + 11 ordinary,3.740,1
+one thread,1,0,prometheus-cpp,35.015,0
+one thread,1,0,ours 0.1,37.145,0
+one thread,1,0,prometheus-cpp again,35.123,0
+one thread,1,0,OpenTelemetry,25.957,0
+one thread,1,0,ours 0.2,9.432,0
+one thread,1,0,ours 0.2 + 11 ordinary,10.084,0
+one thread,1,0,no recording,0.412,0
+one thread,1,1,OpenTelemetry,25.892,0
+one thread,1,1,no recording,0.411,0
+one thread,1,1,ours 0.1,37.068,0
+one thread,1,1,prometheus-cpp again,35.128,0
+one thread,1,1,prometheus-cpp,34.679,0
+one thread,1,1,ours 0.2,9.359,0
+one thread,1,1,ours 0.2 + 11 ordinary,10.036,0
+one thread,1,2,ours 0.1,37.117,0
+one thread,1,2,ours 0.2 + 11 ordinary,10.123,0
+one thread,1,2,no recording,0.412,0
+one thread,1,2,prometheus-cpp again,35.116,0
+one thread,1,2,ours 0.2,9.395,0
+one thread,1,2,OpenTelemetry,26.111,0
+one thread,1,2,prometheus-cpp,37.486,0
+one thread,1,3,ours 0.2 + 11 ordinary,10.067,0
+one thread,1,3,prometheus-cpp again,34.860,0
+one thread,1,3,no recording,0.412,0
+one thread,1,3,prometheus-cpp,34.620,0
+one thread,1,3,ours 0.2,9.391,0
+one thread,1,3,OpenTelemetry,26.039,0
+one thread,1,3,ours 0.1,37.196,0
+one thread,1,4,prometheus-cpp again,34.610,0
+one thread,1,4,OpenTelemetry,25.833,0
+one thread,1,4,no recording,0.411,0
+one thread,1,4,prometheus-cpp,35.300,0
+one thread,1,4,ours 0.2,9.333,0
+one thread,1,4,ours 0.2 + 11 ordinary,10.047,0
+one thread,1,4,ours 0.1,37.254,0
+one thread,1,5,ours 0.1,37.168,0
+one thread,1,5,OpenTelemetry,26.016,0
+one thread,1,5,prometheus-cpp,35.264,0
+one thread,1,5,no recording,0.411,0
+one thread,1,5,ours 0.2,9.391,0
+one thread,1,5,ours 0.2 + 11 ordinary,10.100,0
+one thread,1,5,prometheus-cpp again,35.119,0
+one thread,1,6,ours 0.2,9.421,0
+one thread,1,6,ours 0.2 + 11 ordinary,10.050,0
+one thread,1,6,prometheus-cpp again,35.140,0
+one thread,1,6,no recording,0.412,0
+one thread,1,6,ours 0.1,37.098,0
+one thread,1,6,prometheus-cpp,34.606,0
+one thread,1,6,OpenTelemetry,26.001,0
+one thread,1,7,ours 0.1,37.100,0
+one thread,1,7,OpenTelemetry,25.938,0
+one thread,1,7,prometheus-cpp again,34.629,0
+one thread,1,7,prometheus-cpp,35.084,0
+one thread,1,7,ours 0.2,9.370,0
+one thread,1,7,ours 0.2 + 11 ordinary,10.046,0
+one thread,1,7,no recording,0.412,0
+one thread,1,8,prometheus-cpp again,35.037,0
+one thread,1,8,ours 0.2 + 11 ordinary,10.212,0
+one thread,1,8,OpenTelemetry,25.963,0
+one thread,1,8,prometheus-cpp,35.286,0
+one thread,1,8,ours 0.2,9.406,0
+one thread,1,8,ours 0.1,37.080,0
+one thread,1,8,no recording,0.412,0
+one thread,1,9,no recording,0.412,0
+one thread,1,9,prometheus-cpp,34.604,0
+one thread,1,9,OpenTelemetry,26.171,0
+one thread,1,9,prometheus-cpp again,35.079,0
+one thread,1,9,ours 0.2,9.423,0
+one thread,1,9,ours 0.1,37.124,0
+one thread,1,9,ours 0.2 + 11 ordinary,10.129,0
+one thread,1,10,ours 0.2,9.450,0
+one thread,1,10,no recording,0.411,0
+one thread,1,10,ours 0.2 + 11 ordinary,10.117,0
+one thread,1,10,prometheus-cpp again,35.075,0
+one thread,1,10,ours 0.1,37.117,0
+one thread,1,10,OpenTelemetry,25.960,0
+one thread,1,10,prometheus-cpp,34.598,0
+one thread,1,11,prometheus-cpp again,34.692,0
+one thread,1,11,no recording,0.412,0
+one thread,1,11,ours 0.1,37.122,0
+one thread,1,11,OpenTelemetry,26.082,0
+one thread,1,11,ours 0.2 + 11 ordinary,10.197,0
+one thread,1,11,ours 0.2,9.387,0
+one thread,1,11,prometheus-cpp,35.179,0
+one thread,1,12,prometheus-cpp again,35.198,0
+one thread,1,12,no recording,0.412,0
+one thread,1,12,prometheus-cpp,37.659,0
+one thread,1,12,OpenTelemetry,25.934,0
+one thread,1,12,ours 0.1,37.044,0
+one thread,1,12,ours 0.2 + 11 ordinary,10.152,0
+one thread,1,12,ours 0.2,9.368,0
+one thread,1,13,ours 0.2 + 11 ordinary,10.133,0
+one thread,1,13,prometheus-cpp again,37.120,0
+one thread,1,13,no recording,0.412,0
+one thread,1,13,OpenTelemetry,25.944,0
+one thread,1,13,prometheus-cpp,34.724,0
+one thread,1,13,ours 0.1,37.157,0
+one thread,1,13,ours 0.2,9.416,0
+one thread,1,14,no recording,0.412,0
+one thread,1,14,ours 0.2 + 11 ordinary,10.184,0
+one thread,1,14,ours 0.1,37.164,0
+one thread,1,14,prometheus-cpp again,34.610,0
+one thread,1,14,prometheus-cpp,34.705,0
+one thread,1,14,OpenTelemetry,25.845,0
+one thread,1,14,ours 0.2,9.446,0
+one thread,1,15,prometheus-cpp again,35.145,0
+one thread,1,15,OpenTelemetry,25.970,0
+one thread,1,15,ours 0.2 + 11 ordinary,10.110,0
+one thread,1,15,prometheus-cpp,37.074,0
+one thread,1,15,no recording,0.412,0
+one thread,1,15,ours 0.2,9.412,0
+one thread,1,15,ours 0.1,37.096,0
+one thread,1,16,ours 0.2 + 11 ordinary,10.045,0
+one thread,1,16,ours 0.1,37.110,0
+one thread,1,16,OpenTelemetry,25.852,0
+one thread,1,16,prometheus-cpp again,35.053,0
+one thread,1,16,no recording,0.412,0
+one thread,1,16,ours 0.2,9.417,0
+one thread,1,16,prometheus-cpp,35.164,0
+one thread,1,17,OpenTelemetry,25.918,0
+one thread,1,17,no recording,0.411,0
+one thread,1,17,ours 0.1,37.120,0
+one thread,1,17,prometheus-cpp again,35.077,0
+one thread,1,17,ours 0.2 + 11 ordinary,10.083,0
+one thread,1,17,prometheus-cpp,35.163,0
+one thread,1,17,ours 0.2,9.390,0
+one thread,1,18,prometheus-cpp,34.671,0
+one thread,1,18,no recording,0.412,0
+one thread,1,18,OpenTelemetry,26.039,0
+one thread,1,18,ours 0.2,9.419,0
+one thread,1,18,ours 0.1,37.095,0
+one thread,1,18,prometheus-cpp again,35.036,0
+one thread,1,18,ours 0.2 + 11 ordinary,10.110,0
+one thread,1,19,no recording,0.411,0
+one thread,1,19,prometheus-cpp again,35.046,0
+one thread,1,19,ours 0.2,9.447,0
+one thread,1,19,ours 0.2 + 11 ordinary,10.222,0
+one thread,1,19,OpenTelemetry,25.927,0
+one thread,1,19,prometheus-cpp,35.051,0
+one thread,1,19,ours 0.1,37.115,0
+one thread (spread values),1,0,OpenTelemetry,26.031,0
+one thread (spread values),1,0,ours 0.2,9.456,0
+one thread (spread values),1,0,ours 0.1,43.276,0
+one thread (spread values),1,0,ours 0.2 + 11 ordinary,10.045,0
+one thread (spread values),1,0,prometheus-cpp again,39.878,0
+one thread (spread values),1,0,no recording,0.412,0
+one thread (spread values),1,0,prometheus-cpp,40.164,0
+one thread (spread values),1,1,OpenTelemetry,26.064,0
+one thread (spread values),1,1,prometheus-cpp,40.416,0
+one thread (spread values),1,1,no recording,0.412,0
+one thread (spread values),1,1,prometheus-cpp again,39.890,0
+one thread (spread values),1,1,ours 0.2,9.442,0
+one thread (spread values),1,1,ours 0.2 + 11 ordinary,10.089,0
+one thread (spread values),1,1,ours 0.1,43.332,0
+one thread (spread values),1,2,ours 0.2 + 11 ordinary,10.058,0
+one thread (spread values),1,2,prometheus-cpp,39.815,0
+one thread (spread values),1,2,prometheus-cpp again,40.138,0
+one thread (spread values),1,2,OpenTelemetry,25.956,0
+one thread (spread values),1,2,no recording,0.412,0
+one thread (spread values),1,2,ours 0.1,43.360,0
+one thread (spread values),1,2,ours 0.2,9.434,0
+one thread (spread values),1,3,ours 0.2,9.380,0
+one thread (spread values),1,3,ours 0.1,43.197,0
+one thread (spread values),1,3,no recording,0.412,0
+one thread (spread values),1,3,ours 0.2 + 11 ordinary,10.105,0
+one thread (spread values),1,3,prometheus-cpp,39.780,0
+one thread (spread values),1,3,OpenTelemetry,25.935,0
+one thread (spread values),1,3,prometheus-cpp again,40.154,0
+one thread (spread values),1,4,ours 0.2 + 11 ordinary,10.101,0
+one thread (spread values),1,4,prometheus-cpp again,39.848,0
+one thread (spread values),1,4,OpenTelemetry,26.096,0
+one thread (spread values),1,4,ours 0.1,43.272,0
+one thread (spread values),1,4,no recording,0.412,0
+one thread (spread values),1,4,ours 0.2,9.410,0
+one thread (spread values),1,4,prometheus-cpp,40.157,0
+one thread (spread values),1,5,OpenTelemetry,26.120,0
+one thread (spread values),1,5,prometheus-cpp again,39.726,0
+one thread (spread values),1,5,prometheus-cpp,39.775,0
+one thread (spread values),1,5,ours 0.1,43.222,0
+one thread (spread values),1,5,ours 0.2,9.384,0
+one thread (spread values),1,5,no recording,0.411,0
+one thread (spread values),1,5,ours 0.2 + 11 ordinary,10.203,0
+one thread (spread values),1,6,prometheus-cpp again,39.727,0
+one thread (spread values),1,6,ours 0.2,9.305,0
+one thread (spread values),1,6,OpenTelemetry,26.054,0
+one thread (spread values),1,6,ours 0.1,43.426,0
+one thread (spread values),1,6,prometheus-cpp,41.904,0
+one thread (spread values),1,6,no recording,0.412,0
+one thread (spread values),1,6,ours 0.2 + 11 ordinary,10.058,0
+one thread (spread values),1,7,ours 0.2 + 11 ordinary,10.050,0
+one thread (spread values),1,7,ours 0.1,43.237,0
+one thread (spread values),1,7,no recording,0.411,0
+one thread (spread values),1,7,prometheus-cpp again,41.298,0
+one thread (spread values),1,7,OpenTelemetry,26.029,0
+one thread (spread values),1,7,prometheus-cpp,40.057,0
+one thread (spread values),1,7,ours 0.2,9.441,0
+one thread (spread values),1,8,ours 0.2,9.475,0
+one thread (spread values),1,8,prometheus-cpp again,43.017,0
+one thread (spread values),1,8,no recording,0.412,0
+one thread (spread values),1,8,ours 0.1,43.319,0
+one thread (spread values),1,8,OpenTelemetry,25.870,0
+one thread (spread values),1,8,ours 0.2 + 11 ordinary,10.097,0
+one thread (spread values),1,8,prometheus-cpp,39.769,0
+one thread (spread values),1,9,ours 0.2 + 11 ordinary,10.075,0
+one thread (spread values),1,9,ours 0.1,43.231,0
+one thread (spread values),1,9,no recording,0.412,0
+one thread (spread values),1,9,ours 0.2,9.457,0
+one thread (spread values),1,9,prometheus-cpp again,42.811,0
+one thread (spread values),1,9,prometheus-cpp,39.835,0
+one thread (spread values),1,9,OpenTelemetry,25.930,0
+one thread (spread values),1,10,prometheus-cpp,40.566,0
+one thread (spread values),1,10,ours 0.2,9.402,0
+one thread (spread values),1,10,ours 0.1,43.197,0
+one thread (spread values),1,10,OpenTelemetry,26.138,0
+one thread (spread values),1,10,ours 0.2 + 11 ordinary,10.138,0
+one thread (spread values),1,10,no recording,0.411,0
+one thread (spread values),1,10,prometheus-cpp again,41.896,0
+one thread (spread values),1,11,prometheus-cpp again,39.826,0
+one thread (spread values),1,11,OpenTelemetry,26.120,0
+one thread (spread values),1,11,ours 0.2 + 11 ordinary,10.251,0
+one thread (spread values),1,11,ours 0.1,43.692,0
+one thread (spread values),1,11,no recording,0.412,0
+one thread (spread values),1,11,prometheus-cpp,39.826,0
+one thread (spread values),1,11,ours 0.2,9.438,0
+one thread (spread values),1,12,OpenTelemetry,26.005,0
+one thread (spread values),1,12,no recording,0.412,0
+one thread (spread values),1,12,prometheus-cpp,41.017,0
+one thread (spread values),1,12,prometheus-cpp again,39.773,0
+one thread (spread values),1,12,ours 0.2,9.490,0
+one thread (spread values),1,12,ours 0.1,43.272,0
+one thread (spread values),1,12,ours 0.2 + 11 ordinary,10.075,0
+one thread (spread values),1,13,OpenTelemetry,26.018,0
+one thread (spread values),1,13,no recording,0.412,0
+one thread (spread values),1,13,prometheus-cpp again,41.455,0
+one thread (spread values),1,13,prometheus-cpp,39.824,0
+one thread (spread values),1,13,ours 0.2,9.353,0
+one thread (spread values),1,13,ours 0.2 + 11 ordinary,10.045,0
+one thread (spread values),1,13,ours 0.1,43.211,0
+one thread (spread values),1,14,OpenTelemetry,25.908,0
+one thread (spread values),1,14,no recording,0.411,0
+one thread (spread values),1,14,ours 0.1,43.272,0
+one thread (spread values),1,14,ours 0.2 + 11 ordinary,10.050,0
+one thread (spread values),1,14,ours 0.2,9.476,0
+one thread (spread values),1,14,prometheus-cpp,39.784,0
+one thread (spread values),1,14,prometheus-cpp again,40.137,0
+one thread (spread values),1,15,ours 0.2,9.388,0
+one thread (spread values),1,15,no recording,0.412,0
+one thread (spread values),1,15,ours 0.1,43.524,0
+one thread (spread values),1,15,prometheus-cpp,39.779,0
+one thread (spread values),1,15,OpenTelemetry,25.963,0
+one thread (spread values),1,15,prometheus-cpp again,39.767,0
+one thread (spread values),1,15,ours 0.2 + 11 ordinary,10.129,0
+one thread (spread values),1,16,prometheus-cpp,41.492,0
+one thread (spread values),1,16,no recording,0.413,0
+one thread (spread values),1,16,ours 0.1,43.267,0
+one thread (spread values),1,16,prometheus-cpp again,40.112,0
+one thread (spread values),1,16,ours 0.2,9.434,0
+one thread (spread values),1,16,OpenTelemetry,25.910,0
+one thread (spread values),1,16,ours 0.2 + 11 ordinary,10.088,0
+one thread (spread values),1,17,ours 0.2 + 11 ordinary,10.083,0
+one thread (spread values),1,17,OpenTelemetry,25.921,0
+one thread (spread values),1,17,ours 0.2,9.429,0
+one thread (spread values),1,17,no recording,0.411,0
+one thread (spread values),1,17,prometheus-cpp again,39.785,0
+one thread (spread values),1,17,prometheus-cpp,39.776,0
+one thread (spread values),1,17,ours 0.1,43.342,0
+one thread (spread values),1,18,prometheus-cpp again,39.803,0
+one thread (spread values),1,18,prometheus-cpp,40.541,0
+one thread (spread values),1,18,OpenTelemetry,25.966,0
+one thread (spread values),1,18,ours 0.2 + 11 ordinary,10.060,0
+one thread (spread values),1,18,no recording,0.420,0
+one thread (spread values),1,18,ours 0.1,43.303,0
+one thread (spread values),1,18,ours 0.2,9.444,0
+one thread (spread values),1,19,ours 0.2,9.477,0
+one thread (spread values),1,19,ours 0.1,43.367,0
+one thread (spread values),1,19,OpenTelemetry,25.994,0
+one thread (spread values),1,19,prometheus-cpp again,41.449,0
+one thread (spread values),1,19,no recording,0.411,0
+one thread (spread values),1,19,ours 0.2 + 11 ordinary,10.066,0
+one thread (spread values),1,19,prometheus-cpp,39.918,0
+one busy (spread values),8,0,ours 0.2,3.095,1
+one busy (spread values),8,0,prometheus-cpp again,318.960,0
+one busy (spread values),8,0,no recording,0.103,0
+one busy (spread values),8,0,OpenTelemetry,23.468,0
+one busy (spread values),8,0,ours 0.1,380.699,0
+one busy (spread values),8,0,ours 0.2 + 11 ordinary,3.429,1
+one busy (spread values),8,0,prometheus-cpp,310.626,0
+one busy (spread values),8,1,ours 0.2 + 11 ordinary,3.786,1
+one busy (spread values),8,1,no recording,0.103,0
+one busy (spread values),8,1,prometheus-cpp again,336.190,0
+one busy (spread values),8,1,OpenTelemetry,23.470,0
+one busy (spread values),8,1,ours 0.1,370.830,0
+one busy (spread values),8,1,ours 0.2,3.129,1
+one busy (spread values),8,1,prometheus-cpp,363.914,0
+one busy (spread values),8,2,ours 0.1,382.855,0
+one busy (spread values),8,2,ours 0.2,3.086,1
+one busy (spread values),8,2,prometheus-cpp again,347.281,0
+one busy (spread values),8,2,OpenTelemetry,24.358,0
+one busy (spread values),8,2,ours 0.2 + 11 ordinary,3.789,1
+one busy (spread values),8,2,no recording,0.103,0
+one busy (spread values),8,2,prometheus-cpp,377.981,0
+one busy (spread values),8,3,OpenTelemetry,21.406,0
+one busy (spread values),8,3,prometheus-cpp,331.708,0
+one busy (spread values),8,3,ours 0.1,389.267,0
+one busy (spread values),8,3,prometheus-cpp again,303.067,0
+one busy (spread values),8,3,ours 0.2,3.104,1
+one busy (spread values),8,3,no recording,0.103,0
+one busy (spread values),8,3,ours 0.2 + 11 ordinary,3.422,1
+one busy (spread values),8,4,prometheus-cpp,322.708,0
+one busy (spread values),8,4,ours 0.2 + 11 ordinary,4.296,1
+one busy (spread values),8,4,ours 0.1,381.890,0
+one busy (spread values),8,4,no recording,0.104,0
+one busy (spread values),8,4,OpenTelemetry,25.042,0
+one busy (spread values),8,4,ours 0.2,3.108,1
+one busy (spread values),8,4,prometheus-cpp again,338.693,0
+one busy (spread values),8,5,ours 0.1,381.677,0
+one busy (spread values),8,5,prometheus-cpp,397.768,0
+one busy (spread values),8,5,OpenTelemetry,23.506,0
+one busy (spread values),8,5,no recording,0.103,0
+one busy (spread values),8,5,prometheus-cpp again,318.963,0
+one busy (spread values),8,5,ours 0.2,3.099,1
+one busy (spread values),8,5,ours 0.2 + 11 ordinary,3.752,1
+one busy (spread values),8,6,ours 0.2 + 11 ordinary,3.913,1
+one busy (spread values),8,6,OpenTelemetry,22.369,0
+one busy (spread values),8,6,prometheus-cpp again,358.660,0
+one busy (spread values),8,6,prometheus-cpp,289.732,0
+one busy (spread values),8,6,ours 0.1,390.946,0
+one busy (spread values),8,6,no recording,0.103,0
+one busy (spread values),8,6,ours 0.2,3.090,1
+one busy (spread values),8,7,ours 0.2,3.120,1
+one busy (spread values),8,7,no recording,0.103,0
+one busy (spread values),8,7,prometheus-cpp again,337.020,0
+one busy (spread values),8,7,prometheus-cpp,341.217,0
+one busy (spread values),8,7,OpenTelemetry,20.610,0
+one busy (spread values),8,7,ours 0.2 + 11 ordinary,3.384,1
+one busy (spread values),8,7,ours 0.1,379.707,0
+one busy (spread values),8,8,ours 0.2 + 11 ordinary,3.408,1
+one busy (spread values),8,8,ours 0.2,3.104,1
+one busy (spread values),8,8,no recording,0.103,0
+one busy (spread values),8,8,prometheus-cpp again,367.331,0
+one busy (spread values),8,8,OpenTelemetry,17.026,0
+one busy (spread values),8,8,prometheus-cpp,353.116,0
+one busy (spread values),8,8,ours 0.1,380.619,0
+one busy (spread values),8,9,prometheus-cpp,416.598,0
+one busy (spread values),8,9,ours 0.2,3.172,1
+one busy (spread values),8,9,ours 0.2 + 11 ordinary,3.853,1
+one busy (spread values),8,9,prometheus-cpp again,375.389,0
+one busy (spread values),8,9,no recording,0.103,0
+one busy (spread values),8,9,ours 0.1,371.305,0
+one busy (spread values),8,9,OpenTelemetry,23.001,0
+one busy (spread values),8,10,ours 0.1,389.835,0
+one busy (spread values),8,10,prometheus-cpp again,299.743,0
+one busy (spread values),8,10,no recording,0.104,0
+one busy (spread values),8,10,ours 0.2,3.100,1
+one busy (spread values),8,10,prometheus-cpp,383.815,0
+one busy (spread values),8,10,ours 0.2 + 11 ordinary,3.791,1
+one busy (spread values),8,10,OpenTelemetry,24.930,0
+one busy (spread values),8,11,ours 0.1,378.504,0
+one busy (spread values),8,11,prometheus-cpp,305.082,0
+one busy (spread values),8,11,OpenTelemetry,25.194,0
+one busy (spread values),8,11,ours 0.2 + 11 ordinary,3.393,1
+one busy (spread values),8,11,prometheus-cpp again,288.873,0
+one busy (spread values),8,11,no recording,0.106,0
+one busy (spread values),8,11,ours 0.2,3.145,1
+one busy (spread values),8,12,ours 0.1,375.903,0
+one busy (spread values),8,12,prometheus-cpp,360.082,0
+one busy (spread values),8,12,OpenTelemetry,17.927,0
+one busy (spread values),8,12,ours 0.2,3.102,1
+one busy (spread values),8,12,prometheus-cpp again,334.952,0
+one busy (spread values),8,12,no recording,0.103,0
+one busy (spread values),8,12,ours 0.2 + 11 ordinary,3.818,1
+one busy (spread values),8,13,ours 0.1,374.363,0
+one busy (spread values),8,13,ours 0.2,3.119,1
+one busy (spread values),8,13,ours 0.2 + 11 ordinary,3.405,1
+one busy (spread values),8,13,no recording,0.103,0
+one busy (spread values),8,13,prometheus-cpp,330.116,0
+one busy (spread values),8,13,OpenTelemetry,24.926,0
+one busy (spread values),8,13,prometheus-cpp again,323.859,0
+one busy (spread values),8,14,prometheus-cpp again,365.365,0
+one busy (spread values),8,14,OpenTelemetry,26.003,0
+one busy (spread values),8,14,ours 0.2,3.092,1
+one busy (spread values),8,14,ours 0.2 + 11 ordinary,3.849,1
+one busy (spread values),8,14,no recording,0.103,0
+one busy (spread values),8,14,ours 0.1,390.382,0
+one busy (spread values),8,14,prometheus-cpp,335.366,0
+one busy (spread values),8,15,ours 0.2 + 11 ordinary,3.905,1
+one busy (spread values),8,15,ours 0.2,3.092,1
+one busy (spread values),8,15,no recording,0.103,0
+one busy (spread values),8,15,ours 0.1,389.825,0
+one busy (spread values),8,15,prometheus-cpp again,329.321,0
+one busy (spread values),8,15,OpenTelemetry,26.160,0
+one busy (spread values),8,15,prometheus-cpp,385.977,0
+one busy (spread values),8,16,prometheus-cpp,328.886,0
+one busy (spread values),8,16,prometheus-cpp again,353.800,0
+one busy (spread values),8,16,OpenTelemetry,25.637,0
+one busy (spread values),8,16,ours 0.2 + 11 ordinary,3.445,1
+one busy (spread values),8,16,no recording,0.103,0
+one busy (spread values),8,16,ours 0.1,390.940,0
+one busy (spread values),8,16,ours 0.2,3.085,1
+one busy (spread values),8,17,ours 0.1,379.551,0
+one busy (spread values),8,17,no recording,0.104,0
+one busy (spread values),8,17,prometheus-cpp,358.660,0
+one busy (spread values),8,17,prometheus-cpp again,352.662,0
+one busy (spread values),8,17,ours 0.2,3.096,1
+one busy (spread values),8,17,ours 0.2 + 11 ordinary,3.942,1
+one busy (spread values),8,17,OpenTelemetry,22.175,0
+one busy (spread values),8,18,OpenTelemetry,25.989,0
+one busy (spread values),8,18,prometheus-cpp,329.958,0
+one busy (spread values),8,18,no recording,0.103,0
+one busy (spread values),8,18,ours 0.1,376.418,0
+one busy (spread values),8,18,ours 0.2,3.094,1
+one busy (spread values),8,18,ours 0.2 + 11 ordinary,3.941,1
+one busy (spread values),8,18,prometheus-cpp again,312.408,0
+one busy (spread values),8,19,prometheus-cpp,311.686,0
+one busy (spread values),8,19,ours 0.2,3.107,1
+one busy (spread values),8,19,OpenTelemetry,24.221,0
+one busy (spread values),8,19,prometheus-cpp again,352.666,0
+one busy (spread values),8,19,ours 0.1,378.499,0
+one busy (spread values),8,19,no recording,0.103,0
+one busy (spread values),8,19,ours 0.2 + 11 ordinary,3.416,1
+one busy,4,0,prometheus-cpp,151.203,0
+one busy,4,0,ours 0.2 + 11 ordinary,3.379,1
+one busy,4,0,OpenTelemetry,25.668,0
+one busy,4,0,prometheus-cpp again,170.939,0
+one busy,4,0,no recording,0.103,0
+one busy,4,0,ours 0.2,3.079,1
+one busy,4,0,ours 0.1,317.481,0
+one busy,4,1,ours 0.2 + 11 ordinary,3.394,1
+one busy,4,1,prometheus-cpp,169.554,0
+one busy,4,1,ours 0.2,3.086,1
+one busy,4,1,ours 0.1,311.026,0
+one busy,4,1,OpenTelemetry,22.783,0
+one busy,4,1,prometheus-cpp again,172.667,0
+one busy,4,1,no recording,0.103,0
+one busy,4,2,OpenTelemetry,26.105,0
+one busy,4,2,no recording,0.103,0
+one busy,4,2,ours 0.2,3.076,1
+one busy,4,2,ours 0.1,333.762,0
+one busy,4,2,prometheus-cpp,266.728,0
+one busy,4,2,ours 0.2 + 11 ordinary,3.364,1
+one busy,4,2,prometheus-cpp again,162.311,0
+one busy,4,3,prometheus-cpp again,174.860,0
+one busy,4,3,prometheus-cpp,141.073,0
+one busy,4,3,OpenTelemetry,20.588,0
+one busy,4,3,ours 0.1,307.845,0
+one busy,4,3,ours 0.2 + 11 ordinary,3.371,1
+one busy,4,3,ours 0.2,3.081,1
+one busy,4,3,no recording,0.103,0
+one busy,4,4,ours 0.2,3.075,1
+one busy,4,4,prometheus-cpp,177.132,0
+one busy,4,4,prometheus-cpp again,208.122,0
+one busy,4,4,OpenTelemetry,25.452,0
+one busy,4,4,ours 0.1,334.637,0
+one busy,4,4,no recording,0.103,0
+one busy,4,4,ours 0.2 + 11 ordinary,3.371,1
+one busy,4,5,ours 0.1,318.973,0
+one busy,4,5,prometheus-cpp again,183.803,0
+one busy,4,5,ours 0.2 + 11 ordinary,3.369,1
+one busy,4,5,no recording,0.103,0
+one busy,4,5,ours 0.2,3.072,1
+one busy,4,5,prometheus-cpp,160.625,0
+one busy,4,5,OpenTelemetry,19.303,0
+one busy,4,6,ours 0.2 + 11 ordinary,3.370,1
+one busy,4,6,ours 0.2,3.082,1
+one busy,4,6,prometheus-cpp again,201.007,0
+one busy,4,6,no recording,0.103,0
+one busy,4,6,OpenTelemetry,23.026,0
+one busy,4,6,prometheus-cpp,231.714,0
+one busy,4,6,ours 0.1,318.216,0
+one busy,4,7,prometheus-cpp,199.554,0
+one busy,4,7,prometheus-cpp again,202.885,0
+one busy,4,7,ours 0.1,315.940,0
+one busy,4,7,no recording,0.103,0
+one busy,4,7,ours 0.2 + 11 ordinary,3.405,1
+one busy,4,7,OpenTelemetry,24.579,0
+one busy,4,7,ours 0.2,3.083,1
+one busy,4,8,no recording,0.103,0
+one busy,4,8,prometheus-cpp,204.534,0
+one busy,4,8,ours 0.2,3.086,1
+one busy,4,8,ours 0.2 + 11 ordinary,3.370,1
+one busy,4,8,OpenTelemetry,25.996,0
+one busy,4,8,prometheus-cpp again,167.418,0
+one busy,4,8,ours 0.1,322.265,0
+one busy,4,9,ours 0.1,317.469,0
+one busy,4,9,prometheus-cpp,223.972,0
+one busy,4,9,ours 0.2 + 11 ordinary,3.364,1
+one busy,4,9,no recording,0.103,0
+one busy,4,9,OpenTelemetry,26.372,0
+one busy,4,9,ours 0.2,3.077,1
+one busy,4,9,prometheus-cpp again,160.151,0
+one busy,4,10,ours 0.2,4.307,1
+one busy,4,10,prometheus-cpp,230.353,0
+one busy,4,10,ours 0.2 + 11 ordinary,3.393,1
+one busy,4,10,prometheus-cpp again,168.740,0
+one busy,4,10,OpenTelemetry,23.057,0
+one busy,4,10,no recording,0.103,0
+one busy,4,10,ours 0.1,336.606,0
+one busy,4,11,ours 0.2,3.082,1
+one busy,4,11,ours 0.2 + 11 ordinary,3.401,1
+one busy,4,11,prometheus-cpp,186.671,0
+one busy,4,11,OpenTelemetry,25.600,0
+one busy,4,11,ours 0.1,321.194,0
+one busy,4,11,prometheus-cpp again,178.987,0
+one busy,4,11,no recording,0.103,0
+one busy,4,12,prometheus-cpp again,258.903,0
+one busy,4,12,ours 0.2,3.088,1
+one busy,4,12,ours 0.1,326.270,0
+one busy,4,12,prometheus-cpp,316.753,0
+one busy,4,12,no recording,0.104,0
+one busy,4,12,ours 0.2 + 11 ordinary,3.397,1
+one busy,4,12,OpenTelemetry,21.442,0
+one busy,4,13,ours 0.1,317.854,0
+one busy,4,13,ours 0.2,3.085,1
+one busy,4,13,OpenTelemetry,22.124,0
+one busy,4,13,no recording,0.103,0
+one busy,4,13,prometheus-cpp,191.392,0
+one busy,4,13,prometheus-cpp again,220.593,0
+one busy,4,13,ours 0.2 + 11 ordinary,3.397,1
+one busy,4,14,ours 0.2 + 11 ordinary,3.376,1
+one busy,4,14,OpenTelemetry,25.090,0
+one busy,4,14,no recording,0.104,0
+one busy,4,14,prometheus-cpp,181.358,0
+one busy,4,14,prometheus-cpp again,278.114,0
+one busy,4,14,ours 0.2,3.078,1
+one busy,4,14,ours 0.1,335.368,0
+one busy,4,15,no recording,0.103,0
+one busy,4,15,ours 0.2 + 11 ordinary,3.368,1
+one busy,4,15,prometheus-cpp again,173.233,0
+one busy,4,15,OpenTelemetry,21.165,0
+one busy,4,15,ours 0.2,3.125,1
+one busy,4,15,ours 0.1,296.380,0
+one busy,4,15,prometheus-cpp,169.549,0
+one busy,4,16,ours 0.2 + 11 ordinary,3.374,1
+one busy,4,16,prometheus-cpp again,181.113,0
+one busy,4,16,prometheus-cpp,168.620,0
+one busy,4,16,no recording,0.103,0
+one busy,4,16,ours 0.2,3.087,1
+one busy,4,16,OpenTelemetry,25.079,0
+one busy,4,16,ours 0.1,328.946,0
+one busy,4,17,ours 0.1,316.606,0
+one busy,4,17,ours 0.2 + 11 ordinary,3.391,1
+one busy,4,17,prometheus-cpp again,169.565,0
+one busy,4,17,OpenTelemetry,25.682,0
+one busy,4,17,ours 0.2,3.083,1
+one busy,4,17,no recording,0.103,0
+one busy,4,17,prometheus-cpp,146.043,0
+one busy,4,18,prometheus-cpp again,168.925,0
+one busy,4,18,no recording,0.103,0
+one busy,4,18,ours 0.1,325.396,0
+one busy,4,18,ours 0.2,3.107,1
+one busy,4,18,prometheus-cpp,205.970,0
+one busy,4,18,ours 0.2 + 11 ordinary,3.385,1
+one busy,4,18,OpenTelemetry,23.178,0
+one busy,4,19,prometheus-cpp again,168.418,0
+one busy,4,19,ours 0.1,314.517,0
+one busy,4,19,ours 0.2 + 11 ordinary,3.396,1
+one busy,4,19,OpenTelemetry,24.349,0
+one busy,4,19,ours 0.2,3.088,1
+one busy,4,19,prometheus-cpp,178.985,0
+one busy,4,19,no recording,0.104,0
+one busy,8,0,ours 0.1,357.927,0
+one busy,8,0,prometheus-cpp again,342.939,0
+one busy,8,0,no recording,0.103,0
+one busy,8,0,ours 0.2 + 11 ordinary,3.381,1
+one busy,8,0,ours 0.2,3.099,1
+one busy,8,0,prometheus-cpp,326.171,0
+one busy,8,0,OpenTelemetry,25.393,0
+one busy,8,1,ours 0.2 + 11 ordinary,3.424,1
+one busy,8,1,prometheus-cpp,299.731,0
+one busy,8,1,ours 0.2,3.101,1
+one busy,8,1,no recording,0.103,0
+one busy,8,1,ours 0.1,352.696,0
+one busy,8,1,prometheus-cpp again,273.948,0
+one busy,8,1,OpenTelemetry,26.235,0
+one busy,8,2,prometheus-cpp again,290.200,0
+one busy,8,2,ours 0.2 + 11 ordinary,3.455,1
+one busy,8,2,no recording,0.103,0
+one busy,8,2,ours 0.2,3.083,1
+one busy,8,2,ours 0.1,356.793,0
+one busy,8,2,OpenTelemetry,23.815,0
+one busy,8,2,prometheus-cpp,276.709,0
+one busy,8,3,ours 0.2 + 11 ordinary,3.389,1
+one busy,8,3,ours 0.2,3.098,1
+one busy,8,3,prometheus-cpp again,273.388,0
+one busy,8,3,prometheus-cpp,313.214,0
+one busy,8,3,ours 0.1,362.458,0
+one busy,8,3,no recording,0.103,0
+one busy,8,3,OpenTelemetry,25.449,0
+one busy,8,4,ours 0.2,3.109,1
+one busy,8,4,prometheus-cpp again,303.733,0
+one busy,8,4,OpenTelemetry,21.977,0
+one busy,8,4,ours 0.1,355.406,0
+one busy,8,4,no recording,0.103,0
+one busy,8,4,prometheus-cpp,289.586,0
+one busy,8,4,ours 0.2 + 11 ordinary,3.382,1
+one busy,8,5,ours 0.2 + 11 ordinary,3.412,1
+one busy,8,5,ours 0.1,342.072,0
+one busy,8,5,no recording,0.103,0
+one busy,8,5,prometheus-cpp again,293.623,0
+one busy,8,5,prometheus-cpp,281.966,0
+one busy,8,5,OpenTelemetry,24.739,0
+one busy,8,5,ours 0.2,3.095,1
+one busy,8,6,OpenTelemetry,23.263,0
+one busy,8,6,no recording,0.103,0
+one busy,8,6,ours 0.2 + 11 ordinary,3.430,1
+one busy,8,6,ours 0.1,377.982,0
+one busy,8,6,prometheus-cpp,305.422,0
+one busy,8,6,prometheus-cpp again,299.733,0
+one busy,8,6,ours 0.2,3.145,1
+one busy,8,7,OpenTelemetry,19.352,0
 one busy,8,7,ours 0.2,3.101,1
-one busy,8,7,variant: relaxed swap + 11,4.253,1
-one busy,8,7,variant: before,3.112,1
-one busy,8,7,variant: before + 11,3.933,1
-one busy,8,7,ours 0.1,364.395,0
-one busy,8,7,prometheus-cpp,311.330,0
-one busy,8,7,variant: relaxed swap,3.332,1
-one busy,8,7,variant: two at a time + 11,3.306,1
-one busy,8,7,variant: search + 11,3.757,1
-one busy,8,8,ours 0.2 + 11 ordinary,3.743,1
-one busy,8,8,OpenTelemetry,18.581,0
-one busy,8,8,variant: relaxed swap,3.325,1
-one busy,8,8,prometheus-cpp,298.123,0
-one busy,8,8,variant: before + 11,3.925,1
-one busy,8,8,variant: two at a time + 11,3.334,1
-one busy,8,8,ours 0.1,342.926,0
-one busy,8,8,ours 0.2,3.137,1
-one busy,8,8,variant: before,3.092,1
-one busy,8,8,variant: search + 11,3.793,1
-one busy,8,8,variant: relaxed swap + 11,4.158,1
-one busy,8,8,no recording,0.106,0
-one busy,8,8,prometheus-cpp again,281.265,0
-one busy,8,9,variant: search + 11,3.792,1
-one busy,8,9,variant: before,3.124,1
-one busy,8,9,OpenTelemetry,24.222,0
-one busy,8,9,variant: two at a time + 11,3.352,1
-one busy,8,9,no recording,0.106,0
-one busy,8,9,prometheus-cpp again,347.280,0
-one busy,8,9,variant: relaxed swap + 11,4.115,1
-one busy,8,9,prometheus-cpp,304.414,0
-one busy,8,9,ours 0.1,368.314,0
-one busy,8,9,ours 0.2 + 11 ordinary,3.806,1
-one busy,8,9,variant: relaxed swap,3.321,1
-one busy,8,9,variant: before + 11,3.947,1
-one busy,8,9,ours 0.2,3.103,1
-one busy,8,10,ours 0.2,3.110,1
-one busy,8,10,OpenTelemetry,18.174,0
-one busy,8,10,ours 0.2 + 11 ordinary,3.795,1
-one busy,8,10,prometheus-cpp again,366.341,0
-one busy,8,10,prometheus-cpp,330.102,0
-one busy,8,10,variant: relaxed swap,3.342,1
-one busy,8,10,variant: before + 11,3.914,1
-one busy,8,10,variant: before,3.123,1
-one busy,8,10,variant: two at a time + 11,3.318,1
-one busy,8,10,no recording,0.106,0
-one busy,8,10,variant: relaxed swap + 11,4.119,1
-one busy,8,10,variant: search + 11,3.705,1
-one busy,8,10,ours 0.1,347.975,0
-one busy,8,11,variant: relaxed swap + 11,4.153,1
-one busy,8,11,prometheus-cpp again,381.139,0
-one busy,8,11,variant: relaxed swap,3.461,1
-one busy,8,11,variant: two at a time + 11,3.312,1
-one busy,8,11,prometheus-cpp,318.200,0
-one busy,8,11,OpenTelemetry,22.551,0
-one busy,8,11,variant: before + 11,3.929,1
-one busy,8,11,no recording,0.107,0
-one busy,8,11,ours 0.1,371.347,0
-one busy,8,11,ours 0.2,3.115,1
-one busy,8,11,ours 0.2 + 11 ordinary,3.779,1
-one busy,8,11,variant: search + 11,3.770,1
-one busy,8,11,variant: before,3.121,1
-one busy,8,12,prometheus-cpp again,311.327,0
-one busy,8,12,variant: before + 11,3.942,1
-one busy,8,12,variant: before,3.103,1
-one busy,8,12,variant: relaxed swap + 11,4.162,1
-one busy,8,12,prometheus-cpp,268.564,0
-one busy,8,12,variant: two at a time + 11,3.312,1
-one busy,8,12,variant: search + 11,3.769,1
-one busy,8,12,OpenTelemetry,23.178,0
-one busy,8,12,variant: relaxed swap,3.434,1
-one busy,8,12,no recording,0.106,0
-one busy,8,12,ours 0.1,344.218,0
-one busy,8,12,ours 0.2 + 11 ordinary,3.769,1
-one busy,8,12,ours 0.2,3.104,1
-one busy,8,13,variant: two at a time + 11,3.323,1
-one busy,8,13,variant: before + 11,3.928,1
-one busy,8,13,no recording,0.106,0
-one busy,8,13,variant: search + 11,3.808,1
-one busy,8,13,ours 0.2,3.130,1
-one busy,8,13,OpenTelemetry,21.275,0
-one busy,8,13,prometheus-cpp,276.149,0
-one busy,8,13,variant: relaxed swap + 11,4.182,1
-one busy,8,13,ours 0.2 + 11 ordinary,3.762,1
-one busy,8,13,variant: before,3.091,1
-one busy,8,13,ours 0.1,345.104,0
-one busy,8,13,prometheus-cpp again,306.108,0
-one busy,8,13,variant: relaxed swap,3.323,1
-one busy,8,14,OpenTelemetry,24.844,0
+one busy,8,7,ours 0.2 + 11 ordinary,3.415,1
+one busy,8,7,ours 0.1,363.427,0
+one busy,8,7,prometheus-cpp,310.619,0
+one busy,8,7,no recording,0.103,0
+one busy,8,7,prometheus-cpp again,344.656,0
+one busy,8,8,ours 0.2 + 11 ordinary,3.396,1
+one busy,8,8,prometheus-cpp again,299.403,0
+one busy,8,8,OpenTelemetry,20.669,0
+one busy,8,8,prometheus-cpp,137.799,0
+one busy,8,8,ours 0.1,321.647,0
+one busy,8,8,ours 0.2,3.430,1
+one busy,8,8,no recording,0.115,0
+one busy,8,9,ours 0.2 + 11 ordinary,3.695,1
+one busy,8,9,ours 0.2,3.448,1
+one busy,8,9,ours 0.1,240.913,0
+one busy,8,9,no recording,0.117,0
+one busy,8,9,prometheus-cpp again,157.688,0
+one busy,8,9,prometheus-cpp,141.074,0
+one busy,8,9,OpenTelemetry,18.253,0
+one busy,8,10,no recording,0.116,0
+one busy,8,10,OpenTelemetry,24.142,0
+one busy,8,10,ours 0.1,269.097,0
+one busy,8,10,ours 0.2 + 11 ordinary,3.783,1
+one busy,8,10,prometheus-cpp,152.454,0
+one busy,8,10,ours 0.2,3.427,1
+one busy,8,10,prometheus-cpp again,139.415,0
+one busy,8,11,prometheus-cpp again,149.550,0
+one busy,8,11,ours 0.2,3.365,1
+one busy,8,11,prometheus-cpp,195.201,0
+one busy,8,11,OpenTelemetry,25.292,0
+one busy,8,11,ours 0.1,344.225,0
+one busy,8,11,no recording,0.103,0
+one busy,8,11,ours 0.2 + 11 ordinary,3.386,1
+one busy,8,12,ours 0.2 + 11 ordinary,3.437,1
+one busy,8,12,no recording,0.103,0
+one busy,8,12,prometheus-cpp again,324.237,0
+one busy,8,12,prometheus-cpp,312.760,0
+one busy,8,12,ours 0.2,3.572,1
+one busy,8,12,OpenTelemetry,19.721,0
+one busy,8,12,ours 0.1,353.986,0
+one busy,8,13,no recording,0.105,0
+one busy,8,13,OpenTelemetry,26.628,0
+one busy,8,13,prometheus-cpp,309.913,0
+one busy,8,13,ours 0.2 + 11 ordinary,3.493,1
+one busy,8,13,ours 0.2,3.146,1
+one busy,8,13,prometheus-cpp again,289.591,0
+one busy,8,13,ours 0.1,347.982,0
+one busy,8,14,ours 0.2,3.156,1
+one busy,8,14,ours 0.2 + 11 ordinary,3.464,1
 one busy,8,14,no recording,0.106,0
-one busy,8,14,variant: before,3.109,1
-one busy,8,14,variant: before + 11,3.900,1
-one busy,8,14,ours 0.1,334.618,0
-one busy,8,14,prometheus-cpp again,265.181,0
-one busy,8,14,ours 0.2,3.098,1
-one busy,8,14,variant: relaxed swap + 11,4.259,1
-one busy,8,14,variant: search + 11,3.742,1
-one busy,8,14,variant: two at a time + 11,3.367,1
-one busy,8,14,prometheus-cpp,332.108,0
-one busy,8,14,variant: relaxed swap,3.325,1
-one busy,8,14,ours 0.2 + 11 ordinary,3.757,1
-one busy,8,15,variant: relaxed swap + 11,4.227,1
-one busy,8,15,prometheus-cpp,342.499,0
-one busy,8,15,ours 0.2 + 11 ordinary,3.807,1
-one busy,8,15,variant: search + 11,3.744,1
-one busy,8,15,OpenTelemetry,24.389,0
-one busy,8,15,prometheus-cpp again,349.499,0
-one busy,8,15,ours 0.1,353.109,0
-one busy,8,15,variant: relaxed swap,3.288,1
-one busy,8,15,variant: before + 11,3.938,1
-one busy,8,15,ours 0.2,3.105,1
-one busy,8,15,variant: two at a time + 11,3.311,1
-one busy,8,15,variant: before,3.115,1
-one busy,8,15,no recording,0.106,0
-one busy,8,16,ours 0.2,3.109,1
-one busy,8,16,prometheus-cpp,298.757,0
-one busy,8,16,variant: relaxed swap + 11,4.555,1
-one busy,8,16,variant: before,3.095,1
-one busy,8,16,variant: two at a time + 11,3.313,1
-one busy,8,16,no recording,0.106,0
-one busy,8,16,ours 0.2 + 11 ordinary,3.792,1
-one busy,8,16,variant: search + 11,3.723,1
-one busy,8,16,prometheus-cpp again,395.468,0
-one busy,8,16,OpenTelemetry,23.244,0
-one busy,8,16,ours 0.1,361.982,0
-one busy,8,16,variant: relaxed swap,3.359,1
-one busy,8,16,variant: before + 11,3.903,1
-one busy,8,17,variant: before,3.098,1
-one busy,8,17,variant: two at a time + 11,3.313,1
-one busy,8,17,ours 0.2,3.129,1
-one busy,8,17,variant: relaxed swap,3.475,1
-one busy,8,17,prometheus-cpp,258.172,0
-one busy,8,17,OpenTelemetry,23.369,0
-one busy,8,17,variant: relaxed swap + 11,4.180,1
-one busy,8,17,prometheus-cpp again,288.062,0
-one busy,8,17,ours 0.2 + 11 ordinary,3.778,1
-one busy,8,17,no recording,0.106,0
-one busy,8,17,variant: before + 11,3.877,1
-one busy,8,17,variant: search + 11,3.847,1
-one busy,8,17,ours 0.1,369.325,0
-one busy,8,18,ours 0.2,3.109,1
-one busy,8,18,variant: relaxed swap,3.366,1
-one busy,8,18,variant: two at a time + 11,3.467,1
-one busy,8,18,variant: before,3.098,1
-one busy,8,18,variant: search + 11,3.827,1
-one busy,8,18,prometheus-cpp,336.277,0
-one busy,8,18,variant: relaxed swap + 11,4.422,1
-one busy,8,18,no recording,0.107,0
-one busy,8,18,prometheus-cpp again,287.465,0
-one busy,8,18,variant: before + 11,3.886,1
-one busy,8,18,OpenTelemetry,18.048,0
-one busy,8,18,ours 0.1,337.065,0
-one busy,8,18,ours 0.2 + 11 ordinary,3.758,1
-one busy,8,19,OpenTelemetry,23.316,0
-one busy,8,19,ours 0.1,341.228,0
-one busy,8,19,ours 0.2 + 11 ordinary,3.744,1
-one busy,8,19,ours 0.2,3.107,1
-one busy,8,19,variant: before,3.100,1
-one busy,8,19,variant: relaxed swap + 11,4.142,1
-one busy,8,19,variant: relaxed swap,3.354,1
-one busy,8,19,prometheus-cpp again,327.747,0
-one busy,8,19,variant: two at a time + 11,3.329,1
-one busy,8,19,variant: search + 11,3.760,1
-one busy,8,19,no recording,0.106,0
-one busy,8,19,variant: before + 11,3.955,1
-one busy,8,19,prometheus-cpp,312.475,0
-one busy,20,0,variant: relaxed swap + 11,4.298,1
-one busy,20,0,OpenTelemetry,21.721,0
-one busy,20,0,ours 0.2 + 11 ordinary,3.850,1
-one busy,20,0,variant: search + 11,3.793,1
-one busy,20,0,prometheus-cpp,345.651,0
-one busy,20,0,ours 0.2,3.106,1
-one busy,20,0,variant: before,3.119,1
-one busy,20,0,ours 0.1,342.933,0
-one busy,20,0,variant: before + 11,3.957,1
-one busy,20,0,variant: relaxed swap,3.345,1
-one busy,20,0,prometheus-cpp again,342.936,0
-one busy,20,0,no recording,0.106,0
-one busy,20,0,variant: two at a time + 11,3.333,1
-one busy,20,1,ours 0.1,391.507,0
-one busy,20,1,variant: relaxed swap + 11,4.308,1
-one busy,20,1,ours 0.2 + 11 ordinary,3.812,1
-one busy,20,1,no recording,0.106,0
-one busy,20,1,prometheus-cpp,284.769,0
-one busy,20,1,variant: search + 11,3.847,1
-one busy,20,1,ours 0.2,3.144,1
-one busy,20,1,variant: two at a time + 11,3.345,1
-one busy,20,1,OpenTelemetry,22.104,0
-one busy,20,1,variant: before + 11,3.996,1
-one busy,20,1,variant: relaxed swap,3.376,1
-one busy,20,1,variant: before,3.103,1
-one busy,20,1,prometheus-cpp again,346.401,0
-one busy,20,2,ours 0.2 + 11 ordinary,3.854,1
-one busy,20,2,no recording,0.106,0
-one busy,20,2,variant: relaxed swap + 11,4.142,1
-one busy,20,2,variant: search + 11,3.646,1
-one busy,20,2,OpenTelemetry,18.941,0
-one busy,20,2,ours 0.1,345.975,0
-one busy,20,2,variant: before + 11,3.961,1
-one busy,20,2,prometheus-cpp,406.141,0
-one busy,20,2,variant: two at a time + 11,3.322,1
-one busy,20,2,variant: before,3.126,1
-one busy,20,2,ours 0.2,3.123,1
-one busy,20,2,prometheus-cpp again,333.738,0
-one busy,20,2,variant: relaxed swap,3.311,1
-one busy,20,3,variant: before + 11,3.958,1
-one busy,20,3,variant: before,2.875,1
-one busy,20,3,ours 0.1,374.691,0
-one busy,20,3,OpenTelemetry,24.824,0
-one busy,20,3,ours 0.2 + 11 ordinary,3.820,1
-one busy,20,3,variant: search + 11,3.856,1
-one busy,20,3,variant: relaxed swap,3.388,1
-one busy,20,3,variant: relaxed swap + 11,4.164,1
-one busy,20,3,prometheus-cpp,323.476,0
-one busy,20,3,ours 0.2,3.122,1
-one busy,20,3,no recording,0.106,0
-one busy,20,3,variant: two at a time + 11,3.331,1
-one busy,20,3,prometheus-cpp again,326.583,0
-one busy,20,4,ours 0.1,331.375,0
-one busy,20,4,variant: relaxed swap,3.333,1
-one busy,20,4,prometheus-cpp,357.021,0
-one busy,20,4,variant: search + 11,3.770,1
-one busy,20,4,OpenTelemetry,24.702,0
-one busy,20,4,no recording,0.106,0
-one busy,20,4,variant: before + 11,3.934,1
-one busy,20,4,ours 0.2 + 11 ordinary,3.831,1
-one busy,20,4,variant: two at a time + 11,3.378,1
-one busy,20,4,variant: relaxed swap + 11,4.417,1
-one busy,20,4,variant: before,3.137,1
-one busy,20,4,prometheus-cpp again,345.964,0
-one busy,20,4,ours 0.2,3.120,1
-one busy,20,5,variant: relaxed swap + 11,4.208,1
-one busy,20,5,variant: before,3.148,1
-one busy,20,5,variant: before + 11,3.859,1
-one busy,20,5,variant: relaxed swap,3.327,1
-one busy,20,5,no recording,0.106,0
-one busy,20,5,ours 0.2,3.128,1
-one busy,20,5,prometheus-cpp again,313.833,0
-one busy,20,5,OpenTelemetry,18.591,0
-one busy,20,5,variant: search + 11,3.832,1
-one busy,20,5,prometheus-cpp,295.537,0
-one busy,20,5,ours 0.2 + 11 ordinary,3.888,1
-one busy,20,5,variant: two at a time + 11,3.344,1
-one busy,20,5,ours 0.1,384.889,0
-one busy,20,6,prometheus-cpp,321.951,0
-one busy,20,6,prometheus-cpp again,321.201,0
-one busy,20,6,variant: before,3.121,1
-one busy,20,6,no recording,0.106,0
-one busy,20,6,variant: search + 11,3.877,1
-one busy,20,6,variant: relaxed swap + 11,4.233,1
-one busy,20,6,ours 0.1,356.793,0
-one busy,20,6,variant: two at a time + 11,3.618,1
-one busy,20,6,ours 0.2,3.150,1
-one busy,20,6,variant: before + 11,3.923,1
-one busy,20,6,ours 0.2 + 11 ordinary,3.812,1
-one busy,20,6,variant: relaxed swap,3.411,1
-one busy,20,6,OpenTelemetry,19.557,0
-one busy,20,7,no recording,0.106,0
-one busy,20,7,prometheus-cpp again,358.208,0
-one busy,20,7,ours 0.2 + 11 ordinary,3.753,1
-one busy,20,7,ours 0.1,385.441,0
-one busy,20,7,variant: two at a time + 11,3.357,1
-one busy,20,7,ours 0.2,3.127,1
-one busy,20,7,prometheus-cpp,320.456,0
-one busy,20,7,variant: relaxed swap,3.323,1
-one busy,20,7,OpenTelemetry,17.406,0
-one busy,20,7,variant: before,3.106,1
-one busy,20,7,variant: search + 11,3.758,1
-one busy,20,7,variant: relaxed swap + 11,4.154,1
-one busy,20,7,variant: before + 11,4.059,1
-one busy,20,8,variant: before + 11,3.931,1
-one busy,20,8,ours 0.2 + 11 ordinary,3.769,1
-one busy,20,8,no recording,0.106,0
-one busy,20,8,variant: search + 11,3.832,1
-one busy,20,8,ours 0.2,3.162,1
-one busy,20,8,variant: relaxed swap,3.463,1
-one busy,20,8,prometheus-cpp again,372.328,0
-one busy,20,8,variant: relaxed swap + 11,4.339,1
-one busy,20,8,OpenTelemetry,19.118,0
-one busy,20,8,prometheus-cpp,356.787,0
-one busy,20,8,variant: two at a time + 11,3.351,1
-one busy,20,8,ours 0.1,372.830,0
-one busy,20,8,variant: before,3.189,1
-one busy,20,9,ours 0.2,3.038,1
-one busy,20,9,ours 0.2 + 11 ordinary,3.795,1
-one busy,20,9,variant: relaxed swap + 11,4.171,1
-one busy,20,9,variant: before,3.157,1
-one busy,20,9,variant: two at a time + 11,3.380,1
-one busy,20,9,OpenTelemetry,25.986,0
-one busy,20,9,variant: relaxed swap,3.307,1
-one busy,20,9,prometheus-cpp,341.064,0
-one busy,20,9,variant: search + 11,3.901,1
-one busy,20,9,no recording,0.106,0
-one busy,20,9,variant: before + 11,3.940,1
-one busy,20,9,ours 0.1,392.060,0
-one busy,20,9,prometheus-cpp again,361.506,0
-one busy,20,10,variant: search + 11,3.779,1
-one busy,20,10,variant: two at a time + 11,3.342,1
-one busy,20,10,variant: relaxed swap + 11,4.164,1
-one busy,20,10,variant: before + 11,4.004,1
-one busy,20,10,prometheus-cpp,364.432,0
-one busy,20,10,variant: before,3.119,1
-one busy,20,10,prometheus-cpp again,303.727,0
-one busy,20,10,variant: relaxed swap,3.367,1
-one busy,20,10,OpenTelemetry,23.460,0
-one busy,20,10,no recording,0.106,0
-one busy,20,10,ours 0.1,347.504,0
-one busy,20,10,ours 0.2,3.115,1
-one busy,20,10,ours 0.2 + 11 ordinary,3.993,1
-one busy,20,11,variant: relaxed swap + 11,4.450,1
-one busy,20,11,variant: relaxed swap,3.320,1
-one busy,20,11,OpenTelemetry,20.517,0
-one busy,20,11,prometheus-cpp,370.821,0
-one busy,20,11,ours 0.2 + 11 ordinary,3.854,1
-one busy,20,11,prometheus-cpp again,357.263,0
-one busy,20,11,variant: search + 11,3.801,1
-one busy,20,11,variant: before + 11,3.945,1
-one busy,20,11,variant: two at a time + 11,3.326,1
-one busy,20,11,ours 0.2,3.122,1
-one busy,20,11,no recording,0.106,0
-one busy,20,11,variant: before,3.118,1
-one busy,20,11,ours 0.1,386.524,0
-one busy,20,12,ours 0.2,3.135,1
-one busy,20,12,prometheus-cpp,357.725,0
-one busy,20,12,variant: before,3.098,1
-one busy,20,12,prometheus-cpp again,362.945,0
-one busy,20,12,variant: search + 11,3.783,1
-one busy,20,12,OpenTelemetry,25.426,0
-one busy,20,12,variant: two at a time + 11,3.345,1
-one busy,20,12,variant: before + 11,3.959,1
-one busy,20,12,no recording,0.106,0
-one busy,20,12,variant: relaxed swap,3.297,1
-one busy,20,12,ours 0.2 + 11 ordinary,3.830,1
-one busy,20,12,ours 0.1,352.918,0
-one busy,20,12,variant: relaxed swap + 11,4.670,1
-one busy,20,13,OpenTelemetry,22.462,0
-one busy,20,13,variant: two at a time + 11,3.354,1
-one busy,20,13,ours 0.2,3.123,1
-one busy,20,13,prometheus-cpp again,355.862,0
-one busy,20,13,variant: before + 11,4.026,1
-one busy,20,13,variant: search + 11,3.824,1
-one busy,20,13,ours 0.2 + 11 ordinary,3.964,1
-one busy,20,13,variant: relaxed swap,3.419,1
-one busy,20,13,variant: before,3.020,1
-one busy,20,13,variant: relaxed swap + 11,4.168,1
-one busy,20,13,no recording,0.106,0
-one busy,20,13,ours 0.1,355.417,0
-one busy,20,13,prometheus-cpp,354.482,0
-one busy,20,14,prometheus-cpp,305.092,0
-one busy,20,14,variant: search + 11,3.780,1
-one busy,20,14,variant: relaxed swap,3.330,1
-one busy,20,14,variant: relaxed swap + 11,4.434,1
-one busy,20,14,OpenTelemetry,20.333,0
-one busy,20,14,ours 0.2,3.124,1
-one busy,20,14,ours 0.2 + 11 ordinary,3.767,1
-one busy,20,14,prometheus-cpp again,372.960,0
-one busy,20,14,variant: two at a time + 11,3.352,1
-one busy,20,14,no recording,0.106,0
-one busy,20,14,variant: before,3.105,1
-one busy,20,14,ours 0.1,357.253,0
-one busy,20,14,variant: before + 11,3.978,1
-one busy,20,15,variant: before,3.107,1
-one busy,20,15,variant: before + 11,3.941,1
-one busy,20,15,prometheus-cpp,343.366,0
-one busy,20,15,no recording,0.106,0
-one busy,20,15,variant: relaxed swap,3.357,1
-one busy,20,15,ours 0.1,364.911,0
-one busy,20,15,variant: search + 11,3.734,1
-one busy,20,15,ours 0.2,3.010,1
-one busy,20,15,OpenTelemetry,25.858,0
-one busy,20,15,variant: two at a time + 11,3.363,1
-one busy,20,15,variant: relaxed swap + 11,4.336,1
-one busy,20,15,prometheus-cpp again,330.910,0
-one busy,20,15,ours 0.2 + 11 ordinary,3.828,1
-one busy,20,16,variant: search + 11,3.772,1
-one busy,20,16,variant: relaxed swap + 11,4.132,1
-one busy,20,16,variant: before + 11,3.927,1
-one busy,20,16,OpenTelemetry,24.380,0
-one busy,20,16,no recording,0.106,0
-one busy,20,16,variant: relaxed swap,3.072,1
-one busy,20,16,ours 0.2,3.092,1
-one busy,20,16,ours 0.1,350.244,0
-one busy,20,16,prometheus-cpp again,332.108,0
-one busy,20,16,variant: two at a time + 11,3.427,1
-one busy,20,16,variant: before,3.122,1
-one busy,20,16,ours 0.2 + 11 ordinary,3.731,1
-one busy,20,16,prometheus-cpp,371.318,0
-one busy,20,17,prometheus-cpp again,349.949,0
-one busy,20,17,ours 0.2 + 11 ordinary,3.806,1
-one busy,20,17,ours 0.1,383.811,0
-one busy,20,17,variant: before,3.145,1
-one busy,20,17,variant: two at a time + 11,3.378,1
-one busy,20,17,OpenTelemetry,19.635,0
-one busy,20,17,variant: search + 11,3.815,1
-one busy,20,17,ours 0.2,3.116,1
-one busy,20,17,variant: relaxed swap + 11,4.304,1
-one busy,20,17,no recording,0.107,0
-one busy,20,17,variant: before + 11,3.654,1
-one busy,20,17,variant: relaxed swap,3.360,1
-one busy,20,17,prometheus-cpp,382.748,0
-one busy,20,18,no recording,0.107,0
-one busy,20,18,variant: search + 11,3.805,1
-one busy,20,18,variant: two at a time + 11,3.332,1
-one busy,20,18,ours 0.2,3.070,1
-one busy,20,18,prometheus-cpp again,275.914,0
-one busy,20,18,variant: before,3.104,1
-one busy,20,18,prometheus-cpp,339.540,0
-one busy,20,18,variant: relaxed swap + 11,4.223,1
-one busy,20,18,ours 0.2 + 11 ordinary,3.745,1
-one busy,20,18,ours 0.1,352.195,0
-one busy,20,18,variant: relaxed swap,3.363,1
-one busy,20,18,OpenTelemetry,22.629,0
-one busy,20,18,variant: before + 11,3.967,1
-one busy,20,19,variant: relaxed swap + 11,4.260,1
-one busy,20,19,variant: two at a time + 11,3.387,1
-one busy,20,19,variant: before,3.135,1
-one busy,20,19,variant: relaxed swap,3.356,1
-one busy,20,19,prometheus-cpp,280.049,0
-one busy,20,19,variant: before + 11,3.998,1
-one busy,20,19,prometheus-cpp again,293.316,0
-one busy,20,19,variant: search + 11,3.833,1
-one busy,20,19,ours 0.2 + 11 ordinary,3.779,1
-one busy,20,19,no recording,0.106,0
-one busy,20,19,ours 0.2,3.125,1
-one busy,20,19,OpenTelemetry,23.162,0
-one busy,20,19,ours 0.1,382.744,0
-5% busy,4,0,ours 0.2 + 11 ordinary,9.348,50
-5% busy,4,0,ours 0.2,7.013,50
-5% busy,4,0,variant: relaxed swap,6.257,50
-5% busy,4,0,variant: before + 11,9.437,50
-5% busy,4,0,prometheus-cpp again,62.927,0
-5% busy,4,0,OpenTelemetry,45.997,0
-5% busy,4,0,variant: search + 11,8.851,50
-5% busy,4,0,variant: two at a time + 11,9.991,50
-5% busy,4,0,prometheus-cpp,62.482,0
-5% busy,4,0,no recording,0.106,0
-5% busy,4,0,ours 0.1,47.657,0
-5% busy,4,0,variant: before,7.119,50
-5% busy,4,0,variant: relaxed swap + 11,7.788,50
-5% busy,4,1,ours 0.2,7.002,50
-5% busy,4,1,ours 0.2 + 11 ordinary,9.241,50
-5% busy,4,1,variant: two at a time + 11,9.242,50
-5% busy,4,1,OpenTelemetry,46.883,0
-5% busy,4,1,variant: relaxed swap,6.305,50
-5% busy,4,1,variant: relaxed swap + 11,7.455,50
-5% busy,4,1,variant: before + 11,8.377,50
-5% busy,4,1,no recording,0.106,0
-5% busy,4,1,variant: before,6.940,50
-5% busy,4,1,variant: search + 11,8.945,50
-5% busy,4,1,ours 0.1,48.425,0
-5% busy,4,1,prometheus-cpp again,61.720,0
-5% busy,4,1,prometheus-cpp,66.249,0
-5% busy,4,2,variant: search + 11,8.991,50
-5% busy,4,2,ours 0.1,48.242,0
-5% busy,4,2,variant: relaxed swap,6.095,50
-5% busy,4,2,variant: two at a time + 11,9.454,50
-5% busy,4,2,variant: relaxed swap + 11,7.394,50
-5% busy,4,2,ours 0.2 + 11 ordinary,9.340,50
-5% busy,4,2,variant: before,7.078,50
-5% busy,4,2,OpenTelemetry,44.871,0
-5% busy,4,2,variant: before + 11,8.512,50
-5% busy,4,2,prometheus-cpp,62.667,0
+one busy,8,14,OpenTelemetry,23.995,0
+one busy,8,14,prometheus-cpp again,340.367,0
+one busy,8,14,prometheus-cpp,272.020,0
+one busy,8,14,ours 0.1,347.292,0
+one busy,8,15,prometheus-cpp,292.999,0
+one busy,8,15,ours 0.2 + 11 ordinary,3.620,1
+one busy,8,15,OpenTelemetry,21.895,0
+one busy,8,15,ours 0.2,3.341,1
+one busy,8,15,no recording,0.105,0
+one busy,8,15,ours 0.1,342.504,0
+one busy,8,15,prometheus-cpp again,270.186,0
+one busy,8,16,prometheus-cpp,279.822,0
+one busy,8,16,ours 0.2 + 11 ordinary,3.490,1
+one busy,8,16,prometheus-cpp again,281.256,0
+one busy,8,16,OpenTelemetry,26.010,0
+one busy,8,16,no recording,0.105,0
+one busy,8,16,ours 0.1,349.062,0
+one busy,8,16,ours 0.2,3.164,1
+one busy,8,17,no recording,0.105,0
+one busy,8,17,prometheus-cpp,251.224,0
+one busy,8,17,OpenTelemetry,21.150,0
+one busy,8,17,ours 0.2 + 11 ordinary,3.410,1
+one busy,8,17,prometheus-cpp again,292.684,0
+one busy,8,17,ours 0.1,358.684,0
+one busy,8,17,ours 0.2,3.087,1
+one busy,8,18,ours 0.1,366.840,0
+one busy,8,18,OpenTelemetry,17.695,0
+one busy,8,18,ours 0.2,3.104,1
+one busy,8,18,ours 0.2 + 11 ordinary,3.381,1
+one busy,8,18,prometheus-cpp,300.065,0
+one busy,8,18,no recording,0.103,0
+one busy,8,18,prometheus-cpp again,260.633,0
+one busy,8,19,ours 0.1,361.502,0
+one busy,8,19,prometheus-cpp,344.222,0
+one busy,8,19,OpenTelemetry,21.697,0
+one busy,8,19,ours 0.2,3.082,1
+one busy,8,19,ours 0.2 + 11 ordinary,3.437,1
+one busy,8,19,no recording,0.105,0
+one busy,8,19,prometheus-cpp again,250.522,0
+one busy,20,0,OpenTelemetry,16.858,0
+one busy,20,0,no recording,0.105,0
+one busy,20,0,ours 0.1,356.275,0
+one busy,20,0,ours 0.2,3.179,1
+one busy,20,0,ours 0.2 + 11 ordinary,3.447,1
+one busy,20,0,prometheus-cpp,319.749,0
+one busy,20,0,prometheus-cpp again,287.462,0
+one busy,20,1,ours 0.1,350.846,0
+one busy,20,1,ours 0.2 + 11 ordinary,3.571,1
+one busy,20,1,prometheus-cpp,313.475,0
+one busy,20,1,OpenTelemetry,20.189,0
+one busy,20,1,prometheus-cpp again,285.361,0
+one busy,20,1,no recording,0.105,0
+one busy,20,1,ours 0.2,3.261,1
+one busy,20,2,ours 0.1,374.876,0
+one busy,20,2,OpenTelemetry,19.157,0
+one busy,20,2,no recording,0.105,0
+one busy,20,2,ours 0.2,3.139,1
+one busy,20,2,ours 0.2 + 11 ordinary,3.605,1
+one busy,20,2,prometheus-cpp again,348.171,0
+one busy,20,2,prometheus-cpp,320.069,0
+one busy,20,3,ours 0.2,3.178,1
+one busy,20,3,OpenTelemetry,20.737,0
+one busy,20,3,prometheus-cpp again,358.659,0
+one busy,20,3,ours 0.2 + 11 ordinary,3.476,1
+one busy,20,3,prometheus-cpp,317.838,0
+one busy,20,3,no recording,0.104,0
+one busy,20,3,ours 0.1,370.310,0
+one busy,20,4,prometheus-cpp again,305.765,0
+one busy,20,4,no recording,0.104,0
+one busy,20,4,ours 0.2,3.103,1
+one busy,20,4,ours 0.2 + 11 ordinary,3.472,1
+one busy,20,4,ours 0.1,382.216,0
+one busy,20,4,prometheus-cpp,318.211,0
+one busy,20,4,OpenTelemetry,24.598,0
+one busy,20,5,ours 0.1,381.676,0
+one busy,20,5,prometheus-cpp again,357.656,0
+one busy,20,5,OpenTelemetry,19.389,0
+one busy,20,5,no recording,0.107,0
+one busy,20,5,prometheus-cpp,207.320,0
+one busy,20,5,ours 0.2 + 11 ordinary,3.482,1
+one busy,20,5,ours 0.2,3.212,1
+one busy,20,6,ours 0.1,321.581,0
+one busy,20,6,OpenTelemetry,21.452,0
+one busy,20,6,prometheus-cpp again,347.285,0
+one busy,20,6,no recording,0.105,0
+one busy,20,6,prometheus-cpp,374.893,0
+one busy,20,6,ours 0.2 + 11 ordinary,3.472,1
+one busy,20,6,ours 0.2,3.094,1
+one busy,20,7,ours 0.1,374.127,0
+one busy,20,7,OpenTelemetry,25.635,0
+one busy,20,7,ours 0.2,3.106,1
+one busy,20,7,prometheus-cpp again,288.072,0
+one busy,20,7,ours 0.2 + 11 ordinary,3.575,1
+one busy,20,7,no recording,0.104,0
+one busy,20,7,prometheus-cpp,344.094,0
+one busy,20,8,prometheus-cpp,328.983,0
+one busy,20,8,prometheus-cpp again,412.757,0
+one busy,20,8,ours 0.1,385.976,0
+one busy,20,8,OpenTelemetry,18.107,0
+one busy,20,8,ours 0.2 + 11 ordinary,3.467,1
+one busy,20,8,ours 0.2,3.147,1
+one busy,20,8,no recording,0.103,0
+one busy,20,9,ours 0.2,3.103,1
+one busy,20,9,ours 0.2 + 11 ordinary,3.463,1
+one busy,20,9,ours 0.1,371.313,0
+one busy,20,9,prometheus-cpp,334.954,0
+one busy,20,9,no recording,0.103,0
+one busy,20,9,OpenTelemetry,19.752,0
+one busy,20,9,prometheus-cpp again,356.797,0
+one busy,20,10,OpenTelemetry,21.592,0
+one busy,20,10,prometheus-cpp,363.912,0
+one busy,20,10,ours 0.1,365.378,0
+one busy,20,10,no recording,0.104,0
+one busy,20,10,ours 0.2,3.076,1
+one busy,20,10,ours 0.2 + 11 ordinary,3.441,1
+one busy,20,10,prometheus-cpp again,384.895,0
+one busy,20,11,prometheus-cpp,296.174,0
+one busy,20,11,no recording,0.104,0
+one busy,20,11,ours 0.2 + 11 ordinary,3.426,1
+one busy,20,11,ours 0.2,3.128,1
+one busy,20,11,prometheus-cpp again,365.482,0
+one busy,20,11,ours 0.1,356.362,0
+one busy,20,11,OpenTelemetry,21.743,0
+one busy,20,12,prometheus-cpp again,354.483,0
+one busy,20,12,OpenTelemetry,22.236,0
+one busy,20,12,prometheus-cpp,296.489,0
+one busy,20,12,ours 0.1,356.329,0
+one busy,20,12,no recording,0.103,0
+one busy,20,12,ours 0.2 + 11 ordinary,3.510,1
+one busy,20,12,ours 0.2,3.096,1
+one busy,20,13,ours 0.2,3.061,1
+one busy,20,13,prometheus-cpp again,370.811,0
+one busy,20,13,prometheus-cpp,355.864,0
+one busy,20,13,no recording,0.104,0
+one busy,20,13,ours 0.1,374.360,0
+one busy,20,13,OpenTelemetry,26.319,0
+one busy,20,13,ours 0.2 + 11 ordinary,3.438,1
+one busy,20,14,ours 0.2 + 11 ordinary,3.501,1
+one busy,20,14,prometheus-cpp,328.923,0
+one busy,20,14,OpenTelemetry,24.985,0
+one busy,20,14,ours 0.1,367.816,0
+one busy,20,14,no recording,0.103,0
+one busy,20,14,prometheus-cpp again,327.345,0
+one busy,20,14,ours 0.2,3.119,1
+one busy,20,15,ours 0.2 + 11 ordinary,3.481,1
+one busy,20,15,OpenTelemetry,21.163,0
+one busy,20,15,ours 0.1,370.309,0
+one busy,20,15,ours 0.2,3.107,1
+one busy,20,15,prometheus-cpp again,309.919,0
+one busy,20,15,no recording,0.103,0
+one busy,20,15,prometheus-cpp,377.841,0
+one busy,20,16,prometheus-cpp,426.260,0
+one busy,20,16,ours 0.2 + 11 ordinary,3.480,1
+one busy,20,16,ours 0.2,3.119,1
+one busy,20,16,prometheus-cpp again,374.360,0
+one busy,20,16,no recording,0.104,0
+one busy,20,16,ours 0.1,368.323,0
+one busy,20,16,OpenTelemetry,19.636,0
+one busy,20,17,prometheus-cpp,339.945,0
+one busy,20,17,ours 0.1,390.387,0
+one busy,20,17,prometheus-cpp again,306.404,0
+one busy,20,17,no recording,0.103,0
+one busy,20,17,ours 0.2 + 11 ordinary,3.186,1
+one busy,20,17,ours 0.2,3.107,1
+one busy,20,17,OpenTelemetry,22.826,0
+one busy,20,18,OpenTelemetry,20.632,0
+one busy,20,18,no recording,0.103,0
+one busy,20,18,ours 0.2 + 11 ordinary,3.462,1
+one busy,20,18,ours 0.2,3.090,1
+one busy,20,18,prometheus-cpp,390.956,0
+one busy,20,18,prometheus-cpp again,342.500,0
+one busy,20,18,ours 0.1,385.435,0
+one busy,20,19,no recording,0.104,0
+one busy,20,19,ours 0.2,3.108,1
+one busy,20,19,ours 0.1,362.003,0
+one busy,20,19,ours 0.2 + 11 ordinary,3.631,1
+one busy,20,19,prometheus-cpp,379.027,0
+one busy,20,19,OpenTelemetry,18.949,0
+one busy,20,19,prometheus-cpp again,311.340,0
+5% busy,4,0,ours 0.1,47.339,0
+5% busy,4,0,prometheus-cpp again,66.024,0
+5% busy,4,0,prometheus-cpp,68.991,0
+5% busy,4,0,ours 0.2,6.993,50
+5% busy,4,0,OpenTelemetry,47.853,0
+5% busy,4,0,ours 0.2 + 11 ordinary,9.654,50
+5% busy,4,0,no recording,0.103,0
+5% busy,4,1,prometheus-cpp again,63.396,0
+5% busy,4,1,OpenTelemetry,46.124,0
+5% busy,4,1,ours 0.1,47.470,0
+5% busy,4,1,no recording,0.103,0
+5% busy,4,1,ours 0.2,6.837,50
+5% busy,4,1,ours 0.2 + 11 ordinary,9.303,50
+5% busy,4,1,prometheus-cpp,63.072,0
 5% busy,4,2,no recording,0.105,0
-5% busy,4,2,prometheus-cpp again,63.727,0
-5% busy,4,2,ours 0.2,6.957,50
-5% busy,4,3,prometheus-cpp,61.154,0
-5% busy,4,3,variant: relaxed swap,6.080,50
-5% busy,4,3,ours 0.2,6.870,50
-5% busy,4,3,ours 0.2 + 11 ordinary,9.337,50
-5% busy,4,3,variant: relaxed swap + 11,7.257,50
-5% busy,4,3,OpenTelemetry,45.430,0
-5% busy,4,3,variant: two at a time + 11,8.685,50
-5% busy,4,3,variant: search + 11,8.656,50
-5% busy,4,3,prometheus-cpp again,62.684,0
-5% busy,4,3,variant: before,6.895,50
-5% busy,4,3,variant: before + 11,8.645,50
-5% busy,4,3,no recording,0.105,0
-5% busy,4,3,ours 0.1,48.440,0
-5% busy,4,4,variant: two at a time + 11,8.983,50
-5% busy,4,4,ours 0.2 + 11 ordinary,9.193,50
-5% busy,4,4,variant: relaxed swap,6.078,50
-5% busy,4,4,ours 0.2,6.930,50
-5% busy,4,4,ours 0.1,47.583,0
-5% busy,4,4,variant: before + 11,9.020,50
-5% busy,4,4,prometheus-cpp,64.128,0
-5% busy,4,4,OpenTelemetry,45.078,0
-5% busy,4,4,variant: relaxed swap + 11,7.326,50
-5% busy,4,4,variant: search + 11,8.504,50
-5% busy,4,4,prometheus-cpp again,62.355,0
-5% busy,4,4,variant: before,6.938,50
-5% busy,4,4,no recording,0.106,0
-5% busy,4,5,variant: search + 11,8.344,50
-5% busy,4,5,variant: two at a time + 11,8.427,50
-5% busy,4,5,variant: before,7.149,50
-5% busy,4,5,ours 0.1,48.320,0
-5% busy,4,5,ours 0.2,6.870,50
-5% busy,4,5,no recording,0.105,0
-5% busy,4,5,prometheus-cpp,63.719,0
-5% busy,4,5,prometheus-cpp again,66.252,0
-5% busy,4,5,variant: before + 11,9.441,50
-5% busy,4,5,variant: relaxed swap + 11,7.479,50
-5% busy,4,5,variant: relaxed swap,6.144,50
-5% busy,4,5,ours 0.2 + 11 ordinary,9.170,50
-5% busy,4,5,OpenTelemetry,46.429,0
-5% busy,4,6,prometheus-cpp,62.083,0
-5% busy,4,6,variant: before + 11,8.737,50
-5% busy,4,6,variant: two at a time + 11,8.763,50
-5% busy,4,6,OpenTelemetry,44.948,0
-5% busy,4,6,ours 0.2,7.094,50
-5% busy,4,6,variant: before,6.870,50
-5% busy,4,6,no recording,0.106,0
-5% busy,4,6,ours 0.1,47.955,0
-5% busy,4,6,variant: relaxed swap,6.185,50
-5% busy,4,6,variant: relaxed swap + 11,7.447,50
-5% busy,4,6,ours 0.2 + 11 ordinary,9.053,50
-5% busy,4,6,prometheus-cpp again,61.897,0
-5% busy,4,6,variant: search + 11,8.459,50
-5% busy,4,7,ours 0.2 + 11 ordinary,8.757,50
-5% busy,4,7,no recording,0.105,0
-5% busy,4,7,ours 0.1,47.996,0
-5% busy,4,7,variant: search + 11,9.018,50
-5% busy,4,7,ours 0.2,7.122,50
-5% busy,4,7,prometheus-cpp again,61.461,0
-5% busy,4,7,variant: relaxed swap,6.073,50
-5% busy,4,7,variant: two at a time + 11,8.498,50
-5% busy,4,7,variant: relaxed swap + 11,7.179,50
-5% busy,4,7,variant: before,6.977,50
-5% busy,4,7,variant: before + 11,8.811,50
-5% busy,4,7,OpenTelemetry,45.931,0
-5% busy,4,7,prometheus-cpp,61.309,0
-5% busy,4,8,no recording,0.107,0
-5% busy,4,8,prometheus-cpp again,63.112,0
-5% busy,4,8,variant: relaxed swap,6.061,50
-5% busy,4,8,ours 0.1,47.279,0
-5% busy,4,8,variant: search + 11,9.341,50
-5% busy,4,8,variant: two at a time + 11,8.787,50
-5% busy,4,8,ours 0.2 + 11 ordinary,9.119,50
-5% busy,4,8,variant: relaxed swap + 11,7.397,50
-5% busy,4,8,variant: before + 11,8.941,50
-5% busy,4,8,prometheus-cpp,62.289,0
-5% busy,4,8,variant: before,6.936,50
-5% busy,4,8,ours 0.2,6.849,50
-5% busy,4,8,OpenTelemetry,45.503,0
-5% busy,4,9,prometheus-cpp again,60.885,0
-5% busy,4,9,ours 0.2,6.874,50
-5% busy,4,9,ours 0.1,48.208,0
-5% busy,4,9,no recording,0.106,0
-5% busy,4,9,prometheus-cpp,64.897,0
-5% busy,4,9,variant: search + 11,9.389,50
-5% busy,4,9,variant: two at a time + 11,8.819,50
-5% busy,4,9,variant: before,6.931,50
-5% busy,4,9,variant: relaxed swap + 11,7.414,50
-5% busy,4,9,ours 0.2 + 11 ordinary,8.933,50
-5% busy,4,9,variant: relaxed swap,6.060,50
-5% busy,4,9,OpenTelemetry,47.833,0
-5% busy,4,9,variant: before + 11,8.627,50
-5% busy,4,10,variant: before + 11,8.800,50
-5% busy,4,10,ours 0.2,6.965,50
-5% busy,4,10,prometheus-cpp again,61.021,0
-5% busy,4,10,variant: before,6.990,50
-5% busy,4,10,no recording,0.106,0
-5% busy,4,10,variant: relaxed swap,6.487,50
-5% busy,4,10,OpenTelemetry,42.352,0
-5% busy,4,10,variant: relaxed swap + 11,7.221,50
-5% busy,4,10,variant: search + 11,8.400,50
-5% busy,4,10,variant: two at a time + 11,8.894,50
-5% busy,4,10,ours 0.1,48.699,0
-5% busy,4,10,ours 0.2 + 11 ordinary,9.218,50
-5% busy,4,10,prometheus-cpp,61.991,0
-5% busy,4,11,OpenTelemetry,45.907,0
-5% busy,4,11,variant: search + 11,8.689,50
-5% busy,4,11,ours 0.2 + 11 ordinary,8.723,50
-5% busy,4,11,prometheus-cpp,63.205,0
-5% busy,4,11,prometheus-cpp again,67.428,0
-5% busy,4,11,variant: two at a time + 11,8.581,50
-5% busy,4,11,variant: before,7.077,50
-5% busy,4,11,variant: relaxed swap,6.179,50
-5% busy,4,11,no recording,0.106,0
-5% busy,4,11,variant: before + 11,8.643,50
-5% busy,4,11,ours 0.2,6.968,50
-5% busy,4,11,ours 0.1,48.593,0
-5% busy,4,11,variant: relaxed swap + 11,7.483,50
-5% busy,4,12,variant: before + 11,8.904,50
-5% busy,4,12,prometheus-cpp,63.295,0
-5% busy,4,12,variant: two at a time + 11,8.633,50
-5% busy,4,12,ours 0.2,6.835,50
-5% busy,4,12,ours 0.1,48.199,0
-5% busy,4,12,variant: search + 11,8.878,50
-5% busy,4,12,no recording,0.106,0
-5% busy,4,12,variant: before,6.974,50
-5% busy,4,12,prometheus-cpp again,61.114,0
-5% busy,4,12,variant: relaxed swap + 11,7.528,50
-5% busy,4,12,OpenTelemetry,44.152,0
-5% busy,4,12,ours 0.2 + 11 ordinary,9.237,50
-5% busy,4,12,variant: relaxed swap,6.176,50
-5% busy,4,13,prometheus-cpp,62.879,0
-5% busy,4,13,variant: relaxed swap,6.274,50
-5% busy,4,13,no recording,0.107,0
-5% busy,4,13,variant: before,7.021,50
-5% busy,4,13,variant: before + 11,8.664,50
-5% busy,4,13,ours 0.1,48.152,0
-5% busy,4,13,prometheus-cpp again,61.776,0
-5% busy,4,13,ours 0.2,6.957,50
-5% busy,4,13,variant: search + 11,9.163,50
-5% busy,4,13,OpenTelemetry,46.392,0
-5% busy,4,13,variant: relaxed swap + 11,7.470,50
-5% busy,4,13,ours 0.2 + 11 ordinary,9.017,50
-5% busy,4,13,variant: two at a time + 11,8.949,50
-5% busy,4,14,OpenTelemetry,45.781,0
-5% busy,4,14,prometheus-cpp again,59.617,0
-5% busy,4,14,ours 0.1,48.330,0
-5% busy,4,14,variant: before + 11,9.062,50
-5% busy,4,14,no recording,0.106,0
-5% busy,4,14,ours 0.2 + 11 ordinary,8.919,50
-5% busy,4,14,prometheus-cpp,63.293,0
-5% busy,4,14,variant: relaxed swap + 11,7.242,50
-5% busy,4,14,variant: search + 11,8.588,50
-5% busy,4,14,variant: before,6.895,50
-5% busy,4,14,variant: relaxed swap,6.146,50
-5% busy,4,14,variant: two at a time + 11,8.351,50
-5% busy,4,14,ours 0.2,6.999,50
-5% busy,4,15,prometheus-cpp,61.710,0
-5% busy,4,15,variant: relaxed swap,6.081,50
-5% busy,4,15,variant: before,7.056,50
-5% busy,4,15,ours 0.1,47.210,0
-5% busy,4,15,prometheus-cpp again,63.736,0
-5% busy,4,15,ours 0.2,6.944,50
-5% busy,4,15,OpenTelemetry,45.985,0
-5% busy,4,15,no recording,0.106,0
-5% busy,4,15,variant: before + 11,9.890,50
-5% busy,4,15,variant: search + 11,8.989,50
-5% busy,4,15,ours 0.2 + 11 ordinary,9.009,50
-5% busy,4,15,variant: two at a time + 11,8.935,50
-5% busy,4,15,variant: relaxed swap + 11,7.550,50
-5% busy,4,16,variant: before,6.979,50
-5% busy,4,16,variant: search + 11,8.693,50
-5% busy,4,16,ours 0.1,48.232,0
-5% busy,4,16,variant: relaxed swap + 11,7.446,50
-5% busy,4,16,variant: before + 11,8.700,50
-5% busy,4,16,prometheus-cpp again,63.057,0
-5% busy,4,16,OpenTelemetry,46.158,0
-5% busy,4,16,prometheus-cpp,64.769,0
-5% busy,4,16,variant: relaxed swap,6.069,50
-5% busy,4,16,ours 0.2 + 11 ordinary,8.874,50
-5% busy,4,16,variant: two at a time + 11,8.549,50
-5% busy,4,16,ours 0.2,6.914,50
-5% busy,4,16,no recording,0.106,0
-5% busy,4,17,variant: before + 11,8.327,50
-5% busy,4,17,ours 0.2 + 11 ordinary,8.632,50
-5% busy,4,17,variant: relaxed swap + 11,7.331,50
-5% busy,4,17,prometheus-cpp,62.284,0
-5% busy,4,17,no recording,0.106,0
-5% busy,4,17,variant: search + 11,9.050,50
-5% busy,4,17,ours 0.2,7.125,50
-5% busy,4,17,variant: before,6.866,50
-5% busy,4,17,prometheus-cpp again,63.014,0
-5% busy,4,17,ours 0.1,47.799,0
-5% busy,4,17,OpenTelemetry,46.166,0
-5% busy,4,17,variant: two at a time + 11,8.848,50
-5% busy,4,17,variant: relaxed swap,6.253,50
-5% busy,4,18,variant: relaxed swap + 11,7.405,50
-5% busy,4,18,ours 0.2,6.814,50
-5% busy,4,18,variant: before,6.928,50
-5% busy,4,18,OpenTelemetry,44.760,0
-5% busy,4,18,ours 0.2 + 11 ordinary,8.910,50
-5% busy,4,18,ours 0.1,48.195,0
-5% busy,4,18,prometheus-cpp,62.190,0
-5% busy,4,18,variant: before + 11,9.087,50
-5% busy,4,18,variant: relaxed swap,6.164,50
-5% busy,4,18,variant: search + 11,8.582,50
-5% busy,4,18,no recording,0.105,0
-5% busy,4,18,prometheus-cpp again,64.331,0
-5% busy,4,18,variant: two at a time + 11,8.652,50
-5% busy,4,19,variant: before + 11,8.533,50
-5% busy,4,19,no recording,0.106,0
-5% busy,4,19,OpenTelemetry,46.218,0
-5% busy,4,19,variant: relaxed swap + 11,7.284,50
-5% busy,4,19,ours 0.1,47.854,0
-5% busy,4,19,variant: before,6.891,50
-5% busy,4,19,ours 0.2 + 11 ordinary,9.383,50
-5% busy,4,19,variant: two at a time + 11,8.547,50
-5% busy,4,19,variant: relaxed swap,6.158,50
-5% busy,4,19,prometheus-cpp again,62.413,0
-5% busy,4,19,variant: search + 11,8.413,50
-5% busy,4,19,ours 0.2,6.848,50
-5% busy,4,19,prometheus-cpp,63.678,0
-5% busy,8,0,variant: search + 11,8.396,50
-5% busy,8,0,ours 0.2 + 11 ordinary,8.775,50
-5% busy,8,0,ours 0.1,48.767,0
-5% busy,8,0,variant: before,6.824,50
-5% busy,8,0,prometheus-cpp,61.693,0
-5% busy,8,0,ours 0.2,6.799,50
-5% busy,8,0,variant: two at a time + 11,9.561,50
-5% busy,8,0,OpenTelemetry,45.073,0
-5% busy,8,0,variant: before + 11,8.762,50
-5% busy,8,0,variant: relaxed swap + 11,7.546,50
-5% busy,8,0,no recording,0.106,0
-5% busy,8,0,prometheus-cpp again,63.103,0
-5% busy,8,0,variant: relaxed swap,6.160,50
-5% busy,8,1,prometheus-cpp again,61.524,0
-5% busy,8,1,variant: relaxed swap,6.203,50
-5% busy,8,1,variant: relaxed swap + 11,7.532,50
-5% busy,8,1,ours 0.2 + 11 ordinary,9.133,50
-5% busy,8,1,variant: two at a time + 11,8.444,50
-5% busy,8,1,ours 0.1,48.880,0
-5% busy,8,1,prometheus-cpp,60.821,0
-5% busy,8,1,ours 0.2,6.770,50
-5% busy,8,1,no recording,0.106,0
-5% busy,8,1,variant: before + 11,9.140,50
-5% busy,8,1,variant: before,6.871,50
-5% busy,8,1,variant: search + 11,8.825,50
-5% busy,8,1,OpenTelemetry,44.602,0
-5% busy,8,2,ours 0.2 + 11 ordinary,8.985,50
-5% busy,8,2,variant: relaxed swap + 11,7.464,50
-5% busy,8,2,no recording,0.106,0
-5% busy,8,2,prometheus-cpp,62.942,0
-5% busy,8,2,prometheus-cpp again,65.616,0
-5% busy,8,2,variant: before,6.648,50
-5% busy,8,2,variant: search + 11,8.583,50
-5% busy,8,2,OpenTelemetry,44.267,0
-5% busy,8,2,ours 0.1,48.066,0
-5% busy,8,2,variant: two at a time + 11,8.704,50
-5% busy,8,2,variant: relaxed swap,6.059,50
-5% busy,8,2,ours 0.2,6.816,50
-5% busy,8,2,variant: before + 11,8.900,50
-5% busy,8,3,no recording,0.106,0
-5% busy,8,3,ours 0.2 + 11 ordinary,8.787,50
-5% busy,8,3,variant: before,7.070,50
-5% busy,8,3,prometheus-cpp,60.003,0
-5% busy,8,3,variant: relaxed swap + 11,7.711,50
-5% busy,8,3,ours 0.1,50.079,0
-5% busy,8,3,OpenTelemetry,43.720,0
-5% busy,8,3,variant: two at a time + 11,8.893,50
-5% busy,8,3,variant: search + 11,8.684,50
-5% busy,8,3,ours 0.2,6.892,50
-5% busy,8,3,prometheus-cpp again,61.818,0
-5% busy,8,3,variant: before + 11,8.473,50
-5% busy,8,3,variant: relaxed swap,6.173,50
-5% busy,8,4,prometheus-cpp,61.517,0
-5% busy,8,4,prometheus-cpp again,67.241,0
-5% busy,8,4,no recording,0.106,0
-5% busy,8,4,variant: before,6.950,50
-5% busy,8,4,OpenTelemetry,45.045,0
-5% busy,8,4,variant: relaxed swap,6.119,50
-5% busy,8,4,ours 0.1,48.021,0
-5% busy,8,4,ours 0.2 + 11 ordinary,8.875,50
-5% busy,8,4,ours 0.2,6.915,50
-5% busy,8,4,variant: relaxed swap + 11,7.395,50
-5% busy,8,4,variant: two at a time + 11,8.441,50
-5% busy,8,4,variant: before + 11,8.429,50
-5% busy,8,4,variant: search + 11,8.581,50
-5% busy,8,5,no recording,0.107,0
-5% busy,8,5,OpenTelemetry,44.361,0
-5% busy,8,5,variant: two at a time + 11,8.729,50
-5% busy,8,5,ours 0.2 + 11 ordinary,8.824,50
-5% busy,8,5,ours 0.1,48.609,0
-5% busy,8,5,variant: relaxed swap + 11,7.354,50
-5% busy,8,5,prometheus-cpp,60.813,0
-5% busy,8,5,variant: search + 11,8.651,50
-5% busy,8,5,variant: before,6.892,50
-5% busy,8,5,variant: before + 11,8.448,50
-5% busy,8,5,prometheus-cpp again,61.168,0
-5% busy,8,5,ours 0.2,6.798,50
-5% busy,8,5,variant: relaxed swap,6.141,50
-5% busy,8,6,prometheus-cpp,60.628,0
-5% busy,8,6,variant: relaxed swap + 11,7.364,50
-5% busy,8,6,variant: search + 11,8.275,50
-5% busy,8,6,variant: relaxed swap,6.070,50
-5% busy,8,6,ours 0.2,6.856,50
-5% busy,8,6,ours 0.2 + 11 ordinary,8.400,50
-5% busy,8,6,variant: before + 11,8.341,50
-5% busy,8,6,variant: before,6.784,50
-5% busy,8,6,OpenTelemetry,45.396,0
-5% busy,8,6,ours 0.1,48.510,0
-5% busy,8,6,no recording,0.106,0
-5% busy,8,6,variant: two at a time + 11,8.583,50
-5% busy,8,6,prometheus-cpp again,62.681,0
-5% busy,8,7,prometheus-cpp again,65.489,0
-5% busy,8,7,variant: two at a time + 11,8.414,50
-5% busy,8,7,ours 0.2 + 11 ordinary,8.757,50
-5% busy,8,7,OpenTelemetry,44.321,0
-5% busy,8,7,variant: search + 11,8.153,50
-5% busy,8,7,ours 0.2,6.763,50
-5% busy,8,7,variant: relaxed swap + 11,7.507,50
-5% busy,8,7,ours 0.1,48.965,0
-5% busy,8,7,variant: before,6.805,50
-5% busy,8,7,no recording,0.106,0
-5% busy,8,7,prometheus-cpp,63.261,0
-5% busy,8,7,variant: before + 11,8.585,50
-5% busy,8,7,variant: relaxed swap,6.142,50
-5% busy,8,8,prometheus-cpp again,60.147,0
-5% busy,8,8,prometheus-cpp,65.915,0
-5% busy,8,8,ours 0.1,49.987,0
-5% busy,8,8,variant: before,6.708,50
-5% busy,8,8,variant: relaxed swap + 11,7.398,50
-5% busy,8,8,no recording,0.106,0
-5% busy,8,8,OpenTelemetry,44.243,0
-5% busy,8,8,variant: relaxed swap,6.179,50
-5% busy,8,8,ours 0.2 + 11 ordinary,9.673,50
-5% busy,8,8,variant: search + 11,8.773,50
-5% busy,8,8,variant: two at a time + 11,8.443,50
-5% busy,8,8,ours 0.2,6.837,50
-5% busy,8,8,variant: before + 11,8.406,50
-5% busy,8,9,ours 0.2 + 11 ordinary,8.645,50
-5% busy,8,9,OpenTelemetry,45.049,0
-5% busy,8,9,variant: search + 11,8.524,50
-5% busy,8,9,ours 0.1,48.492,0
-5% busy,8,9,prometheus-cpp again,60.306,0
-5% busy,8,9,variant: relaxed swap + 11,7.306,50
-5% busy,8,9,no recording,0.106,0
-5% busy,8,9,variant: relaxed swap,6.136,50
-5% busy,8,9,prometheus-cpp,61.728,0
-5% busy,8,9,variant: two at a time + 11,8.907,50
-5% busy,8,9,ours 0.2,6.829,50
-5% busy,8,9,variant: before,6.729,50
-5% busy,8,9,variant: before + 11,8.896,50
-5% busy,8,10,no recording,0.106,0
-5% busy,8,10,variant: before + 11,8.293,50
-5% busy,8,10,prometheus-cpp,64.365,0
-5% busy,8,10,variant: search + 11,8.779,50
-5% busy,8,10,variant: before,6.798,50
-5% busy,8,10,ours 0.2 + 11 ordinary,8.475,50
-5% busy,8,10,variant: relaxed swap,6.126,50
-5% busy,8,10,OpenTelemetry,45.468,0
-5% busy,8,10,ours 0.2,6.697,50
-5% busy,8,10,variant: relaxed swap + 11,7.283,50
-5% busy,8,10,prometheus-cpp again,62.229,0
-5% busy,8,10,ours 0.1,48.253,0
-5% busy,8,10,variant: two at a time + 11,8.731,50
-5% busy,8,11,no recording,0.106,0
-5% busy,8,11,variant: search + 11,8.566,50
-5% busy,8,11,variant: before + 11,8.252,50
-5% busy,8,11,ours 0.2,6.818,50
-5% busy,8,11,variant: two at a time + 11,8.201,50
-5% busy,8,11,variant: relaxed swap + 11,7.146,50
-5% busy,8,11,OpenTelemetry,44.358,0
-5% busy,8,11,variant: relaxed swap,6.299,50
-5% busy,8,11,ours 0.1,49.021,0
-5% busy,8,11,ours 0.2 + 11 ordinary,8.874,50
-5% busy,8,11,prometheus-cpp,61.005,0
-5% busy,8,11,prometheus-cpp again,65.647,0
-5% busy,8,11,variant: before,6.811,50
-5% busy,8,12,no recording,0.106,0
-5% busy,8,12,prometheus-cpp again,63.807,0
-5% busy,8,12,variant: before,6.824,50
-5% busy,8,12,ours 0.1,48.166,0
-5% busy,8,12,ours 0.2,6.871,50
-5% busy,8,12,variant: relaxed swap,6.138,50
-5% busy,8,12,ours 0.2 + 11 ordinary,9.297,50
-5% busy,8,12,variant: before + 11,8.769,50
-5% busy,8,12,variant: two at a time + 11,8.758,50
-5% busy,8,12,variant: relaxed swap + 11,7.188,50
-5% busy,8,12,OpenTelemetry,44.901,0
-5% busy,8,12,prometheus-cpp,60.345,0
-5% busy,8,12,variant: search + 11,8.612,50
-5% busy,8,13,no recording,0.106,0
-5% busy,8,13,ours 0.2,6.779,50
-5% busy,8,13,variant: before + 11,8.588,50
-5% busy,8,13,variant: relaxed swap,6.064,50
-5% busy,8,13,variant: search + 11,8.657,50
-5% busy,8,13,variant: relaxed swap + 11,7.194,50
-5% busy,8,13,variant: two at a time + 11,8.842,50
-5% busy,8,13,prometheus-cpp,61.457,0
-5% busy,8,13,OpenTelemetry,44.941,0
-5% busy,8,13,ours 0.1,47.820,0
-5% busy,8,13,ours 0.2 + 11 ordinary,8.521,50
-5% busy,8,13,variant: before,6.868,50
-5% busy,8,13,prometheus-cpp again,62.200,0
-5% busy,8,14,ours 0.2,6.818,50
-5% busy,8,14,variant: before + 11,8.708,50
-5% busy,8,14,OpenTelemetry,45.015,0
-5% busy,8,14,variant: search + 11,8.888,50
-5% busy,8,14,variant: relaxed swap,6.199,50
-5% busy,8,14,ours 0.1,48.274,0
-5% busy,8,14,variant: two at a time + 11,8.600,50
-5% busy,8,14,variant: before,6.925,50
-5% busy,8,14,variant: relaxed swap + 11,7.500,50
-5% busy,8,14,ours 0.2 + 11 ordinary,8.732,50
-5% busy,8,14,no recording,0.106,0
-5% busy,8,14,prometheus-cpp,63.882,0
-5% busy,8,14,prometheus-cpp again,65.299,0
-5% busy,8,15,ours 0.2 + 11 ordinary,9.261,50
-5% busy,8,15,prometheus-cpp,60.559,0
-5% busy,8,15,variant: search + 11,8.720,50
-5% busy,8,15,variant: relaxed swap + 11,7.418,50
-5% busy,8,15,ours 0.2,6.757,50
-5% busy,8,15,ours 0.1,48.250,0
-5% busy,8,15,prometheus-cpp again,60.869,0
-5% busy,8,15,variant: before + 11,8.527,50
-5% busy,8,15,variant: before,6.756,50
-5% busy,8,15,variant: two at a time + 11,8.705,50
-5% busy,8,15,variant: relaxed swap,6.071,50
-5% busy,8,15,OpenTelemetry,43.651,0
-5% busy,8,15,no recording,0.106,0
-5% busy,8,16,variant: two at a time + 11,8.935,50
-5% busy,8,16,variant: before,6.852,50
-5% busy,8,16,OpenTelemetry,45.360,0
-5% busy,8,16,variant: before + 11,8.508,50
-5% busy,8,16,prometheus-cpp again,61.335,0
-5% busy,8,16,ours 0.2 + 11 ordinary,8.592,50
-5% busy,8,16,ours 0.2,6.749,50
-5% busy,8,16,variant: relaxed swap,6.151,50
-5% busy,8,16,no recording,0.106,0
-5% busy,8,16,variant: relaxed swap + 11,7.226,50
-5% busy,8,16,ours 0.1,48.665,0
-5% busy,8,16,variant: search + 11,8.331,50
-5% busy,8,16,prometheus-cpp,61.859,0
-5% busy,8,17,prometheus-cpp again,65.477,0
-5% busy,8,17,OpenTelemetry,44.526,0
-5% busy,8,17,ours 0.1,49.644,0
-5% busy,8,17,variant: relaxed swap,6.174,50
-5% busy,8,17,ours 0.2,6.696,50
-5% busy,8,17,variant: before,6.796,50
-5% busy,8,17,variant: two at a time + 11,8.603,50
-5% busy,8,17,variant: before + 11,8.490,50
-5% busy,8,17,ours 0.2 + 11 ordinary,8.698,50
-5% busy,8,17,no recording,0.106,0
-5% busy,8,17,variant: search + 11,8.537,50
-5% busy,8,17,prometheus-cpp,63.043,0
-5% busy,8,17,variant: relaxed swap + 11,7.431,50
-5% busy,8,18,no recording,0.106,0
-5% busy,8,18,ours 0.1,50.384,0
-5% busy,8,18,ours 0.2,6.790,50
-5% busy,8,18,variant: relaxed swap + 11,7.513,50
-5% busy,8,18,variant: before + 11,9.025,50
-5% busy,8,18,OpenTelemetry,43.776,0
-5% busy,8,18,ours 0.2 + 11 ordinary,8.825,50
-5% busy,8,18,prometheus-cpp again,61.974,0
-5% busy,8,18,variant: two at a time + 11,9.078,50
-5% busy,8,18,variant: search + 11,8.559,50
-5% busy,8,18,variant: relaxed swap,6.089,50
-5% busy,8,18,variant: before,6.829,50
-5% busy,8,18,prometheus-cpp,62.524,0
-5% busy,8,19,no recording,0.106,0
-5% busy,8,19,ours 0.1,49.349,0
-5% busy,8,19,variant: before + 11,8.439,50
-5% busy,8,19,ours 0.2,6.954,50
-5% busy,8,19,variant: before,6.746,50
-5% busy,8,19,variant: relaxed swap + 11,7.426,50
-5% busy,8,19,prometheus-cpp again,61.129,0
-5% busy,8,19,ours 0.2 + 11 ordinary,9.449,50
-5% busy,8,19,prometheus-cpp,61.778,0
-5% busy,8,19,OpenTelemetry,43.794,0
-5% busy,8,19,variant: search + 11,8.763,50
-5% busy,8,19,variant: relaxed swap,6.191,50
-5% busy,8,19,variant: two at a time + 11,9.122,50
-5% busy,20,0,variant: before,6.935,50
-5% busy,20,0,ours 0.2,6.989,50
-5% busy,20,0,variant: relaxed swap + 11,7.604,50
-5% busy,20,0,ours 0.2 + 11 ordinary,9.383,50
-5% busy,20,0,ours 0.1,49.333,0
-5% busy,20,0,variant: two at a time + 11,8.958,50
-5% busy,20,0,variant: search + 11,8.842,50
-5% busy,20,0,variant: before + 11,8.909,50
-5% busy,20,0,prometheus-cpp again,60.912,0
-5% busy,20,0,variant: relaxed swap,6.210,50
-5% busy,20,0,no recording,0.106,0
-5% busy,20,0,OpenTelemetry,39.252,0
-5% busy,20,0,prometheus-cpp,61.194,0
-5% busy,20,1,OpenTelemetry,39.226,0
-5% busy,20,1,variant: before + 11,8.672,50
-5% busy,20,1,variant: two at a time + 11,8.764,50
-5% busy,20,1,variant: search + 11,8.832,50
-5% busy,20,1,variant: before,6.908,50
-5% busy,20,1,ours 0.2,6.815,50
-5% busy,20,1,variant: relaxed swap + 11,7.396,50
-5% busy,20,1,variant: relaxed swap,6.190,50
-5% busy,20,1,ours 0.1,50.992,0
-5% busy,20,1,prometheus-cpp again,61.362,0
-5% busy,20,1,ours 0.2 + 11 ordinary,9.123,50
-5% busy,20,1,prometheus-cpp,61.763,0
-5% busy,20,1,no recording,0.106,0
-5% busy,20,2,ours 0.2,6.697,50
-5% busy,20,2,prometheus-cpp,60.333,0
-5% busy,20,2,variant: two at a time + 11,8.943,50
-5% busy,20,2,OpenTelemetry,39.852,0
-5% busy,20,2,no recording,0.106,0
-5% busy,20,2,variant: before + 11,8.584,50
-5% busy,20,2,prometheus-cpp again,60.720,0
-5% busy,20,2,ours 0.1,50.405,0
-5% busy,20,2,variant: relaxed swap + 11,7.364,50
-5% busy,20,2,variant: relaxed swap,6.112,50
-5% busy,20,2,variant: before,6.756,50
-5% busy,20,2,variant: search + 11,8.868,50
-5% busy,20,2,ours 0.2 + 11 ordinary,8.813,50
-5% busy,20,3,ours 0.1,50.148,0
-5% busy,20,3,prometheus-cpp,61.582,0
-5% busy,20,3,variant: before + 11,8.553,50
-5% busy,20,3,variant: two at a time + 11,8.791,50
-5% busy,20,3,variant: relaxed swap,6.077,50
-5% busy,20,3,OpenTelemetry,38.677,0
-5% busy,20,3,variant: search + 11,8.343,50
-5% busy,20,3,ours 0.2,6.839,50
-5% busy,20,3,no recording,0.106,0
-5% busy,20,3,ours 0.2 + 11 ordinary,9.024,50
-5% busy,20,3,variant: relaxed swap + 11,7.443,50
-5% busy,20,3,prometheus-cpp again,62.858,0
-5% busy,20,3,variant: before,6.604,50
-5% busy,20,4,OpenTelemetry,37.937,0
-5% busy,20,4,variant: before,6.835,50
-5% busy,20,4,prometheus-cpp,61.178,0
-5% busy,20,4,prometheus-cpp again,65.611,0
-5% busy,20,4,variant: relaxed swap + 11,7.235,50
-5% busy,20,4,ours 0.1,50.445,0
-5% busy,20,4,variant: two at a time + 11,8.703,50
-5% busy,20,4,variant: search + 11,8.564,50
-5% busy,20,4,ours 0.2,6.887,50
-5% busy,20,4,ours 0.2 + 11 ordinary,8.832,50
-5% busy,20,4,variant: relaxed swap,6.059,50
-5% busy,20,4,variant: before + 11,8.747,50
-5% busy,20,4,no recording,0.106,0
-5% busy,20,5,ours 0.2 + 11 ordinary,8.955,50
-5% busy,20,5,variant: search + 11,8.733,50
-5% busy,20,5,variant: relaxed swap,6.213,50
-5% busy,20,5,variant: two at a time + 11,8.549,50
-5% busy,20,5,variant: before,6.664,50
-5% busy,20,5,ours 0.1,50.313,0
-5% busy,20,5,prometheus-cpp again,60.828,0
-5% busy,20,5,prometheus-cpp,65.434,0
-5% busy,20,5,no recording,0.106,0
-5% busy,20,5,ours 0.2,6.651,50
-5% busy,20,5,variant: before + 11,8.584,50
-5% busy,20,5,OpenTelemetry,39.088,0
-5% busy,20,5,variant: relaxed swap + 11,7.309,50
-5% busy,20,6,variant: relaxed swap,6.305,50
-5% busy,20,6,variant: search + 11,8.617,50
-5% busy,20,6,OpenTelemetry,39.011,0
-5% busy,20,6,variant: before + 11,8.963,50
-5% busy,20,6,variant: before,6.808,50
-5% busy,20,6,prometheus-cpp again,60.226,0
-5% busy,20,6,variant: relaxed swap + 11,7.235,50
-5% busy,20,6,ours 0.2,6.778,50
-5% busy,20,6,ours 0.2 + 11 ordinary,8.807,50
-5% busy,20,6,ours 0.1,50.908,0
-5% busy,20,6,no recording,0.106,0
-5% busy,20,6,prometheus-cpp,63.119,0
-5% busy,20,6,variant: two at a time + 11,8.327,50
-5% busy,20,7,variant: before,6.722,50
-5% busy,20,7,variant: relaxed swap + 11,7.352,50
-5% busy,20,7,prometheus-cpp,61.818,0
-5% busy,20,7,variant: relaxed swap,6.143,50
-5% busy,20,7,variant: two at a time + 11,8.361,50
-5% busy,20,7,OpenTelemetry,39.737,0
-5% busy,20,7,prometheus-cpp again,59.331,0
-5% busy,20,7,ours 0.2 + 11 ordinary,9.166,50
-5% busy,20,7,variant: search + 11,8.540,50
-5% busy,20,7,ours 0.1,51.995,0
-5% busy,20,7,ours 0.2,6.713,50
-5% busy,20,7,no recording,0.107,0
-5% busy,20,7,variant: before + 11,8.526,50
-5% busy,20,8,ours 0.2 + 11 ordinary,8.536,50
-5% busy,20,8,ours 0.2,6.710,50
-5% busy,20,8,ours 0.1,50.203,0
-5% busy,20,8,variant: two at a time + 11,8.721,50
-5% busy,20,8,OpenTelemetry,37.662,0
-5% busy,20,8,variant: search + 11,8.754,50
-5% busy,20,8,variant: before,6.821,50
-5% busy,20,8,no recording,0.106,0
-5% busy,20,8,variant: relaxed swap,6.136,50
-5% busy,20,8,prometheus-cpp,61.818,0
-5% busy,20,8,variant: relaxed swap + 11,7.229,50
-5% busy,20,8,prometheus-cpp again,61.474,0
-5% busy,20,8,variant: before + 11,8.429,50
-5% busy,20,9,variant: relaxed swap + 11,7.281,50
-5% busy,20,9,prometheus-cpp again,61.679,0
-5% busy,20,9,variant: before + 11,8.808,50
-5% busy,20,9,ours 0.2,6.676,50
-5% busy,20,9,ours 0.1,49.442,0
-5% busy,20,9,variant: two at a time + 11,8.497,50
-5% busy,20,9,no recording,0.106,0
-5% busy,20,9,variant: relaxed swap,6.112,50
-5% busy,20,9,ours 0.2 + 11 ordinary,8.564,50
-5% busy,20,9,variant: before,6.659,50
-5% busy,20,9,prometheus-cpp,60.439,0
-5% busy,20,9,OpenTelemetry,39.207,0
-5% busy,20,9,variant: search + 11,7.944,50
-5% busy,20,10,ours 0.2,6.662,50
-5% busy,20,10,variant: relaxed swap + 11,7.287,50
-5% busy,20,10,variant: before,6.728,50
-5% busy,20,10,no recording,0.106,0
-5% busy,20,10,OpenTelemetry,38.212,0
-5% busy,20,10,ours 0.2 + 11 ordinary,8.442,50
-5% busy,20,10,ours 0.1,49.507,0
-5% busy,20,10,prometheus-cpp again,60.273,0
-5% busy,20,10,variant: before + 11,8.276,50
-5% busy,20,10,variant: search + 11,8.028,50
-5% busy,20,10,variant: relaxed swap,6.082,50
-5% busy,20,10,prometheus-cpp,62.599,0
-5% busy,20,10,variant: two at a time + 11,8.319,50
-5% busy,20,11,OpenTelemetry,39.722,0
-5% busy,20,11,variant: relaxed swap,6.208,50
-5% busy,20,11,no recording,0.106,0
-5% busy,20,11,variant: search + 11,8.319,50
-5% busy,20,11,prometheus-cpp again,62.460,0
-5% busy,20,11,variant: before + 11,8.388,50
-5% busy,20,11,ours 0.1,52.319,0
-5% busy,20,11,variant: relaxed swap + 11,7.386,50
-5% busy,20,11,variant: two at a time + 11,8.427,50
-5% busy,20,11,ours 0.2 + 11 ordinary,8.755,50
-5% busy,20,11,prometheus-cpp,61.045,0
-5% busy,20,11,ours 0.2,6.734,50
-5% busy,20,11,variant: before,6.905,50
-5% busy,20,12,variant: two at a time + 11,8.360,50
-5% busy,20,12,ours 0.2 + 11 ordinary,8.544,50
-5% busy,20,12,OpenTelemetry,40.047,0
-5% busy,20,12,prometheus-cpp again,62.001,0
-5% busy,20,12,ours 0.2,6.824,50
-5% busy,20,12,variant: relaxed swap + 11,7.301,50
-5% busy,20,12,no recording,0.106,0
-5% busy,20,12,variant: search + 11,8.338,50
-5% busy,20,12,variant: relaxed swap,6.084,50
-5% busy,20,12,variant: before + 11,8.903,50
-5% busy,20,12,ours 0.1,51.330,0
-5% busy,20,12,variant: before,6.745,50
-5% busy,20,12,prometheus-cpp,60.842,0
-5% busy,20,13,OpenTelemetry,39.264,0
-5% busy,20,13,no recording,0.106,0
-5% busy,20,13,variant: before + 11,8.282,50
-5% busy,20,13,variant: search + 11,8.283,50
-5% busy,20,13,ours 0.1,50.869,0
-5% busy,20,13,prometheus-cpp,63.202,0
-5% busy,20,13,ours 0.2 + 11 ordinary,8.938,50
-5% busy,20,13,prometheus-cpp again,60.897,0
-5% busy,20,13,variant: two at a time + 11,8.612,50
-5% busy,20,13,ours 0.2,6.692,50
-5% busy,20,13,variant: relaxed swap + 11,7.405,50
-5% busy,20,13,variant: before,6.831,50
-5% busy,20,13,variant: relaxed swap,6.257,50
-5% busy,20,14,variant: relaxed swap + 11,7.280,50
-5% busy,20,14,ours 0.1,50.433,0
-5% busy,20,14,variant: before + 11,8.811,50
-5% busy,20,14,ours 0.2 + 11 ordinary,8.987,50
-5% busy,20,14,prometheus-cpp again,61.734,0
-5% busy,20,14,variant: before,6.801,50
-5% busy,20,14,no recording,0.106,0
-5% busy,20,14,ours 0.2,6.820,50
-5% busy,20,14,prometheus-cpp,61.652,0
-5% busy,20,14,OpenTelemetry,39.409,0
-5% busy,20,14,variant: search + 11,8.346,50
-5% busy,20,14,variant: two at a time + 11,8.520,50
-5% busy,20,14,variant: relaxed swap,6.195,50
-5% busy,20,15,variant: two at a time + 11,8.438,50
-5% busy,20,15,prometheus-cpp again,61.119,0
-5% busy,20,15,ours 0.2 + 11 ordinary,8.702,50
-5% busy,20,15,variant: relaxed swap + 11,7.256,50
-5% busy,20,15,variant: relaxed swap,6.181,50
-5% busy,20,15,ours 0.1,49.593,0
-5% busy,20,15,ours 0.2,6.834,50
-5% busy,20,15,variant: search + 11,8.824,50
-5% busy,20,15,variant: before,7.028,50
-5% busy,20,15,prometheus-cpp,60.273,0
-5% busy,20,15,variant: before + 11,8.844,50
-5% busy,20,15,OpenTelemetry,38.714,0
-5% busy,20,15,no recording,0.106,0
-5% busy,20,16,OpenTelemetry,38.031,0
-5% busy,20,16,prometheus-cpp again,62.927,0
-5% busy,20,16,variant: relaxed swap,6.264,50
-5% busy,20,16,ours 0.2,6.889,50
-5% busy,20,16,prometheus-cpp,60.106,0
-5% busy,20,16,variant: two at a time + 11,8.673,50
-5% busy,20,16,ours 0.1,49.915,0
-5% busy,20,16,variant: relaxed swap + 11,7.298,50
-5% busy,20,16,variant: search + 11,8.858,50
-5% busy,20,16,variant: before,6.868,50
-5% busy,20,16,variant: before + 11,8.481,50
+5% busy,4,2,ours 0.2 + 11 ordinary,8.933,50
+5% busy,4,2,ours 0.1,50.024,0
+5% busy,4,2,ours 0.2,7.055,50
+5% busy,4,2,OpenTelemetry,45.900,0
+5% busy,4,2,prometheus-cpp,64.047,0
+5% busy,4,2,prometheus-cpp again,67.340,0
+5% busy,4,3,ours 0.2,7.036,50
+5% busy,4,3,no recording,0.104,0
+5% busy,4,3,ours 0.1,48.058,0
+5% busy,4,3,prometheus-cpp,63.940,0
+5% busy,4,3,OpenTelemetry,45.850,0
+5% busy,4,3,prometheus-cpp again,63.034,0
+5% busy,4,3,ours 0.2 + 11 ordinary,9.500,50
+5% busy,4,4,ours 0.1,47.473,0
+5% busy,4,4,prometheus-cpp again,63.261,0
+5% busy,4,4,no recording,0.103,0
+5% busy,4,4,OpenTelemetry,45.627,0
+5% busy,4,4,ours 0.2 + 11 ordinary,8.876,50
+5% busy,4,4,ours 0.2,7.002,50
+5% busy,4,4,prometheus-cpp,62.915,0
+5% busy,4,5,prometheus-cpp,67.029,0
+5% busy,4,5,ours 0.1,47.456,0
+5% busy,4,5,OpenTelemetry,45.900,0
+5% busy,4,5,no recording,0.103,0
+5% busy,4,5,ours 0.2,7.109,50
+5% busy,4,5,prometheus-cpp again,66.603,0
+5% busy,4,5,ours 0.2 + 11 ordinary,9.296,50
+5% busy,4,6,prometheus-cpp,63.903,0
+5% busy,4,6,ours 0.2,6.927,50
+5% busy,4,6,prometheus-cpp again,62.654,0
+5% busy,4,6,ours 0.2 + 11 ordinary,9.130,50
+5% busy,4,6,ours 0.1,48.414,0
+5% busy,4,6,no recording,0.103,0
+5% busy,4,6,OpenTelemetry,47.838,0
+5% busy,4,7,prometheus-cpp again,63.151,0
+5% busy,4,7,prometheus-cpp,66.526,0
+5% busy,4,7,ours 0.1,49.925,0
+5% busy,4,7,OpenTelemetry,46.890,0
+5% busy,4,7,ours 0.2,7.079,50
+5% busy,4,7,ours 0.2 + 11 ordinary,9.554,50
+5% busy,4,7,no recording,0.103,0
+5% busy,4,8,no recording,0.103,0
+5% busy,4,8,prometheus-cpp again,63.851,0
+5% busy,4,8,prometheus-cpp,65.693,0
+5% busy,4,8,ours 0.2,7.037,50
+5% busy,4,8,OpenTelemetry,47.883,0
+5% busy,4,8,ours 0.1,48.326,0
+5% busy,4,8,ours 0.2 + 11 ordinary,9.101,50
+5% busy,4,9,no recording,0.103,0
+5% busy,4,9,prometheus-cpp again,64.241,0
+5% busy,4,9,ours 0.2,6.966,50
+5% busy,4,9,ours 0.1,47.754,0
+5% busy,4,9,ours 0.2 + 11 ordinary,9.446,50
+5% busy,4,9,OpenTelemetry,48.894,0
+5% busy,4,9,prometheus-cpp,61.975,0
+5% busy,4,10,ours 0.1,48.191,0
+5% busy,4,10,ours 0.2 + 11 ordinary,8.982,50
+5% busy,4,10,OpenTelemetry,49.063,0
+5% busy,4,10,no recording,0.103,0
+5% busy,4,10,prometheus-cpp,63.304,0
+5% busy,4,10,prometheus-cpp again,67.094,0
+5% busy,4,10,ours 0.2,7.058,50
+5% busy,4,11,ours 0.2 + 11 ordinary,8.853,50
+5% busy,4,11,ours 0.2,6.939,50
+5% busy,4,11,prometheus-cpp,64.379,0
+5% busy,4,11,no recording,0.103,0
+5% busy,4,11,ours 0.1,48.303,0
+5% busy,4,11,prometheus-cpp again,63.688,0
+5% busy,4,11,OpenTelemetry,47.024,0
+5% busy,4,12,no recording,0.103,0
+5% busy,4,12,ours 0.2,7.077,50
+5% busy,4,12,ours 0.1,47.988,0
+5% busy,4,12,ours 0.2 + 11 ordinary,9.332,50
+5% busy,4,12,OpenTelemetry,47.686,0
+5% busy,4,12,prometheus-cpp,61.957,0
+5% busy,4,12,prometheus-cpp again,66.474,0
+5% busy,4,13,ours 0.1,49.886,0
+5% busy,4,13,ours 0.2,7.047,50
+5% busy,4,13,no recording,0.103,0
+5% busy,4,13,ours 0.2 + 11 ordinary,9.529,50
+5% busy,4,13,OpenTelemetry,47.599,0
+5% busy,4,13,prometheus-cpp again,62.433,0
+5% busy,4,13,prometheus-cpp,66.564,0
+5% busy,4,14,OpenTelemetry,47.233,0
+5% busy,4,14,no recording,0.103,0
+5% busy,4,14,prometheus-cpp again,63.218,0
+5% busy,4,14,ours 0.2 + 11 ordinary,9.639,50
+5% busy,4,14,prometheus-cpp,60.991,0
+5% busy,4,14,ours 0.2,7.018,50
+5% busy,4,14,ours 0.1,47.544,0
+5% busy,4,15,no recording,0.103,0
+5% busy,4,15,prometheus-cpp,64.744,0
+5% busy,4,15,prometheus-cpp again,66.419,0
+5% busy,4,15,ours 0.1,50.675,0
+5% busy,4,15,ours 0.2,7.023,50
+5% busy,4,15,OpenTelemetry,46.409,0
+5% busy,4,15,ours 0.2 + 11 ordinary,9.003,50
+5% busy,4,16,prometheus-cpp,61.195,0
+5% busy,4,16,no recording,0.105,0
+5% busy,4,16,ours 0.1,48.207,0
+5% busy,4,16,ours 0.2,6.854,50
+5% busy,4,16,OpenTelemetry,48.417,0
+5% busy,4,16,ours 0.2 + 11 ordinary,9.521,50
+5% busy,4,16,prometheus-cpp again,61.294,0
+5% busy,4,17,OpenTelemetry,46.592,0
+5% busy,4,17,ours 0.2 + 11 ordinary,9.116,50
+5% busy,4,17,prometheus-cpp again,62.484,0
+5% busy,4,17,ours 0.2,7.040,50
+5% busy,4,17,no recording,0.103,0
+5% busy,4,17,prometheus-cpp,64.104,0
+5% busy,4,17,ours 0.1,48.432,0
+5% busy,4,18,ours 0.1,49.091,0
+5% busy,4,18,ours 0.2 + 11 ordinary,9.460,50
+5% busy,4,18,prometheus-cpp again,60.909,0
+5% busy,4,18,no recording,0.103,0
+5% busy,4,18,ours 0.2,7.081,50
+5% busy,4,18,prometheus-cpp,65.007,0
+5% busy,4,18,OpenTelemetry,46.409,0
+5% busy,4,19,prometheus-cpp again,63.431,0
+5% busy,4,19,OpenTelemetry,47.170,0
+5% busy,4,19,ours 0.1,48.004,0
+5% busy,4,19,prometheus-cpp,63.686,0
+5% busy,4,19,ours 0.2,7.008,50
+5% busy,4,19,ours 0.2 + 11 ordinary,9.886,50
+5% busy,4,19,no recording,0.103,0
+5% busy,8,0,prometheus-cpp again,63.585,0
+5% busy,8,0,ours 0.2,6.949,50
+5% busy,8,0,no recording,0.103,0
+5% busy,8,0,prometheus-cpp,64.046,0
+5% busy,8,0,OpenTelemetry,45.719,0
+5% busy,8,0,ours 0.1,48.560,0
+5% busy,8,0,ours 0.2 + 11 ordinary,9.042,50
+5% busy,8,1,OpenTelemetry,44.595,0
+5% busy,8,1,no recording,0.103,0
+5% busy,8,1,ours 0.2,6.882,50
+5% busy,8,1,ours 0.1,49.144,0
+5% busy,8,1,prometheus-cpp,62.897,0
+5% busy,8,1,prometheus-cpp again,66.231,0
+5% busy,8,1,ours 0.2 + 11 ordinary,9.447,50
+5% busy,8,2,ours 0.2 + 11 ordinary,8.933,50
+5% busy,8,2,ours 0.1,48.612,0
+5% busy,8,2,OpenTelemetry,45.670,0
+5% busy,8,2,ours 0.2,6.751,50
+5% busy,8,2,prometheus-cpp,62.870,0
+5% busy,8,2,prometheus-cpp again,67.192,0
+5% busy,8,2,no recording,0.104,0
+5% busy,8,3,no recording,0.103,0
+5% busy,8,3,OpenTelemetry,44.462,0
+5% busy,8,3,prometheus-cpp again,62.754,0
+5% busy,8,3,ours 0.1,49.044,0
+5% busy,8,3,ours 0.2 + 11 ordinary,8.968,50
+5% busy,8,3,ours 0.2,6.810,50
+5% busy,8,3,prometheus-cpp,62.127,0
+5% busy,8,4,ours 0.2 + 11 ordinary,9.211,50
+5% busy,8,4,OpenTelemetry,44.306,0
+5% busy,8,4,prometheus-cpp again,63.393,0
+5% busy,8,4,prometheus-cpp,66.166,0
+5% busy,8,4,ours 0.1,49.187,0
+5% busy,8,4,ours 0.2,6.702,50
+5% busy,8,4,no recording,0.103,0
+5% busy,8,5,prometheus-cpp,63.806,0
+5% busy,8,5,no recording,0.103,0
+5% busy,8,5,ours 0.2,7.040,50
+5% busy,8,5,OpenTelemetry,46.223,0
+5% busy,8,5,ours 0.2 + 11 ordinary,8.920,50
+5% busy,8,5,prometheus-cpp again,60.937,0
+5% busy,8,5,ours 0.1,48.483,0
+5% busy,8,6,ours 0.2,6.810,50
+5% busy,8,6,prometheus-cpp,63.447,0
+5% busy,8,6,ours 0.1,50.171,0
+5% busy,8,6,ours 0.2 + 11 ordinary,8.996,50
+5% busy,8,6,prometheus-cpp again,60.707,0
+5% busy,8,6,OpenTelemetry,45.742,0
+5% busy,8,6,no recording,0.103,0
+5% busy,8,7,no recording,0.104,0
+5% busy,8,7,ours 0.2 + 11 ordinary,9.298,50
+5% busy,8,7,ours 0.2,6.823,50
+5% busy,8,7,prometheus-cpp,63.615,0
+5% busy,8,7,ours 0.1,48.682,0
+5% busy,8,7,OpenTelemetry,44.696,0
+5% busy,8,7,prometheus-cpp again,61.749,0
+5% busy,8,8,OpenTelemetry,46.806,0
+5% busy,8,8,no recording,0.103,0
+5% busy,8,8,prometheus-cpp again,63.823,0
+5% busy,8,8,prometheus-cpp,66.879,0
+5% busy,8,8,ours 0.2,6.809,50
+5% busy,8,8,ours 0.2 + 11 ordinary,9.167,50
+5% busy,8,8,ours 0.1,48.630,0
+5% busy,8,9,prometheus-cpp,62.855,0
+5% busy,8,9,ours 0.2 + 11 ordinary,8.965,50
+5% busy,8,9,ours 0.1,51.183,0
+5% busy,8,9,ours 0.2,6.941,50
+5% busy,8,9,no recording,0.103,0
+5% busy,8,9,OpenTelemetry,45.190,0
+5% busy,8,9,prometheus-cpp again,63.121,0
+5% busy,8,10,no recording,0.104,0
+5% busy,8,10,ours 0.2,6.949,50
+5% busy,8,10,prometheus-cpp,63.116,0
+5% busy,8,10,ours 0.1,49.606,0
+5% busy,8,10,ours 0.2 + 11 ordinary,8.523,50
+5% busy,8,10,prometheus-cpp again,62.452,0
+5% busy,8,10,OpenTelemetry,44.426,0
+5% busy,8,11,ours 0.2,7.029,50
+5% busy,8,11,prometheus-cpp,63.554,0
+5% busy,8,11,ours 0.2 + 11 ordinary,8.801,50
+5% busy,8,11,prometheus-cpp again,62.028,0
+5% busy,8,11,ours 0.1,48.601,0
+5% busy,8,11,OpenTelemetry,44.924,0
+5% busy,8,11,no recording,0.103,0
+5% busy,8,12,ours 0.1,50.825,0
+5% busy,8,12,prometheus-cpp again,63.380,0
+5% busy,8,12,ours 0.2,6.824,50
+5% busy,8,12,no recording,0.104,0
+5% busy,8,12,ours 0.2 + 11 ordinary,9.107,50
+5% busy,8,12,OpenTelemetry,46.236,0
+5% busy,8,12,prometheus-cpp,62.029,0
+5% busy,8,13,OpenTelemetry,45.307,0
+5% busy,8,13,prometheus-cpp,60.855,0
+5% busy,8,13,no recording,0.103,0
+5% busy,8,13,ours 0.2 + 11 ordinary,9.219,50
+5% busy,8,13,prometheus-cpp again,60.067,0
+5% busy,8,13,ours 0.2,6.799,50
+5% busy,8,13,ours 0.1,48.328,0
+5% busy,8,14,ours 0.1,52.740,0
+5% busy,8,14,no recording,0.103,0
+5% busy,8,14,OpenTelemetry,44.479,0
+5% busy,8,14,ours 0.2,6.843,50
+5% busy,8,14,prometheus-cpp,62.126,0
+5% busy,8,14,ours 0.2 + 11 ordinary,9.187,50
+5% busy,8,14,prometheus-cpp again,60.359,0
+5% busy,8,15,prometheus-cpp,65.912,0
+5% busy,8,15,prometheus-cpp again,66.215,0
+5% busy,8,15,ours 0.2,6.830,50
+5% busy,8,15,OpenTelemetry,46.012,0
+5% busy,8,15,ours 0.2 + 11 ordinary,8.967,50
+5% busy,8,15,no recording,0.103,0
+5% busy,8,15,ours 0.1,49.084,0
+5% busy,8,16,prometheus-cpp again,63.329,0
+5% busy,8,16,no recording,0.103,0
+5% busy,8,16,ours 0.2 + 11 ordinary,9.041,50
+5% busy,8,16,ours 0.2,6.935,50
+5% busy,8,16,prometheus-cpp,62.753,0
+5% busy,8,16,OpenTelemetry,45.990,0
+5% busy,8,16,ours 0.1,49.187,0
+5% busy,8,17,ours 0.2,6.775,50
+5% busy,8,17,no recording,0.103,0
+5% busy,8,17,OpenTelemetry,43.700,0
+5% busy,8,17,ours 0.2 + 11 ordinary,8.939,50
+5% busy,8,17,prometheus-cpp,62.183,0
+5% busy,8,17,ours 0.1,48.552,0
+5% busy,8,17,prometheus-cpp again,62.823,0
+5% busy,8,18,ours 0.1,52.033,0
+5% busy,8,18,ours 0.2,6.800,50
+5% busy,8,18,OpenTelemetry,45.261,0
+5% busy,8,18,no recording,0.103,0
+5% busy,8,18,prometheus-cpp,63.806,0
+5% busy,8,18,ours 0.2 + 11 ordinary,9.195,50
+5% busy,8,18,prometheus-cpp again,60.762,0
+5% busy,8,19,no recording,0.111,0
+5% busy,8,19,OpenTelemetry,45.355,0
+5% busy,8,19,ours 0.2,6.791,50
+5% busy,8,19,ours 0.1,52.150,0
+5% busy,8,19,prometheus-cpp,62.661,0
+5% busy,8,19,ours 0.2 + 11 ordinary,9.161,50
+5% busy,8,19,prometheus-cpp again,62.088,0
+5% busy,20,0,ours 0.2,6.949,50
+5% busy,20,0,prometheus-cpp,62.099,0
+5% busy,20,0,prometheus-cpp again,65.590,0
+5% busy,20,0,OpenTelemetry,39.997,0
+5% busy,20,0,ours 0.2 + 11 ordinary,8.862,50
+5% busy,20,0,ours 0.1,49.761,0
+5% busy,20,0,no recording,0.103,0
+5% busy,20,1,ours 0.2 + 11 ordinary,8.836,50
+5% busy,20,1,ours 0.2,6.806,50
+5% busy,20,1,ours 0.1,50.432,0
+5% busy,20,1,OpenTelemetry,39.212,0
+5% busy,20,1,no recording,0.104,0
+5% busy,20,1,prometheus-cpp,63.426,0
+5% busy,20,1,prometheus-cpp again,66.807,0
+5% busy,20,2,ours 0.2 + 11 ordinary,8.589,50
+5% busy,20,2,prometheus-cpp again,62.501,0
+5% busy,20,2,prometheus-cpp,66.441,0
+5% busy,20,2,no recording,0.105,0
+5% busy,20,2,ours 0.1,51.690,0
+5% busy,20,2,OpenTelemetry,39.617,0
+5% busy,20,2,ours 0.2,6.740,50
+5% busy,20,3,OpenTelemetry,39.825,0
+5% busy,20,3,ours 0.2 + 11 ordinary,8.260,50
+5% busy,20,3,prometheus-cpp,59.877,0
+5% busy,20,3,ours 0.2,6.855,50
+5% busy,20,3,prometheus-cpp again,63.603,0
+5% busy,20,3,no recording,0.103,0
+5% busy,20,3,ours 0.1,51.346,0
+5% busy,20,4,OpenTelemetry,38.577,0
+5% busy,20,4,ours 0.2 + 11 ordinary,8.361,50
+5% busy,20,4,ours 0.1,52.995,0
+5% busy,20,4,no recording,0.103,0
+5% busy,20,4,prometheus-cpp,63.851,0
+5% busy,20,4,prometheus-cpp again,66.119,0
+5% busy,20,4,ours 0.2,6.727,50
+5% busy,20,5,no recording,0.103,0
+5% busy,20,5,prometheus-cpp,64.166,0
+5% busy,20,5,ours 0.2 + 11 ordinary,8.423,50
+5% busy,20,5,ours 0.2,6.749,50
+5% busy,20,5,prometheus-cpp again,62.748,0
+5% busy,20,5,ours 0.1,50.388,0
+5% busy,20,5,OpenTelemetry,38.117,0
+5% busy,20,6,prometheus-cpp again,63.099,0
+5% busy,20,6,prometheus-cpp,65.205,0
+5% busy,20,6,OpenTelemetry,39.146,0
+5% busy,20,6,ours 0.2 + 11 ordinary,8.634,50
+5% busy,20,6,ours 0.2,6.884,50
+5% busy,20,6,ours 0.1,51.195,0
+5% busy,20,6,no recording,0.104,0
+5% busy,20,7,no recording,0.104,0
+5% busy,20,7,prometheus-cpp,63.980,0
+5% busy,20,7,prometheus-cpp again,66.925,0
+5% busy,20,7,OpenTelemetry,39.494,0
+5% busy,20,7,ours 0.2 + 11 ordinary,8.432,50
+5% busy,20,7,ours 0.1,52.169,0
+5% busy,20,7,ours 0.2,6.706,50
+5% busy,20,8,ours 0.1,50.950,0
+5% busy,20,8,OpenTelemetry,39.363,0
+5% busy,20,8,ours 0.2 + 11 ordinary,8.522,50
+5% busy,20,8,prometheus-cpp again,60.133,0
+5% busy,20,8,ours 0.2,6.770,50
+5% busy,20,8,prometheus-cpp,63.056,0
+5% busy,20,8,no recording,0.103,0
+5% busy,20,9,ours 0.2,6.687,50
+5% busy,20,9,OpenTelemetry,39.173,0
+5% busy,20,9,no recording,0.104,0
+5% busy,20,9,ours 0.1,52.222,0
+5% busy,20,9,ours 0.2 + 11 ordinary,8.592,50
+5% busy,20,9,prometheus-cpp again,63.203,0
+5% busy,20,9,prometheus-cpp,66.297,0
+5% busy,20,10,prometheus-cpp,66.216,0
+5% busy,20,10,OpenTelemetry,38.652,0
+5% busy,20,10,no recording,0.104,0
+5% busy,20,10,ours 0.2,6.752,50
+5% busy,20,10,ours 0.2 + 11 ordinary,8.692,50
+5% busy,20,10,ours 0.1,53.184,0
+5% busy,20,10,prometheus-cpp again,62.667,0
+5% busy,20,11,no recording,0.103,0
+5% busy,20,11,OpenTelemetry,39.999,0
+5% busy,20,11,prometheus-cpp again,62.474,0
+5% busy,20,11,ours 0.2,6.667,50
+5% busy,20,11,prometheus-cpp,63.143,0
+5% busy,20,11,ours 0.1,52.778,0
+5% busy,20,11,ours 0.2 + 11 ordinary,8.519,50
+5% busy,20,12,OpenTelemetry,40.933,0
+5% busy,20,12,prometheus-cpp again,62.199,0
+5% busy,20,12,ours 0.2,6.706,50
+5% busy,20,12,no recording,0.103,0
+5% busy,20,12,prometheus-cpp,63.674,0
+5% busy,20,12,ours 0.2 + 11 ordinary,8.890,50
+5% busy,20,12,ours 0.1,51.356,0
+5% busy,20,13,ours 0.2,6.760,50
+5% busy,20,13,prometheus-cpp,62.999,0
+5% busy,20,13,no recording,0.104,0
+5% busy,20,13,prometheus-cpp again,63.703,0
+5% busy,20,13,ours 0.2 + 11 ordinary,9.277,50
+5% busy,20,13,ours 0.1,51.618,0
+5% busy,20,13,OpenTelemetry,40.939,0
+5% busy,20,14,ours 0.1,51.198,0
+5% busy,20,14,ours 0.2,6.705,50
+5% busy,20,14,OpenTelemetry,40.223,0
+5% busy,20,14,prometheus-cpp,63.394,0
+5% busy,20,14,ours 0.2 + 11 ordinary,8.681,50
+5% busy,20,14,no recording,0.104,0
+5% busy,20,14,prometheus-cpp again,62.515,0
+5% busy,20,15,ours 0.1,53.419,0
+5% busy,20,15,ours 0.2 + 11 ordinary,8.636,50
+5% busy,20,15,prometheus-cpp,62.141,0
+5% busy,20,15,no recording,0.104,0
+5% busy,20,15,OpenTelemetry,38.838,0
+5% busy,20,15,prometheus-cpp again,62.884,0
+5% busy,20,15,ours 0.2,6.656,50
+5% busy,20,16,ours 0.2,6.830,50
+5% busy,20,16,prometheus-cpp again,65.145,0
 5% busy,20,16,no recording,0.106,0
-5% busy,20,16,ours 0.2 + 11 ordinary,8.411,50
-5% busy,20,17,ours 0.2,6.949,50
-5% busy,20,17,variant: relaxed swap,6.122,50
-5% busy,20,17,variant: relaxed swap + 11,7.298,50
-5% busy,20,17,prometheus-cpp again,63.490,0
-5% busy,20,17,ours 0.1,49.306,0
-5% busy,20,17,no recording,0.107,0
-5% busy,20,17,variant: search + 11,8.349,50
-5% busy,20,17,variant: two at a time + 11,8.512,50
-5% busy,20,17,variant: before + 11,8.727,50
-5% busy,20,17,variant: before,6.698,50
-5% busy,20,17,prometheus-cpp,60.638,0
-5% busy,20,17,ours 0.2 + 11 ordinary,8.760,50
-5% busy,20,17,OpenTelemetry,38.578,0
-5% busy,20,18,ours 0.2 + 11 ordinary,8.776,50
-5% busy,20,18,variant: search + 11,8.364,50
-5% busy,20,18,variant: before + 11,8.322,50
-5% busy,20,18,prometheus-cpp again,62.084,0
-5% busy,20,18,variant: before,6.674,50
-5% busy,20,18,prometheus-cpp,61.874,0
-5% busy,20,18,variant: relaxed swap,6.079,50
-5% busy,20,18,ours 0.1,50.670,0
-5% busy,20,18,variant: two at a time + 11,8.591,50
-5% busy,20,18,variant: relaxed swap + 11,7.463,50
-5% busy,20,18,no recording,0.106,0
-5% busy,20,18,ours 0.2,6.686,50
-5% busy,20,18,OpenTelemetry,38.762,0
-5% busy,20,19,prometheus-cpp again,60.214,0
-5% busy,20,19,ours 0.1,52.353,0
-5% busy,20,19,ours 0.2 + 11 ordinary,8.581,50
-5% busy,20,19,variant: relaxed swap + 11,7.318,50
-5% busy,20,19,variant: search + 11,8.274,50
-5% busy,20,19,prometheus-cpp,61.244,0
-5% busy,20,19,variant: relaxed swap,6.085,50
-5% busy,20,19,variant: two at a time + 11,8.287,50
-5% busy,20,19,OpenTelemetry,40.161,0
-5% busy,20,19,variant: before + 11,8.619,50
-5% busy,20,19,variant: before,6.630,50
-5% busy,20,19,no recording,0.106,0
-5% busy,20,19,ours 0.2,6.784,50
-even,8,0,variant: two at a time + 11,21.999,0
-even,8,0,variant: relaxed swap,17.354,0
-even,8,0,variant: before + 11,21.618,0
-even,8,0,ours 0.1,46.095,0
-even,8,0,ours 0.2 + 11 ordinary,21.828,0
-even,8,0,no recording,0.106,0
-even,8,0,prometheus-cpp,52.477,0
-even,8,0,prometheus-cpp again,52.650,0
-even,8,0,variant: relaxed swap + 11,19.612,0
-even,8,0,OpenTelemetry,30.456,0
-even,8,0,ours 0.2,20.279,0
-even,8,0,variant: search + 11,21.627,0
-even,8,0,variant: before,20.379,0
-even,8,1,ours 0.2,19.845,0
-even,8,1,ours 0.2 + 11 ordinary,21.552,0
-even,8,1,variant: relaxed swap,16.927,0
-even,8,1,ours 0.1,45.449,0
-even,8,1,prometheus-cpp,51.720,0
-even,8,1,variant: before + 11,21.950,0
-even,8,1,prometheus-cpp again,52.189,0
-even,8,1,no recording,0.106,0
-even,8,1,variant: search + 11,21.432,0
-even,8,1,variant: relaxed swap + 11,19.656,0
-even,8,1,variant: two at a time + 11,22.078,0
-even,8,1,variant: before,20.110,0
-even,8,1,OpenTelemetry,32.169,0
-even,8,2,variant: search + 11,21.823,0
-even,8,2,ours 0.2,20.048,0
-even,8,2,variant: relaxed swap + 11,20.615,0
-even,8,2,variant: before + 11,21.769,0
-even,8,2,prometheus-cpp,51.905,0
-even,8,2,variant: before,20.036,0
-even,8,2,ours 0.2 + 11 ordinary,22.011,0
-even,8,2,ours 0.1,44.711,0
-even,8,2,variant: relaxed swap,17.004,0
-even,8,2,no recording,0.106,0
-even,8,2,prometheus-cpp again,52.560,0
-even,8,2,OpenTelemetry,31.639,0
-even,8,2,variant: two at a time + 11,21.628,0
-even,8,3,prometheus-cpp,52.812,0
-even,8,3,ours 0.1,46.160,0
-even,8,3,ours 0.2 + 11 ordinary,21.971,0
-even,8,3,OpenTelemetry,31.089,0
-even,8,3,variant: two at a time + 11,22.005,0
-even,8,3,variant: before,20.096,0
-even,8,3,variant: search + 11,21.924,0
-even,8,3,variant: relaxed swap + 11,19.846,0
-even,8,3,variant: relaxed swap,17.447,0
-even,8,3,no recording,0.106,0
-even,8,3,ours 0.2,19.791,0
-even,8,3,prometheus-cpp again,53.212,0
-even,8,3,variant: before + 11,21.794,0
-even,8,4,prometheus-cpp,54.599,0
-even,8,4,variant: two at a time + 11,22.201,0
-even,8,4,ours 0.2,19.750,0
-even,8,4,OpenTelemetry,31.493,0
-even,8,4,no recording,0.106,0
-even,8,4,variant: search + 11,22.901,0
-even,8,4,variant: before,19.668,0
-even,8,4,variant: relaxed swap + 11,20.026,0
-even,8,4,variant: relaxed swap,17.317,0
-even,8,4,ours 0.2 + 11 ordinary,21.775,0
-even,8,4,ours 0.1,46.360,0
-even,8,4,prometheus-cpp again,51.754,0
-even,8,4,variant: before + 11,22.095,0
-even,8,5,OpenTelemetry,30.432,0
-even,8,5,variant: relaxed swap + 11,20.132,0
-even,8,5,variant: before + 11,21.613,0
-even,8,5,no recording,0.106,0
-even,8,5,ours 0.2 + 11 ordinary,21.844,0
-even,8,5,ours 0.1,45.837,0
-even,8,5,variant: before,20.113,0
-even,8,5,variant: two at a time + 11,21.591,0
-even,8,5,variant: search + 11,21.548,0
-even,8,5,prometheus-cpp again,53.369,0
-even,8,5,prometheus-cpp,53.639,0
-even,8,5,ours 0.2,19.954,0
-even,8,5,variant: relaxed swap,16.988,0
-even,8,6,ours 0.1,46.009,0
-even,8,6,prometheus-cpp,51.821,0
-even,8,6,variant: before,20.215,0
-even,8,6,ours 0.2,19.927,0
-even,8,6,no recording,0.107,0
-even,8,6,OpenTelemetry,31.164,0
-even,8,6,prometheus-cpp again,52.923,0
-even,8,6,variant: relaxed swap,16.896,0
-even,8,6,variant: two at a time + 11,21.894,0
-even,8,6,ours 0.2 + 11 ordinary,21.943,0
-even,8,6,variant: relaxed swap + 11,19.646,0
-even,8,6,variant: before + 11,21.702,0
-even,8,6,variant: search + 11,21.744,0
-even,8,7,ours 0.2 + 11 ordinary,21.678,0
-even,8,7,variant: before + 11,21.577,0
-even,8,7,no recording,0.106,0
-even,8,7,variant: two at a time + 11,21.952,0
-even,8,7,prometheus-cpp,52.007,0
-even,8,7,ours 0.2,19.836,0
-even,8,7,variant: relaxed swap,17.000,0
-even,8,7,ours 0.1,44.902,0
-even,8,7,variant: before,20.179,0
-even,8,7,variant: relaxed swap + 11,19.986,0
-even,8,7,prometheus-cpp again,53.111,0
-even,8,7,OpenTelemetry,31.827,0
-even,8,7,variant: search + 11,21.652,0
-even,8,8,ours 0.1,46.482,0
-even,8,8,prometheus-cpp,52.691,0
-even,8,8,variant: two at a time + 11,22.154,0
-even,8,8,OpenTelemetry,30.416,0
-even,8,8,variant: relaxed swap,18.819,0
-even,8,8,variant: search + 11,21.812,0
-even,8,8,prometheus-cpp again,53.351,0
-even,8,8,no recording,0.110,0
-even,8,8,variant: relaxed swap + 11,19.537,0
-even,8,8,variant: before + 11,21.638,0
-even,8,8,ours 0.2 + 11 ordinary,22.207,0
-even,8,8,ours 0.2,19.824,0
-even,8,8,variant: before,20.067,0
-even,8,9,variant: relaxed swap + 11,19.834,0
-even,8,9,variant: search + 11,21.882,0
-even,8,9,OpenTelemetry,30.221,0
-even,8,9,variant: two at a time + 11,22.329,0
-even,8,9,ours 0.2,19.835,0
-even,8,9,variant: relaxed swap,17.038,0
-even,8,9,variant: before + 11,21.919,0
-even,8,9,variant: before,20.309,0
-even,8,9,no recording,0.106,0
-even,8,9,ours 0.2 + 11 ordinary,22.004,0
-even,8,9,ours 0.1,45.799,0
-even,8,9,prometheus-cpp,52.079,0
-even,8,9,prometheus-cpp again,52.860,0
-even,8,10,variant: before,20.315,0
-even,8,10,ours 0.2 + 11 ordinary,21.969,0
-even,8,10,variant: two at a time + 11,21.600,0
-even,8,10,variant: search + 11,22.199,0
-even,8,10,prometheus-cpp,52.870,0
-even,8,10,ours 0.2,20.037,0
-even,8,10,variant: relaxed swap + 11,19.766,0
-even,8,10,no recording,0.105,0
-even,8,10,OpenTelemetry,31.403,0
-even,8,10,ours 0.1,45.183,0
-even,8,10,prometheus-cpp again,51.944,0
-even,8,10,variant: before + 11,22.833,0
-even,8,10,variant: relaxed swap,16.957,0
-even,8,11,variant: relaxed swap,17.055,0
-even,8,11,variant: before,19.926,0
-even,8,11,no recording,0.106,0
-even,8,11,prometheus-cpp,52.517,0
-even,8,11,ours 0.2,19.706,0
-even,8,11,variant: relaxed swap + 11,19.882,0
-even,8,11,variant: search + 11,21.815,0
-even,8,11,ours 0.1,48.163,0
-even,8,11,variant: before + 11,21.639,0
-even,8,11,variant: two at a time + 11,22.109,0
-even,8,11,ours 0.2 + 11 ordinary,22.156,0
-even,8,11,prometheus-cpp again,54.053,0
-even,8,11,OpenTelemetry,31.524,0
-even,8,12,prometheus-cpp,53.693,0
-even,8,12,variant: before + 11,21.664,0
-even,8,12,OpenTelemetry,31.328,0
-even,8,12,ours 0.2,20.047,0
-even,8,12,variant: relaxed swap + 11,20.014,0
-even,8,12,ours 0.1,45.898,0
-even,8,12,variant: two at a time + 11,21.563,0
-even,8,12,variant: search + 11,22.674,0
-even,8,12,variant: before,20.071,0
-even,8,12,no recording,0.105,0
-even,8,12,prometheus-cpp again,51.193,0
-even,8,12,ours 0.2 + 11 ordinary,21.507,0
-even,8,12,variant: relaxed swap,17.196,0
-even,8,13,prometheus-cpp,51.260,0
-even,8,13,variant: before,20.234,0
-even,8,13,ours 0.2 + 11 ordinary,21.539,0
-even,8,13,OpenTelemetry,30.290,0
-even,8,13,ours 0.1,46.542,0
-even,8,13,ours 0.2,19.957,0
-even,8,13,variant: relaxed swap,17.302,0
-even,8,13,variant: before + 11,21.442,0
-even,8,13,variant: two at a time + 11,21.917,0
-even,8,13,no recording,0.105,0
-even,8,13,variant: search + 11,21.405,0
-even,8,13,variant: relaxed swap + 11,19.793,0
-even,8,13,prometheus-cpp again,53.503,0
-even,8,14,variant: relaxed swap,17.228,0
-even,8,14,ours 0.2 + 11 ordinary,22.169,0
-even,8,14,variant: search + 11,21.693,0
-even,8,14,ours 0.2,20.420,0
-even,8,14,OpenTelemetry,32.703,0
-even,8,14,variant: relaxed swap + 11,20.353,0
-even,8,14,variant: before,19.758,0
-even,8,14,variant: two at a time + 11,21.767,0
-even,8,14,ours 0.1,46.534,0
-even,8,14,prometheus-cpp,51.655,0
-even,8,14,variant: before + 11,21.930,0
-even,8,14,no recording,0.106,0
-even,8,14,prometheus-cpp again,51.498,0
-even,8,15,variant: relaxed swap,17.035,0
-even,8,15,ours 0.2 + 11 ordinary,21.716,0
-even,8,15,variant: before + 11,21.878,0
-even,8,15,OpenTelemetry,31.377,0
-even,8,15,variant: two at a time + 11,22.099,0
-even,8,15,prometheus-cpp,54.106,0
-even,8,15,ours 0.1,45.500,0
-even,8,15,no recording,0.107,0
-even,8,15,ours 0.2,19.763,0
-even,8,15,variant: before,20.081,0
-even,8,15,prometheus-cpp again,51.495,0
-even,8,15,variant: search + 11,21.778,0
-even,8,15,variant: relaxed swap + 11,19.725,0
-even,8,16,ours 0.2 + 11 ordinary,21.629,0
-even,8,16,variant: relaxed swap,17.417,0
-even,8,16,no recording,0.105,0
-even,8,16,variant: relaxed swap + 11,19.787,0
-even,8,16,OpenTelemetry,30.877,0
-even,8,16,variant: before + 11,21.778,0
-even,8,16,variant: before,20.181,0
-even,8,16,ours 0.1,45.389,0
-even,8,16,prometheus-cpp,52.669,0
-even,8,16,variant: two at a time + 11,22.288,0
-even,8,16,prometheus-cpp again,53.589,0
-even,8,16,ours 0.2,19.819,0
-even,8,16,variant: search + 11,21.696,0
-even,8,17,ours 0.1,45.832,0
-even,8,17,variant: relaxed swap,17.170,0
-even,8,17,ours 0.2,19.903,0
-even,8,17,no recording,0.106,0
-even,8,17,prometheus-cpp,51.607,0
-even,8,17,prometheus-cpp again,52.447,0
-even,8,17,variant: before + 11,22.053,0
-even,8,17,variant: before,19.857,0
-even,8,17,ours 0.2 + 11 ordinary,21.602,0
-even,8,17,variant: relaxed swap + 11,19.670,0
-even,8,17,variant: search + 11,21.617,0
-even,8,17,variant: two at a time + 11,22.038,0
-even,8,17,OpenTelemetry,30.428,0
-even,8,18,prometheus-cpp again,52.217,0
-even,8,18,variant: before,19.950,0
-even,8,18,ours 0.1,46.160,0
-even,8,18,ours 0.2 + 11 ordinary,22.012,0
-even,8,18,OpenTelemetry,30.395,0
-even,8,18,variant: two at a time + 11,21.976,0
-even,8,18,no recording,0.106,0
-even,8,18,variant: search + 11,21.792,0
-even,8,18,variant: relaxed swap + 11,20.481,0
-even,8,18,variant: relaxed swap,17.381,0
-even,8,18,variant: before + 11,21.852,0
-even,8,18,prometheus-cpp,53.734,0
-even,8,18,ours 0.2,19.885,0
-even,8,19,variant: relaxed swap,17.063,0
-even,8,19,no recording,0.106,0
-even,8,19,variant: search + 11,21.665,0
-even,8,19,variant: before + 11,21.469,0
-even,8,19,ours 0.2 + 11 ordinary,21.792,0
-even,8,19,variant: before,20.229,0
-even,8,19,ours 0.1,46.652,0
-even,8,19,variant: relaxed swap + 11,20.665,0
-even,8,19,OpenTelemetry,31.120,0
-even,8,19,ours 0.2,20.542,0
-even,8,19,prometheus-cpp,53.602,0
-even,8,19,variant: two at a time + 11,22.342,0
-even,8,19,prometheus-cpp again,53.383,0
-even,20,0,ours 0.2,20.152,0
-even,20,0,OpenTelemetry,30.709,0
-even,20,0,ours 0.1,47.737,0
-even,20,0,variant: relaxed swap,17.339,0
-even,20,0,prometheus-cpp again,51.634,0
-even,20,0,no recording,0.106,0
-even,20,0,ours 0.2 + 11 ordinary,22.243,0
-even,20,0,variant: before,19.938,0
-even,20,0,variant: relaxed swap + 11,20.717,0
-even,20,0,variant: before + 11,21.887,0
-even,20,0,variant: search + 11,22.001,0
-even,20,0,variant: two at a time + 11,22.382,0
-even,20,0,prometheus-cpp,53.433,0
-even,20,1,ours 0.2,20.070,0
-even,20,1,variant: relaxed swap,16.890,0
-even,20,1,OpenTelemetry,31.047,0
-even,20,1,variant: before,20.398,0
-even,20,1,prometheus-cpp,52.847,0
-even,20,1,variant: relaxed swap + 11,20.356,0
-even,20,1,variant: before + 11,21.993,0
-even,20,1,variant: two at a time + 11,22.152,0
-even,20,1,variant: search + 11,22.130,0
-even,20,1,ours 0.2 + 11 ordinary,22.312,0
-even,20,1,prometheus-cpp again,54.117,0
-even,20,1,ours 0.1,48.202,0
-even,20,1,no recording,0.106,0
-even,20,2,variant: search + 11,22.414,0
-even,20,2,prometheus-cpp again,52.669,0
-even,20,2,ours 0.2,20.115,0
-even,20,2,variant: before + 11,21.509,0
-even,20,2,variant: two at a time + 11,22.262,0
-even,20,2,no recording,0.107,0
-even,20,2,ours 0.2 + 11 ordinary,21.760,0
-even,20,2,variant: relaxed swap,17.155,0
-even,20,2,ours 0.1,48.390,0
-even,20,2,prometheus-cpp,52.358,0
-even,20,2,variant: relaxed swap + 11,20.730,0
-even,20,2,variant: before,20.357,0
-even,20,2,OpenTelemetry,29.533,0
-even,20,3,ours 0.2 + 11 ordinary,21.946,0
-even,20,3,variant: search + 11,22.058,0
-even,20,3,variant: before,20.456,0
-even,20,3,prometheus-cpp again,53.025,0
-even,20,3,ours 0.2,20.037,0
-even,20,3,variant: before + 11,22.103,0
-even,20,3,variant: relaxed swap,16.930,0
-even,20,3,variant: two at a time + 11,22.009,0
-even,20,3,OpenTelemetry,29.291,0
-even,20,3,variant: relaxed swap + 11,20.408,0
-even,20,3,ours 0.1,47.458,0
-even,20,3,no recording,0.107,0
-even,20,3,prometheus-cpp,51.991,0
-even,20,4,ours 0.1,49.351,0
-even,20,4,variant: relaxed swap,17.075,0
-even,20,4,OpenTelemetry,29.985,0
-even,20,4,variant: two at a time + 11,22.140,0
-even,20,4,ours 0.2,20.189,0
-even,20,4,variant: before + 11,22.490,0
-even,20,4,no recording,0.108,0
-even,20,4,variant: before,19.739,0
-even,20,4,prometheus-cpp,52.327,0
-even,20,4,variant: search + 11,22.307,0
-even,20,4,variant: relaxed swap + 11,20.637,0
-even,20,4,prometheus-cpp again,53.279,0
-even,20,4,ours 0.2 + 11 ordinary,22.160,0
-even,20,5,ours 0.2,20.225,0
-even,20,5,variant: two at a time + 11,22.333,0
-even,20,5,variant: before + 11,22.161,0
-even,20,5,prometheus-cpp again,53.661,0
-even,20,5,no recording,0.106,0
-even,20,5,variant: search + 11,22.341,0
-even,20,5,variant: relaxed swap,17.075,0
-even,20,5,variant: before,20.082,0
-even,20,5,variant: relaxed swap + 11,20.510,0
-even,20,5,ours 0.2 + 11 ordinary,22.364,0
-even,20,5,ours 0.1,50.124,0
-even,20,5,prometheus-cpp,52.436,0
-even,20,5,OpenTelemetry,30.687,0
-even,20,6,variant: before + 11,22.293,0
-even,20,6,ours 0.2,19.860,0
-even,20,6,variant: before,20.553,0
-even,20,6,variant: search + 11,21.966,0
-even,20,6,prometheus-cpp,52.833,0
-even,20,6,ours 0.2 + 11 ordinary,22.559,0
-even,20,6,variant: relaxed swap + 11,20.238,0
-even,20,6,no recording,0.106,0
-even,20,6,ours 0.1,47.424,0
-even,20,6,variant: two at a time + 11,22.043,0
-even,20,6,variant: relaxed swap,17.280,0
-even,20,6,OpenTelemetry,29.571,0
-even,20,6,prometheus-cpp again,52.411,0
-even,20,7,prometheus-cpp,54.097,0
-even,20,7,variant: relaxed swap,17.194,0
-even,20,7,variant: before + 11,22.064,0
-even,20,7,ours 0.2,19.917,0
-even,20,7,OpenTelemetry,29.667,0
-even,20,7,variant: before,20.408,0
-even,20,7,ours 0.1,47.484,0
-even,20,7,variant: search + 11,22.288,0
-even,20,7,prometheus-cpp again,52.960,0
-even,20,7,variant: two at a time + 11,22.331,0
-even,20,7,ours 0.2 + 11 ordinary,22.137,0
-even,20,7,no recording,0.106,0
-even,20,7,variant: relaxed swap + 11,19.651,0
-even,20,8,variant: relaxed swap,17.262,0
-even,20,8,prometheus-cpp again,53.027,0
-even,20,8,variant: relaxed swap + 11,20.315,0
-even,20,8,variant: before,20.249,0
-even,20,8,OpenTelemetry,30.316,0
-even,20,8,prometheus-cpp,52.411,0
-even,20,8,ours 0.1,48.013,0
-even,20,8,variant: two at a time + 11,22.297,0
-even,20,8,variant: before + 11,22.097,0
-even,20,8,variant: search + 11,21.991,0
-even,20,8,ours 0.2,20.041,0
-even,20,8,no recording,0.106,0
-even,20,8,ours 0.2 + 11 ordinary,22.212,0
-even,20,9,variant: before,20.601,0
-even,20,9,OpenTelemetry,29.541,0
-even,20,9,prometheus-cpp again,54.484,0
-even,20,9,variant: before + 11,22.479,0
-even,20,9,ours 0.1,47.131,0
-even,20,9,variant: relaxed swap + 11,20.762,0
-even,20,9,prometheus-cpp,54.679,0
-even,20,9,variant: two at a time + 11,22.632,0
-even,20,9,no recording,0.106,0
-even,20,9,ours 0.2,19.788,0
-even,20,9,variant: search + 11,22.197,0
-even,20,9,variant: relaxed swap,17.155,0
-even,20,9,ours 0.2 + 11 ordinary,22.794,0
-even,20,10,no recording,0.106,0
-even,20,10,variant: before + 11,22.117,0
-even,20,10,prometheus-cpp again,52.287,0
-even,20,10,variant: relaxed swap,17.030,0
-even,20,10,ours 0.2,20.062,0
-even,20,10,ours 0.2 + 11 ordinary,22.308,0
-even,20,10,variant: before,20.063,0
-even,20,10,OpenTelemetry,29.130,0
-even,20,10,ours 0.1,49.067,0
-even,20,10,variant: two at a time + 11,21.872,0
-even,20,10,prometheus-cpp,52.746,0
-even,20,10,variant: relaxed swap + 11,20.548,0
-even,20,10,variant: search + 11,22.399,0
-even,20,11,ours 0.2,20.133,0
-even,20,11,variant: relaxed swap + 11,20.582,0
-even,20,11,variant: before + 11,22.085,0
-even,20,11,ours 0.1,48.410,0
-even,20,11,variant: relaxed swap,17.322,0
-even,20,11,OpenTelemetry,30.275,0
-even,20,11,no recording,0.106,0
-even,20,11,variant: two at a time + 11,22.244,0
-even,20,11,prometheus-cpp,53.027,0
-even,20,11,ours 0.2 + 11 ordinary,22.116,0
-even,20,11,prometheus-cpp again,51.694,0
-even,20,11,variant: before,20.220,0
-even,20,11,variant: search + 11,21.741,0
-even,20,12,OpenTelemetry,29.808,0
-even,20,12,prometheus-cpp again,52.821,0
-even,20,12,variant: two at a time + 11,22.367,0
-even,20,12,variant: before,20.365,0
-even,20,12,ours 0.1,47.538,0
-even,20,12,variant: relaxed swap,17.226,0
-even,20,12,variant: relaxed swap + 11,20.410,0
-even,20,12,no recording,0.106,0
-even,20,12,ours 0.2 + 11 ordinary,22.110,0
-even,20,12,ours 0.2,19.675,0
-even,20,12,prometheus-cpp,52.467,0
-even,20,12,variant: before + 11,22.184,0
-even,20,12,variant: search + 11,22.355,0
-even,20,13,ours 0.2,19.977,0
-even,20,13,prometheus-cpp again,52.326,0
-even,20,13,ours 0.2 + 11 ordinary,22.127,0
-even,20,13,ours 0.1,46.737,0
-even,20,13,variant: before,20.593,0
-even,20,13,prometheus-cpp,52.297,0
-even,20,13,no recording,0.106,0
-even,20,13,variant: relaxed swap + 11,21.099,0
-even,20,13,variant: two at a time + 11,22.168,0
-even,20,13,variant: before + 11,22.444,0
-even,20,13,variant: relaxed swap,17.145,0
-even,20,13,variant: search + 11,22.356,0
-even,20,13,OpenTelemetry,29.573,0
-even,20,14,variant: search + 11,22.129,0
-even,20,14,variant: relaxed swap,17.301,0
-even,20,14,variant: relaxed swap + 11,20.788,0
-even,20,14,ours 0.1,48.316,0
-even,20,14,variant: two at a time + 11,22.313,0
-even,20,14,variant: before + 11,22.092,0
-even,20,14,ours 0.2 + 11 ordinary,22.300,0
-even,20,14,variant: before,20.621,0
-even,20,14,ours 0.2,20.118,0
-even,20,14,prometheus-cpp,52.569,0
-even,20,14,OpenTelemetry,29.027,0
-even,20,14,no recording,0.106,0
-even,20,14,prometheus-cpp again,51.374,0
-even,20,15,ours 0.2 + 11 ordinary,21.994,0
-even,20,15,no recording,0.106,0
-even,20,15,ours 0.2,20.114,0
-even,20,15,variant: search + 11,22.127,0
-even,20,15,prometheus-cpp,53.383,0
-even,20,15,variant: before + 11,22.227,0
-even,20,15,OpenTelemetry,30.413,0
-even,20,15,ours 0.1,49.274,0
-even,20,15,prometheus-cpp again,51.697,0
-even,20,15,variant: relaxed swap,17.186,0
-even,20,15,variant: relaxed swap + 11,20.549,0
-even,20,15,variant: two at a time + 11,22.313,0
-even,20,15,variant: before,20.199,0
-even,20,16,variant: relaxed swap,17.277,0
-even,20,16,ours 0.1,50.061,0
-even,20,16,variant: before + 11,22.041,0
-even,20,16,prometheus-cpp again,52.237,0
-even,20,16,prometheus-cpp,53.223,0
-even,20,16,ours 0.2,20.180,0
-even,20,16,variant: relaxed swap + 11,20.597,0
-even,20,16,variant: two at a time + 11,22.468,0
-even,20,16,ours 0.2 + 11 ordinary,22.390,0
-even,20,16,variant: search + 11,22.538,0
-even,20,16,no recording,0.106,0
-even,20,16,variant: before,20.834,0
-even,20,16,OpenTelemetry,28.977,0
-even,20,17,variant: before + 11,22.045,0
-even,20,17,variant: before,20.320,0
-even,20,17,ours 0.1,48.730,0
-even,20,17,ours 0.2,19.979,0
-even,20,17,ours 0.2 + 11 ordinary,22.420,0
-even,20,17,OpenTelemetry,30.627,0
-even,20,17,variant: search + 11,22.367,0
-even,20,17,prometheus-cpp again,52.874,0
-even,20,17,variant: relaxed swap + 11,20.367,0
-even,20,17,no recording,0.106,0
-even,20,17,variant: two at a time + 11,22.190,0
-even,20,17,variant: relaxed swap,16.897,0
-even,20,17,prometheus-cpp,52.167,0
-even,20,18,prometheus-cpp,52.288,0
-even,20,18,prometheus-cpp again,54.085,0
-even,20,18,variant: relaxed swap,17.050,0
-even,20,18,ours 0.1,47.868,0
-even,20,18,OpenTelemetry,29.950,0
-even,20,18,ours 0.2,20.039,0
-even,20,18,no recording,0.107,0
-even,20,18,variant: search + 11,21.705,0
-even,20,18,variant: two at a time + 11,22.178,0
-even,20,18,ours 0.2 + 11 ordinary,22.293,0
-even,20,18,variant: relaxed swap + 11,20.259,0
-even,20,18,variant: before + 11,22.056,0
-even,20,18,variant: before,20.055,0
-even,20,19,variant: two at a time + 11,21.935,0
-even,20,19,prometheus-cpp again,52.217,0
-even,20,19,variant: before + 11,21.970,0
-even,20,19,ours 0.2 + 11 ordinary,22.490,0
-even,20,19,variant: before,20.409,0
-even,20,19,variant: relaxed swap + 11,20.476,0
-even,20,19,OpenTelemetry,28.930,0
-even,20,19,ours 0.2,20.059,0
-even,20,19,variant: search + 11,21.897,0
-even,20,19,prometheus-cpp,53.057,0
-even,20,19,no recording,0.106,0
-even,20,19,variant: relaxed swap,17.078,0
-even,20,19,ours 0.1,46.963,0
+5% busy,20,16,OpenTelemetry,40.010,0
+5% busy,20,16,ours 0.2 + 11 ordinary,8.389,50
+5% busy,20,16,ours 0.1,52.070,0
+5% busy,20,16,prometheus-cpp,62.969,0
+5% busy,20,17,no recording,0.103,0
+5% busy,20,17,prometheus-cpp again,63.408,0
+5% busy,20,17,prometheus-cpp,65.127,0
+5% busy,20,17,OpenTelemetry,39.613,0
+5% busy,20,17,ours 0.1,52.153,0
+5% busy,20,17,ours 0.2 + 11 ordinary,8.511,50
+5% busy,20,17,ours 0.2,6.852,50
+5% busy,20,18,no recording,0.104,0
+5% busy,20,18,prometheus-cpp again,63.172,0
+5% busy,20,18,OpenTelemetry,39.835,0
+5% busy,20,18,ours 0.1,53.819,0
+5% busy,20,18,prometheus-cpp,63.512,0
+5% busy,20,18,ours 0.2 + 11 ordinary,8.556,50
+5% busy,20,18,ours 0.2,6.759,50
+5% busy,20,19,prometheus-cpp again,63.289,0
+5% busy,20,19,prometheus-cpp,67.554,0
+5% busy,20,19,ours 0.2 + 11 ordinary,8.306,50
+5% busy,20,19,OpenTelemetry,38.556,0
+5% busy,20,19,no recording,0.104,0
+5% busy,20,19,ours 0.2,6.792,50
+5% busy,20,19,ours 0.1,52.127,0
+even,8,0,no recording,0.103,0
+even,8,0,prometheus-cpp again,51.831,0
+even,8,0,prometheus-cpp,53.154,0
+even,8,0,ours 0.2 + 11 ordinary,22.151,0
+even,8,0,ours 0.2,20.013,0
+even,8,0,OpenTelemetry,30.098,0
+even,8,0,ours 0.1,46.375,0
+even,8,1,prometheus-cpp,51.597,0
+even,8,1,ours 0.1,47.907,0
+even,8,1,ours 0.2 + 11 ordinary,22.164,0
+even,8,1,OpenTelemetry,30.133,0
+even,8,1,no recording,0.103,0
+even,8,1,ours 0.2,19.886,0
+even,8,1,prometheus-cpp again,53.191,0
+even,8,2,ours 0.2 + 11 ordinary,21.980,0
+even,8,2,prometheus-cpp again,52.794,0
+even,8,2,OpenTelemetry,30.740,0
+even,8,2,ours 0.1,47.557,0
+even,8,2,ours 0.2,20.286,0
+even,8,2,no recording,0.103,0
+even,8,2,prometheus-cpp,52.322,0
+even,8,3,ours 0.2,20.122,0
+even,8,3,ours 0.2 + 11 ordinary,22.506,0
+even,8,3,prometheus-cpp,54.592,0
+even,8,3,prometheus-cpp again,54.191,0
+even,8,3,ours 0.1,45.837,0
+even,8,3,OpenTelemetry,29.886,0
+even,8,3,no recording,0.103,0
+even,8,4,ours 0.1,47.167,0
+even,8,4,prometheus-cpp again,51.831,0
+even,8,4,ours 0.2 + 11 ordinary,22.136,0
+even,8,4,OpenTelemetry,31.203,0
+even,8,4,prometheus-cpp,53.253,0
+even,8,4,no recording,0.105,0
+even,8,4,ours 0.2,20.016,0
+even,8,5,prometheus-cpp,52.306,0
+even,8,5,prometheus-cpp again,53.752,0
+even,8,5,ours 0.1,45.799,0
+even,8,5,ours 0.2,20.271,0
+even,8,5,ours 0.2 + 11 ordinary,21.966,0
+even,8,5,OpenTelemetry,32.046,0
+even,8,5,no recording,0.103,0
+even,8,6,OpenTelemetry,30.925,0
+even,8,6,ours 0.2 + 11 ordinary,23.039,0
+even,8,6,ours 0.2,20.113,0
+even,8,6,prometheus-cpp,52.896,0
+even,8,6,prometheus-cpp again,52.397,0
+even,8,6,ours 0.1,46.465,0
+even,8,6,no recording,0.103,0
+even,8,7,ours 0.1,46.447,0
+even,8,7,no recording,0.104,0
+even,8,7,ours 0.2,20.005,0
+even,8,7,ours 0.2 + 11 ordinary,22.429,0
+even,8,7,OpenTelemetry,31.293,0
+even,8,7,prometheus-cpp again,52.782,0
+even,8,7,prometheus-cpp,52.564,0
+even,8,8,ours 0.2,19.835,0
+even,8,8,prometheus-cpp,51.267,0
+even,8,8,OpenTelemetry,30.646,0
+even,8,8,no recording,0.103,0
+even,8,8,prometheus-cpp again,52.042,0
+even,8,8,ours 0.2 + 11 ordinary,23.917,0
+even,8,8,ours 0.1,47.813,0
+even,8,9,ours 0.2 + 11 ordinary,22.044,0
+even,8,9,ours 0.2,19.847,0
+even,8,9,no recording,0.103,0
+even,8,9,prometheus-cpp again,51.537,0
+even,8,9,OpenTelemetry,31.950,0
+even,8,9,ours 0.1,47.378,0
+even,8,9,prometheus-cpp,51.754,0
+even,8,10,prometheus-cpp again,52.696,0
+even,8,10,no recording,0.103,0
+even,8,10,ours 0.2 + 11 ordinary,22.983,0
+even,8,10,OpenTelemetry,31.849,0
+even,8,10,prometheus-cpp,52.923,0
+even,8,10,ours 0.1,48.224,0
+even,8,10,ours 0.2,20.194,0
+even,8,11,prometheus-cpp again,51.732,0
+even,8,11,prometheus-cpp,53.714,0
+even,8,11,ours 0.1,46.878,0
+even,8,11,OpenTelemetry,30.737,0
+even,8,11,ours 0.2 + 11 ordinary,22.179,0
+even,8,11,ours 0.2,20.405,0
+even,8,11,no recording,0.103,0
+even,8,12,OpenTelemetry,31.147,0
+even,8,12,ours 0.1,46.895,0
+even,8,12,ours 0.2 + 11 ordinary,21.597,0
+even,8,12,ours 0.2,20.068,0
+even,8,12,no recording,0.103,0
+even,8,12,prometheus-cpp again,52.679,0
+even,8,12,prometheus-cpp,52.527,0
+even,8,13,ours 0.2 + 11 ordinary,21.584,0
+even,8,13,ours 0.2,20.031,0
+even,8,13,no recording,0.103,0
+even,8,13,prometheus-cpp again,52.967,0
+even,8,13,prometheus-cpp,53.047,0
+even,8,13,OpenTelemetry,32.702,0
+even,8,13,ours 0.1,45.639,0
+even,8,14,prometheus-cpp again,52.317,0
+even,8,14,OpenTelemetry,32.510,0
+even,8,14,ours 0.2,20.189,0
+even,8,14,ours 0.1,46.467,0
+even,8,14,ours 0.2 + 11 ordinary,22.123,0
+even,8,14,no recording,0.103,0
+even,8,14,prometheus-cpp,54.013,0
+even,8,15,ours 0.1,46.283,0
+even,8,15,ours 0.2 + 11 ordinary,21.953,0
+even,8,15,OpenTelemetry,31.056,0
+even,8,15,no recording,0.103,0
+even,8,15,ours 0.2,20.423,0
+even,8,15,prometheus-cpp,52.257,0
+even,8,15,prometheus-cpp again,53.893,0
+even,8,16,prometheus-cpp,53.702,0
+even,8,16,OpenTelemetry,31.199,0
+even,8,16,ours 0.1,45.786,0
+even,8,16,no recording,0.103,0
+even,8,16,prometheus-cpp again,52.028,0
+even,8,16,ours 0.2 + 11 ordinary,21.905,0
+even,8,16,ours 0.2,19.674,0
+even,8,17,prometheus-cpp,52.110,0
+even,8,17,ours 0.2 + 11 ordinary,21.621,0
+even,8,17,OpenTelemetry,31.627,0
+even,8,17,ours 0.2,20.672,0
+even,8,17,prometheus-cpp again,51.998,0
+even,8,17,no recording,0.103,0
+even,8,17,ours 0.1,46.771,0
+even,8,18,no recording,0.105,0
+even,8,18,prometheus-cpp again,52.228,0
+even,8,18,prometheus-cpp,52.811,0
+even,8,18,ours 0.2 + 11 ordinary,22.106,0
+even,8,18,OpenTelemetry,30.441,0
+even,8,18,ours 0.1,46.466,0
+even,8,18,ours 0.2,19.714,0
+even,8,19,ours 0.2,19.776,0
+even,8,19,no recording,0.103,0
+even,8,19,prometheus-cpp again,51.095,0
+even,8,19,OpenTelemetry,31.635,0
+even,8,19,ours 0.2 + 11 ordinary,21.718,0
+even,8,19,ours 0.1,45.391,0
+even,8,19,prometheus-cpp,53.130,0
+even,20,0,prometheus-cpp again,53.385,0
+even,20,0,ours 0.2,20.278,0
+even,20,0,ours 0.1,49.614,0
+even,20,0,no recording,0.104,0
+even,20,0,prometheus-cpp,51.793,0
+even,20,0,OpenTelemetry,30.437,0
+even,20,0,ours 0.2 + 11 ordinary,22.474,0
+even,20,1,prometheus-cpp again,53.336,0
+even,20,1,prometheus-cpp,53.597,0
+even,20,1,ours 0.2 + 11 ordinary,22.349,0
+even,20,1,ours 0.2,20.365,0
+even,20,1,OpenTelemetry,31.225,0
+even,20,1,ours 0.1,49.406,0
+even,20,1,no recording,0.104,0
+even,20,2,no recording,0.104,0
+even,20,2,ours 0.2 + 11 ordinary,22.641,0
+even,20,2,ours 0.2,20.167,0
+even,20,2,OpenTelemetry,31.431,0
+even,20,2,ours 0.1,48.227,0
+even,20,2,prometheus-cpp,51.529,0
+even,20,2,prometheus-cpp again,53.442,0
+even,20,3,ours 0.1,51.324,0
+even,20,3,ours 0.2,20.629,0
+even,20,3,no recording,0.104,0
+even,20,3,prometheus-cpp again,52.197,0
+even,20,3,OpenTelemetry,29.735,0
+even,20,3,ours 0.2 + 11 ordinary,22.252,0
+even,20,3,prometheus-cpp,53.006,0
+even,20,4,ours 0.1,48.927,0
+even,20,4,ours 0.2 + 11 ordinary,22.571,0
+even,20,4,ours 0.2,20.373,0
+even,20,4,OpenTelemetry,29.602,0
+even,20,4,prometheus-cpp,52.539,0
+even,20,4,prometheus-cpp again,53.304,0
+even,20,4,no recording,0.103,0
+even,20,5,ours 0.2,19.841,0
+even,20,5,no recording,0.104,0
+even,20,5,ours 0.1,48.886,0
+even,20,5,prometheus-cpp again,51.704,0
+even,20,5,OpenTelemetry,30.862,0
+even,20,5,ours 0.2 + 11 ordinary,23.008,0
+even,20,5,prometheus-cpp,52.813,0
+even,20,6,ours 0.1,49.466,0
+even,20,6,OpenTelemetry,31.469,0
+even,20,6,ours 0.2,20.123,0
+even,20,6,no recording,0.104,0
+even,20,6,prometheus-cpp again,53.722,0
+even,20,6,prometheus-cpp,52.057,0
+even,20,6,ours 0.2 + 11 ordinary,22.170,0
+even,20,7,ours 0.1,50.400,0
+even,20,7,OpenTelemetry,29.280,0
+even,20,7,prometheus-cpp again,52.221,0
+even,20,7,ours 0.2 + 11 ordinary,22.272,0
+even,20,7,prometheus-cpp,52.771,0
+even,20,7,ours 0.2,20.267,0
+even,20,7,no recording,0.103,0
+even,20,8,ours 0.1,48.154,0
+even,20,8,OpenTelemetry,30.305,0
+even,20,8,prometheus-cpp,52.477,0
+even,20,8,no recording,0.104,0
+even,20,8,ours 0.2 + 11 ordinary,22.189,0
+even,20,8,ours 0.2,19.889,0
+even,20,8,prometheus-cpp again,52.266,0
+even,20,9,ours 0.2 + 11 ordinary,22.306,0
+even,20,9,ours 0.2,20.109,0
+even,20,9,ours 0.1,47.420,0
+even,20,9,prometheus-cpp,51.989,0
+even,20,9,no recording,0.104,0
+even,20,9,prometheus-cpp again,51.728,0
+even,20,9,OpenTelemetry,29.784,0
+even,20,10,OpenTelemetry,28.781,0
+even,20,10,ours 0.1,49.974,0
+even,20,10,prometheus-cpp again,52.186,0
+even,20,10,ours 0.2 + 11 ordinary,22.547,0
+even,20,10,ours 0.2,20.104,0
+even,20,10,no recording,0.103,0
+even,20,10,prometheus-cpp,52.960,0
+even,20,11,prometheus-cpp,52.246,0
+even,20,11,OpenTelemetry,28.738,0
+even,20,11,prometheus-cpp again,52.700,0
+even,20,11,ours 0.2,20.252,0
+even,20,11,ours 0.1,47.581,0
+even,20,11,ours 0.2 + 11 ordinary,22.466,0
+even,20,11,no recording,0.104,0
+even,20,12,prometheus-cpp,51.771,0
+even,20,12,prometheus-cpp again,52.277,0
+even,20,12,ours 0.1,47.132,0
+even,20,12,OpenTelemetry,31.651,0
+even,20,12,ours 0.2,20.517,0
+even,20,12,ours 0.2 + 11 ordinary,22.242,0
+even,20,12,no recording,0.103,0
+even,20,13,ours 0.1,51.200,0
+even,20,13,ours 0.2,20.195,0
+even,20,13,prometheus-cpp again,52.487,0
+even,20,13,prometheus-cpp,52.136,0
+even,20,13,OpenTelemetry,30.642,0
+even,20,13,ours 0.2 + 11 ordinary,22.315,0
+even,20,13,no recording,0.103,0
+even,20,14,ours 0.1,48.673,0
+even,20,14,ours 0.2,20.240,0
+even,20,14,ours 0.2 + 11 ordinary,22.102,0
+even,20,14,prometheus-cpp,53.369,0
+even,20,14,no recording,0.103,0
+even,20,14,prometheus-cpp again,52.225,0
+even,20,14,OpenTelemetry,30.872,0
+even,20,15,OpenTelemetry,30.858,0
+even,20,15,ours 0.2,20.240,0
+even,20,15,ours 0.1,50.645,0
+even,20,15,no recording,0.104,0
+even,20,15,ours 0.2 + 11 ordinary,22.240,0
+even,20,15,prometheus-cpp again,52.376,0
+even,20,15,prometheus-cpp,52.713,0
+even,20,16,ours 0.2 + 11 ordinary,22.243,0
+even,20,16,OpenTelemetry,31.235,0
+even,20,16,prometheus-cpp again,53.381,0
+even,20,16,no recording,0.103,0
+even,20,16,ours 0.1,49.648,0
+even,20,16,ours 0.2,20.566,0
+even,20,16,prometheus-cpp,51.441,0
+even,20,17,ours 0.2,20.164,0
+even,20,17,prometheus-cpp,51.683,0
+even,20,17,OpenTelemetry,29.748,0
+even,20,17,ours 0.2 + 11 ordinary,22.261,0
+even,20,17,ours 0.1,47.972,0
+even,20,17,no recording,0.104,0
+even,20,17,prometheus-cpp again,52.072,0
+even,20,18,ours 0.1,49.359,0
+even,20,18,OpenTelemetry,32.782,0
+even,20,18,no recording,0.104,0
+even,20,18,prometheus-cpp again,51.811,0
+even,20,18,prometheus-cpp,53.007,0
+even,20,18,ours 0.2,20.109,0
+even,20,18,ours 0.2 + 11 ordinary,22.303,0
+even,20,19,prometheus-cpp,53.233,0
+even,20,19,no recording,0.104,0
+even,20,19,ours 0.2 + 11 ordinary,22.411,0
+even,20,19,prometheus-cpp again,52.741,0
+even,20,19,ours 0.1,48.572,0
+even,20,19,OpenTelemetry,29.365,0
+even,20,19,ours 0.2,20.575,0

@@ -9,29 +9,6 @@ git -C "$work/src" fetch -q --depth 1 https://github.com/jupp0r/prometheus-cpp.g
 git -C "$work/src" checkout -q FETCH_HEAD
 cmake -S "$work/src" -B "$work/b" -DCMAKE_BUILD_TYPE=Release -DENABLE_PULL=ON -DUSE_THIRDPARTY_LIBRARIES=OFF -DENABLE_PUSH=OFF -DENABLE_TESTING=OFF -DCMAKE_INSTALL_PREFIX="$work/pc" > /dev/null
 cmake --build "$work/b" -j4 > /dev/null; cmake --install "$work/b" > /dev/null
-# The library with one design choice changed, to see what that choice is worth.
-variant() {
-  mkdir "$work/$1"; cp include/nh_bounds.inc "$work/$1/"
-  python3 - "$work/$1/native_histogram.h" "nh_$1" "${@:2}" <<'P'
-import sys
-path, name, *changes = sys.argv[1:]
-s = open('include/native_histogram.h').read()
-for old, new in zip(changes[::2], changes[1::2]): assert s.count(old) == 1, old; s = s.replace(old, new)
-open(path, 'w').write(s.replace('namespace nh {', f'namespace {name} {{'))
-P
-}
-variant search 'classic_bounds_.size() <= 32' 'false'
-variant pairs 'for (const double limit : classic_bounds_) below += limit < v;' \
-  'typedef double Two __attribute__((vector_size(16))); typedef long long Counts2 __attribute__((vector_size(16)));
-            const std::size_t n = classic_bounds_.size(); std::size_t i = 0; Counts2 counts{}; const Two value{v, v};
-            for (; i + 2 <= n; i += 2) { Two limits; std::memcpy(&limits, &classic_bounds_[i], 16); counts -= (Counts2)(limits < value); }
-            below = static_cast<std::size_t>(counts[0] + counts[1]); if (i < n) below += classic_bounds_[i] < v;'
-variant arm_relaxed 'swpab %w2, %w0, %1' 'swpb %w2, %w0, %1\n\tdmb ishld' \
-  'Copy* more = more_.load(std::memory_order_acquire);  // so' 'Copy* more = more_.load(std::memory_order_relaxed); std::atomic_thread_fence(std::memory_order_acquire);  // so'
-# The library before the ideas from other projects, except for the first one.
-git fetch -q --depth 1 origin 300156d379d5b9683e43f699a93d0d67f90f858e
-mkdir "$work/before"; cp include/nh_bounds.inc "$work/before/"
-git show FETCH_HEAD:include/native_histogram.h | sed 's/^namespace nh {/namespace nh_before {/' > "$work/before/native_histogram.h"
 # OpenTelemetry's histogram of the same kind. Only the part that records is built.
 otel=$work/otel; git init -q "$otel"
 git -C "$otel" fetch -q --depth 1 https://github.com/open-telemetry/opentelemetry-cpp.git 99958859cfc96c1dd98719a3ab38b2463e7ac6ad

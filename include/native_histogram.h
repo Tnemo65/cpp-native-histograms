@@ -114,6 +114,27 @@ inline int finest_index(double v) {
 // The same bucket at a coarser schema: 2^by neighbours become one, so divide and round up.
 inline int coarser(int index, int by) { return (index + (1 << by) - 1) >> by; }
 
+// The first ordinary bucket whose limit is v or more. With few limits, count the ones below v. That takes no branches, and a
+// processor often guesses those of a search wrong when values are spread out.
+inline std::size_t ordinary_bucket(const std::vector<double>& limits, double v) {
+    const std::size_t n = limits.size();
+    if (n > 32) return static_cast<std::size_t>(std::lower_bound(limits.begin(), limits.end(), v) - limits.begin());
+    std::size_t below = 0, i = 0;
+#if defined(__GNUC__)  // Two at a time. GCC and Clang turn this into the right instructions on both x86 and ARM.
+    typedef double Two __attribute__((vector_size(16)));
+    typedef long long TwoCounts __attribute__((vector_size(16)));
+    TwoCounts counts{};
+    for (; i + 2 <= n; i += 2) {
+        Two two;
+        std::memcpy(&two, &limits[i], 16);
+        counts -= (TwoCounts)(two < Two{v, v});  // true is -1
+    }
+    below = static_cast<std::size_t>(counts[0] + counts[1]);
+#endif
+    for (; i < n; ++i) below += limits[i] < v;
+    return below;
+}
+
 // Counts per bucket. Nearby buckets, which is nearly always all of them, sit in one array.
 class Counts {
 public:
@@ -255,7 +276,7 @@ public:
     void Observe(double v) {
         // Look up the buckets first. On ARM, whatever comes after a lock or an acquire load has to wait for the last unlock.
         const int finest = detail::finest_index(v);  // for NaN it means nothing, and isn't used
-        const std::size_t ordinary = OrdinaryBucket(v);
+        const std::size_t ordinary = detail::ordinary_bucket(classic_bounds_, v);
         if (more_.load(std::memory_order_relaxed)) ObserveShared(v, finest, ordinary);
         else ObserveIn(first_, nullptr, v, finest, ordinary);
     }
@@ -408,23 +429,12 @@ private:
     void Record(Copy& c, double v) {
         c.sum += v;
         if (std::isnan(v)) { ++c.nan_count; return; }  // counted, but it belongs to no bucket
-        if (c.classic_counts) ++c.classic_counts[OrdinaryBucket(v)];
+        if (c.classic_counts) ++c.classic_counts[detail::ordinary_bucket(classic_bounds_, v)];
         if (std::fabs(v) <= zero_threshold_) ++c.zero_count;
         else c.used += (v > 0 ? c.positive : c.negative).Add(bucket_index(v, c.schema));
         // At most one merge per call, like the Go client. If one wasn't enough, the next call continues,
         // even when its own value is near zero.
         if (c.used > max_buckets_ && c.schema > -4) Merge(c);
-    }
-
-    // The first ordinary bucket whose limit is v or more. With few limits, count the ones below v: that takes no branches,
-    // and a processor often guesses those of a search wrong when values are spread out.
-    std::size_t OrdinaryBucket(double v) const {
-        if (classic_bounds_.size() <= 32) {
-            std::size_t below = 0;
-            for (const double limit : classic_bounds_) below += limit < v;
-            return below;
-        }
-        return static_cast<std::size_t>(std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin());
     }
 
     NH_RARE static void Merge(Copy& c) {

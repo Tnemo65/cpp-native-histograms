@@ -11,13 +11,6 @@
 
 #include "native_histogram.h"
 #include "v0.1/native_histogram.h"
-#if __has_include("search/native_histogram.h")  // the library with one choice changed: see run.sh
-#include "arm_relaxed/native_histogram.h"
-#include "before/native_histogram.h"
-#include "pairs/native_histogram.h"
-#include "search/native_histogram.h"
-#define HAVE_VARIANTS
-#endif
 
 #ifdef HAVE_OTEL  // with its own default settings: 160 buckets, the finest resolution that fits, and it also keeps the lowest and highest value
 #include <opentelemetry/sdk/metrics/aggregation/base2_exponential_histogram_aggregation.h>
@@ -110,21 +103,11 @@ int main(int argc, char** argv) {
         {"ours 0.1", [&](const auto& p) { return run<nh01::Histogram>([&] { return std::make_unique<nh01::Histogram>(); }, p); }},
         {"ours 0.2", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(); }, p); }},
         {"ours 0.2 + 11 ordinary", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(nh::Options{}, eleven); }, p); }},
-#ifdef HAVE_VARIANTS
-        {"variant: before", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(); }, p); }},
-        {"variant: before + 11", [&](const auto& p) { return run<nh_before::Histogram>([&] { return std::make_unique<nh_before::Histogram>(nh_before::Options{}, eleven); }, p); }},
-        {"variant: search + 11", [&](const auto& p) { return run<nh_search::Histogram>([&] { return std::make_unique<nh_search::Histogram>(nh_search::Options{}, eleven); }, p); }},
-        {"variant: two at a time + 11", [&](const auto& p) { return run<nh_pairs::Histogram>([&] { return std::make_unique<nh_pairs::Histogram>(nh_pairs::Options{}, eleven); }, p); }},
-#ifdef __aarch64__
-        {"variant: relaxed swap", [&](const auto& p) { return run<nh_arm_relaxed::Histogram>([&] { return std::make_unique<nh_arm_relaxed::Histogram>(); }, p); }},
-        {"variant: relaxed swap + 11", [&](const auto& p) { return run<nh_arm_relaxed::Histogram>([&] { return std::make_unique<nh_arm_relaxed::Histogram>(nh_arm_relaxed::Options{}, eleven); }, p); }},
-#endif
-#endif
     };
     std::printf("load,threads,block,version,ns_per_value,crowded\n");
     std::mt19937 rng(std::random_device{}());
     for (const auto& [name, load, threads] : std::vector<std::tuple<const char*, Load, int>>{
-             {"one thread", kOneBusy, 1}, {"one thread, spread values", kOneBusySpread, 1}, {"one busy, spread values", kOneBusySpread, 8},
+             {"one thread", kOneBusy, 1}, {"one thread (spread values)", kOneBusySpread, 1}, {"one busy (spread values)", kOneBusySpread, 8},
              {"one busy", kOneBusy, 4}, {"one busy", kOneBusy, 8}, {"one busy", kOneBusy, 20},
              {"5% busy", kFivePercentBusy, 4}, {"5% busy", kFivePercentBusy, 8}, {"5% busy", kFivePercentBusy, 20}, {"even", kEven, 8}, {"even", kEven, 20}}) {
         const auto p = picks(threads, load);

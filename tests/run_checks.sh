@@ -16,6 +16,7 @@ echo; echo "== 2. Same values through our code and the official Go client"
 "$build/compare_go" "$build/encode_cases"
 echo; echo "== 3. The published bucket numbers"
 "$build/expected_test" expected/bucket_index.csv
+"$build/ordinary_test"
 echo; echo "== 4. A real Prometheus server"
 python3 tests/check_prometheus.py "$build/demo_server" "$prometheus"
 echo; echo "== 5. Beside prometheus-cpp"

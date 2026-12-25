@@ -32,8 +32,7 @@ static void measure() {
     double sum = 0;
     t("nothing (loop)", [&](double x) { asm volatile("" :: "m"(x)); });
     t("find the bucket", [&](double x) { sink += nh::detail::finest_index(x); asm volatile("" :: "r"(sink)); });
-    t("find 1 of 11 ordinary buckets", [&](double x) { sink += std::lower_bound(eleven.begin(), eleven.end(), x) - eleven.begin(); asm volatile("" :: "r"(sink)); });
-    t("find 1 of 11 by counting", [&](double x) { for (const double limit : eleven) sink += limit < x; asm volatile("" :: "r"(sink)); });
+    t("find 1 of 11 ordinary buckets", [&](double x) { sink += static_cast<long>(nh::detail::ordinary_bucket(eleven, x)); asm volatile("" :: "r"(sink)); });
     t("our lock and unlock", [&](double) { lock.Try(); asm volatile("" ::: "memory"); lock.Release(); });
     t("std::mutex lock and unlock", [&](double) { m.lock(); asm volatile("" ::: "memory"); m.unlock(); });
     t("bucket + plain array and sum, no lock", [&](double x) { ++flat[(nh::detail::coarser(nh::detail::finest_index(x), 5)) & 4095]; sum += x; asm volatile("" ::: "memory"); });
@@ -43,8 +42,7 @@ static void measure() {
     v = spread;
     std::printf("With values all over the ordinary buckets:\n");
     t("find the bucket", [&](double x) { sink += nh::detail::finest_index(x); asm volatile("" :: "r"(sink)); });
-    t("find 1 of 11 ordinary buckets", [&](double x) { sink += std::lower_bound(eleven.begin(), eleven.end(), x) - eleven.begin(); asm volatile("" :: "r"(sink)); });
-    t("find 1 of 11 by counting", [&](double x) { for (const double limit : eleven) sink += limit < x; asm volatile("" :: "r"(sink)); });
+    t("find 1 of 11 ordinary buckets", [&](double x) { sink += static_cast<long>(nh::detail::ordinary_bucket(eleven, x)); asm volatile("" :: "r"(sink)); });
     nh::Histogram wide, wide11({}, eleven);
     t("whole Observe", [&](double x) { wide.Observe(x); });
     t("whole Observe + 11 ordinary", [&](double x) { wide11.Observe(x); });

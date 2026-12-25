@@ -14,13 +14,14 @@ s = open(path).read(); assert s.count(old) == 1, 'the line to break has changed:
 open(path, 'w').write(s.replace(old, new))
 P
 }
-broken_buckets="calculated_limits limit_goes_up skips_merge_near_zero skips_merge_when_usual ignores_zero_range"
+broken_buckets="calculated_limits limit_goes_up skips_merge_near_zero skips_merge_when_usual ignores_zero_range ordinary_goes_up"
 for b in $broken_buckets; do cp -r include "$work/$b"; done
 python3 -c "print('\n'.join((2**(i/256-1)).hex()+',' for i in range(256)))" > "$work/calculated_limits/nh_bounds.inc"
 sub limit_goes_up 'kInCell - (limit[k] & kInCell)' 'kInCell + 1 - (limit[k] & kInCell)'
 sub skips_merge_near_zero '++c.zero_count;' '{ ++c.zero_count; return; }'
 sub skips_merge_when_usual 'c.used <= max_buckets_' 'true'
 sub ignores_zero_range 'v > zero_threshold_ && count' 'v > 0 && count'
+sub ordinary_goes_up 'two < Two{v, v}' 'two <= Two{v, v}'
 broken_copies="forgets_first_copy mixes_resolutions copies_too_eagerly lock_without_order"
 for b in $broken_copies; do cp -r include "$work/$b"; done
 sub forgets_first_copy 'AddTo(s, positive, negative, first_);' ''

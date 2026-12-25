@@ -10,7 +10,6 @@
 #include <cstdio>
 #include <limits>
 
-#define NH_GZIP
 #include "nh_exposer.h"
 
 int main(int, char** argv) {

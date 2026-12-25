@@ -90,8 +90,10 @@ int main() {
         const nh::Snapshot s = h.Collect(), fine = one.Collect();
         Map expected;
         for (const auto& [i, n] : fine.positive) expected[(i + (1 << (8 - s.schema)) - 1) >> (8 - s.schema)] += n;
-        ok(coarse_first ? "coarse copy first, fine ones later" : "fine copies first, a coarse one later",
-           h.Copies() > 1 && s.schema < 8 && as_map(s.positive) == expected);
+        std::printf("      %s:\n", coarse_first ? "coarse copy first, fine ones later" : "fine copies first, a coarse one later");
+        ok("extra copies were made", h.Copies() > 1);
+        ok("one of them is coarse", s.schema < 8);
+        ok("added up exactly", as_map(s.positive) == expected);
     }
     {
         // Load spread evenly over many histograms: none is crowded, so none should use more memory.

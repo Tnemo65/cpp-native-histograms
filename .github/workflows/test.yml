@@ -58,7 +58,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: bash .github/setup.sh zlib1g-dev librocksdb-dev
+      - run: bash .github/setup.sh zlib1g-dev librocksdb-dev libcivetweb-dev
       - run: bash bench/run.sh "$PWD/speed-${{ matrix.machine }}"
       - uses: actions/upload-artifact@v4
         if: always()

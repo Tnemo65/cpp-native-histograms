@@ -11,6 +11,11 @@
 
 #include "native_histogram.h"
 #include "v0.1/native_histogram.h"
+#if __has_include("eager/native_histogram.h")  // the library with one choice changed: see run.sh
+#include "by_thread/native_histogram.h"
+#include "eager/native_histogram.h"
+#define HAVE_VARIANTS
+#endif
 
 constexpr int kHistograms = 1000, kPicks = 1 << 14;
 struct Pick { std::uint32_t histogram; double value; };
@@ -32,8 +37,13 @@ static std::vector<std::vector<Pick>> picks(int threads, Load load) {
     return all;
 }
 
+template <class H> auto has_copies(const H& h, int) -> decltype(h.Copies() > 1) { return h.Copies() > 1; }
+template <class H> bool has_copies(const H&, long) { return false; }
+
+struct Result { double ns; int crowded; };  // crowded: how many histograms made extra copies
+
 // Nanoseconds of wall time per value recorded by all threads together.
-template <class H> double run(const std::function<std::unique_ptr<H>()>& make, const std::vector<std::vector<Pick>>& all) {
+template <class H> Result run(const std::function<std::unique_ptr<H>()>& make, const std::vector<std::vector<Pick>>& all) {
     std::vector<std::unique_ptr<H>> histograms;
     for (int i = 0; i < kHistograms; ++i) histograms.push_back(make());
     std::atomic<int> ready{0};
@@ -68,20 +78,26 @@ template <class H> double run(const std::function<std::unique_ptr<H>()>& make, c
     for (auto& t : threads) t.join();
     long long total = 0;
     for (long long n : done) total += n;
-    return ns / static_cast<double>(total);
+    int crowded = 0;
+    for (const auto& h : histograms) crowded += has_copies(*h, 0);
+    return {ns / static_cast<double>(total), crowded};
 }
 
 int main(int argc, char** argv) {
     const int blocks = argc > 1 ? std::atoi(argv[1]) : 20;
     const std::vector<double> eleven = {.005, .01, .025, .05, .1, .25, .5, 1, 2.5, 5, 10};  // Prometheus's usual limits
-    const std::vector<std::pair<const char*, std::function<double(const std::vector<std::vector<Pick>>&)>>> versions = {
+    const std::vector<std::pair<const char*, std::function<Result(const std::vector<std::vector<Pick>>&)>>> versions = {
         {"prometheus-cpp", [&](const auto& p) { return run<prometheus::Histogram>([&] { return std::make_unique<prometheus::Histogram>(eleven); }, p); }},
         {"prometheus-cpp again", [&](const auto& p) { return run<prometheus::Histogram>([&] { return std::make_unique<prometheus::Histogram>(eleven); }, p); }},
         {"ours 0.1", [&](const auto& p) { return run<nh01::Histogram>([&] { return std::make_unique<nh01::Histogram>(); }, p); }},
         {"ours 0.2", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(); }, p); }},
         {"ours 0.2 + 11 ordinary", [&](const auto& p) { return run<nh::Histogram>([&] { return std::make_unique<nh::Histogram>(nh::Options{}, eleven); }, p); }},
+#ifdef HAVE_VARIANTS
+        {"variant: copy by thread", [&](const auto& p) { return run<nh_by_thread::Histogram>([&] { return std::make_unique<nh_by_thread::Histogram>(); }, p); }},
+        {"variant: copies sooner", [&](const auto& p) { return run<nh_eager::Histogram>([&] { return std::make_unique<nh_eager::Histogram>(); }, p); }},
+#endif
     };
-    std::printf("load,threads,block,version,ns_per_value\n");
+    std::printf("load,threads,block,version,ns_per_value,crowded\n");
     std::mt19937 rng(std::random_device{}());
     for (const auto& [name, load, threads] : std::vector<std::tuple<const char*, Load, int>>{
              {"one thread", kOneBusy, 1}, {"one busy", kOneBusy, 4}, {"one busy", kOneBusy, 8}, {"one busy", kOneBusy, 20},
@@ -90,7 +106,10 @@ int main(int argc, char** argv) {
         for (int b = 0; b < blocks; ++b) {
             auto order = versions;
             std::shuffle(order.begin(), order.end(), rng);
-            for (const auto& [version, f] : order) std::printf("%s,%d,%d,%s,%.3f\n", name, threads, b, version, f(p));
+            for (const auto& [version, f] : order) {
+                const Result r = f(p);
+                std::printf("%s,%d,%d,%s,%.3f,%d\n", name, threads, b, version, r.ns, r.crowded);
+            }
         }
         std::fflush(stdout);
     }

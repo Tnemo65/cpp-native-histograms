@@ -2,7 +2,7 @@
 // Needs CivetWeb's C++ header, the web server prometheus-cpp uses. If you have your own web server,
 // call nh::Scrape from nh_prometheus_cpp.h instead.
 //
-// #define NH_GZIP before including this, and link zlib (-lz), to compress replies for clients that accept it.
+// To compress replies for clients that accept it, build every file with -DNH_GZIP and link zlib (-lz).
 #pragma once
 #include <CivetServer.h>
 

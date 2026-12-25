@@ -62,8 +62,8 @@ s = open(sys.argv[1]).read(); old = 'if (!std::isfinite(v)) return v;'; assert s
 open(sys.argv[1], 'w').write(s.replace(old, 'return v;'))
 P
 libs="-lprometheus-cpp-pull -lprometheus-cpp-core -lcivetweb-cpp -lcivetweb -lz -pthread"
-g++ -std=c++17 -w -I"$work/digits" tests/beside_server.cc -o "$work/beside_digits" $libs & jobs="$!"
-g++ -std=c++17 -g -Iinclude -fsanitize=address,undefined tests/beside_server.cc -o "$work/beside_asan" $libs & jobs="$jobs $!"
+g++ -std=c++17 -w -I"$work/digits" -DNH_GZIP tests/beside_server.cc -o "$work/beside_digits" $libs & jobs="$!"
+g++ -std=c++17 -g -Iinclude -fsanitize=address,undefined -DNH_GZIP tests/beside_server.cc -o "$work/beside_asan" $libs & jobs="$jobs $!"
 cp -r include "$work/no_lock"
 python3 - "$work/no_lock/nh_prometheus_cpp.h" <<'P'
 import sys

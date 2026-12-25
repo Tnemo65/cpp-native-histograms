@@ -1,0 +1,101 @@
+Times faster than prometheus-cpp: median (95% range of the median). ns = time per value, all threads together.
+
+one thread, 1 thread(s)
+  prometheus-cpp                16.4 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          16.4 ns    1.00x  (1.00 to 1.00)
+  ours 0.1                      42.3 ns    0.39x  (0.39 to 0.39)
+  ours 0.2                      13.1 ns    1.25x  (1.25 to 1.25)
+  ours 0.2 + 11 ordinary        15.1 ns    1.09x  (1.08 to 1.09)
+  variant: bucket after lock    13.0 ns    1.27x  (1.27 to 1.27)
+  variant: copies sooner        13.2 ns    1.25x  (1.25 to 1.25)
+  variant: copy by thread       12.9 ns    1.27x  (1.27 to 1.27)
+  variant: lock without looking    13.0 ns    1.26x  (1.26 to 1.26)
+  variant: rare code inline     15.1 ns    1.09x  (1.09 to 1.09)
+one busy, 4 thread(s)
+  prometheus-cpp                97.3 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          99.0 ns    0.99x  (0.98 to 1.01)
+  ours 0.1                     204.7 ns    0.48x  (0.47 to 0.49)
+  ours 0.2                       6.3 ns   15.36x  (15.23 to 15.56)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         7.8 ns   12.41x  (12.31 to 12.61)  extra copies in 1 to 1 of 1000
+  variant: bucket after lock     6.6 ns   14.67x  (14.57 to 14.99)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         6.5 ns   14.96x  (14.79 to 15.23)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        5.7 ns   16.91x  (16.86 to 17.24)  extra copies in 1 to 1 of 1000
+  variant: lock without looking     6.5 ns   14.92x  (14.77 to 15.24)  extra copies in 1 to 1 of 1000
+  variant: rare code inline      6.9 ns   14.02x  (13.95 to 14.30)  extra copies in 1 to 1 of 1000
+one busy, 8 thread(s)
+  prometheus-cpp               107.9 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         102.9 ns    1.02x  (1.00 to 1.05)
+  ours 0.1                     240.9 ns    0.45x  (0.44 to 0.45)
+  ours 0.2                       6.3 ns   16.94x  (16.71 to 17.05)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         7.8 ns   13.57x  (13.27 to 13.81)  extra copies in 1 to 1 of 1000
+  variant: bucket after lock     6.6 ns   16.07x  (15.45 to 16.30)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         6.5 ns   16.55x  (16.17 to 16.65)  extra copies in 1 to 1 of 1000
+  variant: copy by thread        8.3 ns   13.04x  (12.11 to 13.79)  extra copies in 1 to 1 of 1000
+  variant: lock without looking     6.5 ns   16.44x  (16.15 to 16.57)  extra copies in 1 to 1 of 1000
+  variant: rare code inline      6.9 ns   15.48x  (15.27 to 15.57)  extra copies in 1 to 1 of 1000
+one busy, 20 thread(s)
+  prometheus-cpp               106.3 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again         106.8 ns    1.00x  (0.97 to 1.02)
+  ours 0.1                     264.7 ns    0.40x  (0.40 to 0.42)
+  ours 0.2                       6.4 ns   16.48x  (16.30 to 16.69)  extra copies in 1 to 1 of 1000
+  ours 0.2 + 11 ordinary         7.9 ns   13.44x  (13.26 to 13.73)  extra copies in 1 to 1 of 1000
+  variant: bucket after lock     6.7 ns   15.84x  (15.70 to 16.20)  extra copies in 1 to 1 of 1000
+  variant: copies sooner         6.6 ns   16.18x  (15.98 to 16.76)  extra copies in 1 to 1 of 1000
+  variant: copy by thread       10.0 ns   10.82x  (10.13 to 11.55)  extra copies in 1 to 1 of 1000
+  variant: lock without looking     6.6 ns   16.16x  (15.99 to 16.50)  extra copies in 1 to 1 of 1000
+  variant: rare code inline      7.0 ns   15.24x  (15.06 to 15.57)  extra copies in 1 to 1 of 1000
+5% busy, 4 thread(s)
+  prometheus-cpp                22.4 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          22.5 ns    1.00x  (0.99 to 1.03)
+  ours 0.1                      46.9 ns    0.48x  (0.47 to 0.49)
+  ours 0.2                       7.8 ns    2.87x  (2.83 to 2.89)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary         9.8 ns    2.27x  (2.25 to 2.32)  extra copies in 50 to 50 of 1000
+  variant: bucket after lock     7.9 ns    2.83x  (2.79 to 2.87)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         7.8 ns    2.88x  (2.86 to 2.94)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        7.2 ns    3.08x  (3.07 to 3.14)  extra copies in 50 to 50 of 1000
+  variant: lock without looking     7.8 ns    2.85x  (2.82 to 2.91)  extra copies in 50 to 50 of 1000
+  variant: rare code inline      8.4 ns    2.67x  (2.65 to 2.71)  extra copies in 50 to 50 of 1000
+5% busy, 8 thread(s)
+  prometheus-cpp                21.9 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          22.0 ns    1.00x  (0.98 to 1.01)
+  ours 0.1                      47.2 ns    0.46x  (0.45 to 0.47)
+  ours 0.2                       7.9 ns    2.79x  (2.72 to 2.80)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary         9.9 ns    2.21x  (2.13 to 2.24)  extra copies in 50 to 50 of 1000
+  variant: bucket after lock     8.0 ns    2.73x  (2.67 to 2.75)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         7.9 ns    2.78x  (2.72 to 2.81)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        8.0 ns    2.71x  (2.56 to 2.75)  extra copies in 50 to 50 of 1000
+  variant: lock without looking     7.9 ns    2.76x  (2.69 to 2.79)  extra copies in 50 to 50 of 1000
+  variant: rare code inline      8.5 ns    2.59x  (2.51 to 2.61)  extra copies in 50 to 50 of 1000
+5% busy, 20 thread(s)
+  prometheus-cpp                22.0 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          21.9 ns    1.01x  (0.98 to 1.03)
+  ours 0.1                      48.6 ns    0.45x  (0.45 to 0.46)
+  ours 0.2                       8.1 ns    2.72x  (2.69 to 2.76)  extra copies in 50 to 50 of 1000
+  ours 0.2 + 11 ordinary        10.2 ns    2.17x  (2.14 to 2.19)  extra copies in 50 to 50 of 1000
+  variant: bucket after lock     8.3 ns    2.67x  (2.63 to 2.71)  extra copies in 50 to 50 of 1000
+  variant: copies sooner         8.1 ns    2.71x  (2.67 to 2.76)  extra copies in 50 to 50 of 1000
+  variant: copy by thread        9.1 ns    2.40x  (2.34 to 2.46)  extra copies in 50 to 50 of 1000
+  variant: lock without looking     8.2 ns    2.69x  (2.67 to 2.72)  extra copies in 50 to 50 of 1000
+  variant: rare code inline      8.7 ns    2.55x  (2.52 to 2.58)  extra copies in 50 to 50 of 1000
+even, 8 thread(s)
+  prometheus-cpp                14.8 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          14.8 ns    1.00x  (0.99 to 1.01)
+  ours 0.1                      39.3 ns    0.38x  (0.37 to 0.38)
+  ours 0.2                      11.4 ns    1.29x  (1.29 to 1.30)
+  ours 0.2 + 11 ordinary        12.8 ns    1.15x  (1.15 to 1.16)
+  variant: bucket after lock    11.4 ns    1.30x  (1.28 to 1.30)
+  variant: copies sooner        11.4 ns    1.30x  (1.29 to 1.30)  extra copies in 0 to 3 of 1000
+  variant: copy by thread       11.4 ns    1.30x  (1.30 to 1.31)
+  variant: lock without looking    11.2 ns    1.32x  (1.32 to 1.33)
+  variant: rare code inline     12.8 ns    1.16x  (1.15 to 1.16)
+even, 20 thread(s)
+  prometheus-cpp                14.8 ns    1.00x  (1.00 to 1.00)
+  prometheus-cpp again          14.9 ns    1.00x  (0.99 to 1.01)
+  ours 0.1                      41.2 ns    0.36x  (0.36 to 0.36)
+  ours 0.2                      12.2 ns    1.22x  (1.21 to 1.23)
+  ours 0.2 + 11 ordinary        13.4 ns    1.10x  (1.10 to 1.12)
+  variant: bucket after lock    12.2 ns    1.22x  (1.21 to 1.24)
+  variant: copies sooner        12.2 ns    1.22x  (1.22 to 1.24)  extra copies in 0 to 11 of 1000
+  variant: copy by thread       12.2 ns    1.22x  (1.21 to 1.25)
+  variant: lock without looking    11.9 ns    1.25x  (1.24 to 1.26)
+  variant: rare code inline     13.7 ns    1.09x  (1.08 to 1.10)

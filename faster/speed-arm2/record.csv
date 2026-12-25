@@ -1,641 +1,1801 @@
 load,threads,block,version,ns_per_value,crowded
-one thread,1,0,variant: copy by thread,13.026,0
-one thread,1,0,ours 0.2,13.024,0
-one thread,1,0,prometheus-cpp,34.921,0
-one thread,1,0,variant: copies sooner,13.062,0
-one thread,1,0,ours 0.2 + 11 ordinary,13.452,0
-one thread,1,0,prometheus-cpp again,35.000,0
-one thread,1,0,variant: rare code inline,14.353,0
-one thread,1,0,ours 0.1,39.465,0
-one thread,1,1,variant: copy by thread,13.031,0
-one thread,1,1,variant: copies sooner,13.068,0
-one thread,1,1,ours 0.2,13.043,0
-one thread,1,1,ours 0.2 + 11 ordinary,13.508,0
-one thread,1,1,variant: rare code inline,14.366,0
-one thread,1,1,prometheus-cpp again,34.938,0
-one thread,1,1,ours 0.1,39.504,0
-one thread,1,1,prometheus-cpp,37.720,0
-one thread,1,2,variant: copies sooner,13.060,0
-one thread,1,2,variant: rare code inline,14.367,0
-one thread,1,2,ours 0.2 + 11 ordinary,13.478,0
-one thread,1,2,ours 0.1,39.504,0
-one thread,1,2,prometheus-cpp again,34.812,0
-one thread,1,2,variant: copy by thread,13.041,0
-one thread,1,2,ours 0.2,13.032,0
-one thread,1,2,prometheus-cpp,34.912,0
-one thread,1,3,variant: rare code inline,14.378,0
-one thread,1,3,ours 0.2 + 11 ordinary,13.506,0
-one thread,1,3,ours 0.2,13.048,0
-one thread,1,3,prometheus-cpp,34.909,0
-one thread,1,3,ours 0.1,39.464,0
-one thread,1,3,variant: copies sooner,13.060,0
-one thread,1,3,prometheus-cpp again,37.826,0
-one thread,1,3,variant: copy by thread,13.038,0
-one thread,1,4,ours 0.2 + 11 ordinary,13.474,0
-one thread,1,4,prometheus-cpp again,34.847,0
-one thread,1,4,variant: copies sooner,13.066,0
-one thread,1,4,variant: copy by thread,13.033,0
-one thread,1,4,variant: rare code inline,14.370,0
-one thread,1,4,prometheus-cpp,34.573,0
-one thread,1,4,ours 0.2,13.035,0
-one thread,1,4,ours 0.1,39.459,0
-one thread,1,5,ours 0.2 + 11 ordinary,13.513,0
-one thread,1,5,prometheus-cpp,34.952,0
-one thread,1,5,ours 0.1,39.459,0
-one thread,1,5,variant: rare code inline,14.355,0
-one thread,1,5,variant: copies sooner,13.065,0
-one thread,1,5,prometheus-cpp again,34.543,0
-one thread,1,5,ours 0.2,13.048,0
-one thread,1,5,variant: copy by thread,13.042,0
-one thread,1,6,variant: copy by thread,13.031,0
-one thread,1,6,ours 0.2 + 11 ordinary,13.474,0
-one thread,1,6,prometheus-cpp,34.614,0
-one thread,1,6,prometheus-cpp again,34.592,0
-one thread,1,6,variant: copies sooner,13.066,0
-one thread,1,6,ours 0.2,13.025,0
-one thread,1,6,ours 0.1,39.445,0
-one thread,1,6,variant: rare code inline,14.362,0
-one thread,1,7,ours 0.2,13.039,0
-one thread,1,7,prometheus-cpp again,34.904,0
-one thread,1,7,variant: rare code inline,14.356,0
-one thread,1,7,prometheus-cpp,37.661,0
-one thread,1,7,variant: copy by thread,13.050,0
-one thread,1,7,variant: copies sooner,13.065,0
-one thread,1,7,ours 0.2 + 11 ordinary,13.520,0
-one thread,1,7,ours 0.1,39.540,0
-one thread,1,8,variant: copy by thread,13.034,0
-one thread,1,8,prometheus-cpp,34.855,0
-one thread,1,8,variant: rare code inline,14.368,0
-one thread,1,8,variant: copies sooner,13.070,0
-one thread,1,8,ours 0.1,39.422,0
-one thread,1,8,ours 0.2,13.036,0
-one thread,1,8,prometheus-cpp again,37.840,0
-one thread,1,8,ours 0.2 + 11 ordinary,13.495,0
-one thread,1,9,ours 0.2,13.029,0
-one thread,1,9,prometheus-cpp again,35.030,0
-one thread,1,9,variant: copy by thread,13.038,0
-one thread,1,9,ours 0.1,39.496,0
-one thread,1,9,ours 0.2 + 11 ordinary,13.516,0
-one thread,1,9,variant: rare code inline,14.361,0
-one thread,1,9,variant: copies sooner,13.067,0
-one thread,1,9,prometheus-cpp,37.743,0
-one thread,1,10,ours 0.2 + 11 ordinary,13.470,0
-one thread,1,10,prometheus-cpp,35.016,0
-one thread,1,10,variant: copy by thread,13.036,0
-one thread,1,10,variant: copies sooner,13.064,0
-one thread,1,10,variant: rare code inline,14.357,0
-one thread,1,10,prometheus-cpp again,34.611,0
-one thread,1,10,ours 0.1,39.446,0
-one thread,1,10,ours 0.2,13.043,0
-one thread,1,11,ours 0.2 + 11 ordinary,13.507,0
-one thread,1,11,ours 0.2,13.033,0
-one thread,1,11,variant: copies sooner,13.064,0
-one thread,1,11,prometheus-cpp again,34.593,0
-one thread,1,11,prometheus-cpp,37.890,0
-one thread,1,11,ours 0.1,39.472,0
-one thread,1,11,variant: rare code inline,14.354,0
-one thread,1,11,variant: copy by thread,13.031,0
-one thread,1,12,variant: rare code inline,14.356,0
-one thread,1,12,ours 0.2,13.056,0
-one thread,1,12,variant: copies sooner,13.065,0
-one thread,1,12,ours 0.1,39.810,0
-one thread,1,12,ours 0.2 + 11 ordinary,13.485,0
-one thread,1,12,prometheus-cpp,35.029,0
-one thread,1,12,variant: copy by thread,13.032,0
-one thread,1,12,prometheus-cpp again,34.809,0
-one thread,1,13,ours 0.2 + 11 ordinary,13.483,0
-one thread,1,13,ours 0.2,13.013,0
-one thread,1,13,variant: rare code inline,14.370,0
-one thread,1,13,variant: copies sooner,13.057,0
-one thread,1,13,prometheus-cpp,34.668,0
-one thread,1,13,ours 0.1,39.499,0
-one thread,1,13,prometheus-cpp again,35.028,0
-one thread,1,13,variant: copy by thread,13.032,0
-one thread,1,14,variant: copy by thread,13.035,0
-one thread,1,14,ours 0.1,39.450,0
-one thread,1,14,variant: rare code inline,14.366,0
-one thread,1,14,prometheus-cpp,34.980,0
-one thread,1,14,prometheus-cpp again,37.706,0
-one thread,1,14,ours 0.2,13.035,0
-one thread,1,14,variant: copies sooner,13.065,0
-one thread,1,14,ours 0.2 + 11 ordinary,13.485,0
-one thread,1,15,ours 0.2,13.055,0
-one thread,1,15,ours 0.2 + 11 ordinary,13.500,0
-one thread,1,15,variant: copy by thread,13.037,0
-one thread,1,15,variant: copies sooner,13.063,0
-one thread,1,15,variant: rare code inline,14.364,0
-one thread,1,15,prometheus-cpp again,34.915,0
-one thread,1,15,prometheus-cpp,34.960,0
-one thread,1,15,ours 0.1,39.498,0
-one thread,1,16,variant: copy by thread,13.037,0
-one thread,1,16,prometheus-cpp again,34.609,0
-one thread,1,16,ours 0.2,13.032,0
-one thread,1,16,variant: copies sooner,13.063,0
-one thread,1,16,ours 0.1,39.484,0
-one thread,1,16,ours 0.2 + 11 ordinary,13.545,0
-one thread,1,16,prometheus-cpp,34.954,0
-one thread,1,16,variant: rare code inline,14.365,0
-one thread,1,17,variant: copies sooner,13.064,0
-one thread,1,17,variant: copy by thread,13.032,0
-one thread,1,17,ours 0.1,39.427,0
-one thread,1,17,prometheus-cpp again,34.592,0
-one thread,1,17,ours 0.2,13.035,0
-one thread,1,17,prometheus-cpp,34.919,0
-one thread,1,17,variant: rare code inline,14.357,0
-one thread,1,17,ours 0.2 + 11 ordinary,13.542,0
-one thread,1,18,variant: copy by thread,13.036,0
-one thread,1,18,ours 0.2 + 11 ordinary,13.488,0
-one thread,1,18,prometheus-cpp again,34.837,0
-one thread,1,18,variant: rare code inline,14.358,0
-one thread,1,18,prometheus-cpp,34.926,0
-one thread,1,18,ours 0.1,39.430,0
-one thread,1,18,ours 0.2,13.034,0
-one thread,1,18,variant: copies sooner,13.059,0
-one thread,1,19,ours 0.2 + 11 ordinary,13.501,0
-one thread,1,19,variant: copies sooner,13.067,0
-one thread,1,19,ours 0.1,39.440,0
-one thread,1,19,variant: copy by thread,13.032,0
-one thread,1,19,ours 0.2,13.032,0
-one thread,1,19,prometheus-cpp,34.900,0
-one thread,1,19,prometheus-cpp again,37.878,0
-one thread,1,19,variant: rare code inline,14.367,0
-one busy,4,0,prometheus-cpp,179.347,0
-one busy,4,0,ours 0.2,3.795,1
-one busy,4,0,ours 0.1,253.175,0
-one busy,4,0,variant: rare code inline,3.730,1
-one busy,4,0,ours 0.2 + 11 ordinary,3.893,1
-one busy,4,0,variant: copies sooner,3.700,1
-one busy,4,0,variant: copy by thread,3.402,1
-one busy,4,0,prometheus-cpp again,150.139,0
-one busy,4,1,variant: copy by thread,3.419,1
-one busy,4,1,ours 0.2 + 11 ordinary,3.979,1
-one busy,4,1,ours 0.1,246.314,0
-one busy,4,1,prometheus-cpp,165.552,0
-one busy,4,1,prometheus-cpp again,166.064,0
-one busy,4,1,variant: copies sooner,3.712,1
-one busy,4,1,ours 0.2,3.701,1
-one busy,4,1,variant: rare code inline,3.705,1
-one busy,4,2,variant: copy by thread,3.398,1
-one busy,4,2,ours 0.1,256.714,0
-one busy,4,2,prometheus-cpp,151.898,0
-one busy,4,2,ours 0.2 + 11 ordinary,3.885,1
-one busy,4,2,variant: rare code inline,3.700,1
-one busy,4,2,variant: copies sooner,3.698,1
-one busy,4,2,ours 0.2,3.701,1
-one busy,4,2,prometheus-cpp again,156.198,0
-one busy,4,3,prometheus-cpp,217.358,0
-one busy,4,3,variant: rare code inline,3.698,1
-one busy,4,3,ours 0.1,240.069,0
-one busy,4,3,variant: copy by thread,3.399,1
-one busy,4,3,ours 0.2,3.721,1
-one busy,4,3,prometheus-cpp again,199.309,0
-one busy,4,3,ours 0.2 + 11 ordinary,3.890,1
-one busy,4,3,variant: copies sooner,3.707,1
-one busy,4,4,ours 0.2,3.703,1
-one busy,4,4,prometheus-cpp again,231.131,0
-one busy,4,4,prometheus-cpp,152.711,0
-one busy,4,4,ours 0.2 + 11 ordinary,3.896,1
-one busy,4,4,variant: copy by thread,3.395,1
-one busy,4,4,variant: rare code inline,3.694,1
-one busy,4,4,ours 0.1,254.901,0
-one busy,4,4,variant: copies sooner,3.688,1
-one busy,4,5,prometheus-cpp,163.466,0
-one busy,4,5,variant: rare code inline,3.725,1
-one busy,4,5,ours 0.1,242.562,0
-one busy,4,5,variant: copies sooner,3.708,1
-one busy,4,5,prometheus-cpp again,159.767,0
-one busy,4,5,ours 0.2 + 11 ordinary,3.893,1
-one busy,4,5,ours 0.2,3.719,1
-one busy,4,5,variant: copy by thread,3.401,1
-one busy,4,6,prometheus-cpp again,168.610,0
-one busy,4,6,ours 0.1,247.433,0
-one busy,4,6,variant: rare code inline,3.693,1
-one busy,4,6,ours 0.2 + 11 ordinary,3.898,1
-one busy,4,6,ours 0.2,3.708,1
-one busy,4,6,variant: copy by thread,3.403,1
-one busy,4,6,prometheus-cpp,145.025,0
-one busy,4,6,variant: copies sooner,3.686,1
-one busy,4,7,variant: rare code inline,3.693,1
-one busy,4,7,ours 0.1,236.936,0
-one busy,4,7,variant: copy by thread,3.397,1
-one busy,4,7,ours 0.2,3.703,1
-one busy,4,7,prometheus-cpp again,163.154,0
-one busy,4,7,ours 0.2 + 11 ordinary,3.890,1
-one busy,4,7,prometheus-cpp,148.811,0
-one busy,4,7,variant: copies sooner,3.687,1
-one busy,4,8,prometheus-cpp again,153.130,0
-one busy,4,8,ours 0.2 + 11 ordinary,3.888,1
-one busy,4,8,variant: copy by thread,3.400,1
-one busy,4,8,ours 0.1,253.386,0
-one busy,4,8,prometheus-cpp,142.394,0
-one busy,4,8,variant: copies sooner,3.685,1
-one busy,4,8,ours 0.2,3.705,1
-one busy,4,8,variant: rare code inline,3.701,1
-one busy,4,9,ours 0.2,3.721,1
-one busy,4,9,variant: rare code inline,3.693,1
-one busy,4,9,ours 0.1,246.542,0
-one busy,4,9,prometheus-cpp again,181.525,0
-one busy,4,9,variant: copy by thread,3.400,1
-one busy,4,9,prometheus-cpp,154.087,0
-one busy,4,9,ours 0.2 + 11 ordinary,3.891,1
-one busy,4,9,variant: copies sooner,3.733,1
-one busy,4,10,ours 0.2,3.710,1
-one busy,4,10,prometheus-cpp again,225.048,0
-one busy,4,10,variant: rare code inline,3.745,1
-one busy,4,10,variant: copies sooner,3.678,1
-one busy,4,10,ours 0.2 + 11 ordinary,3.894,1
-one busy,4,10,ours 0.1,253.157,0
-one busy,4,10,variant: copy by thread,3.399,1
-one busy,4,10,prometheus-cpp,164.757,0
-one busy,4,11,prometheus-cpp again,154.184,0
-one busy,4,11,variant: copies sooner,3.687,1
-one busy,4,11,ours 0.1,246.375,0
-one busy,4,11,ours 0.2,3.714,1
-one busy,4,11,variant: rare code inline,3.718,1
-one busy,4,11,ours 0.2 + 11 ordinary,3.898,1
-one busy,4,11,prometheus-cpp,138.926,0
-one busy,4,11,variant: copy by thread,3.402,1
-one busy,4,12,variant: copy by thread,3.394,1
-one busy,4,12,variant: rare code inline,3.700,1
-one busy,4,12,prometheus-cpp again,162.703,0
-one busy,4,12,ours 0.1,255.631,0
-one busy,4,12,prometheus-cpp,190.037,0
-one busy,4,12,variant: copies sooner,3.687,1
-one busy,4,12,ours 0.2,3.727,1
-one busy,4,12,ours 0.2 + 11 ordinary,3.894,1
-one busy,4,13,prometheus-cpp,154.176,0
-one busy,4,13,variant: rare code inline,3.692,1
-one busy,4,13,variant: copies sooner,3.678,1
-one busy,4,13,ours 0.2 + 11 ordinary,3.894,1
-one busy,4,13,ours 0.1,245.876,0
-one busy,4,13,variant: copy by thread,3.400,1
-one busy,4,13,prometheus-cpp again,180.395,0
-one busy,4,13,ours 0.2,3.706,1
-one busy,4,14,variant: copies sooner,3.706,1
-one busy,4,14,variant: copy by thread,3.433,1
-one busy,4,14,prometheus-cpp,155.138,0
-one busy,4,14,ours 0.1,254.805,0
-one busy,4,14,variant: rare code inline,3.700,1
-one busy,4,14,ours 0.2 + 11 ordinary,3.892,1
-one busy,4,14,prometheus-cpp again,184.533,0
-one busy,4,14,ours 0.2,3.705,1
-one busy,4,15,variant: rare code inline,3.853,1
-one busy,4,15,ours 0.2 + 11 ordinary,3.889,1
-one busy,4,15,ours 0.1,243.498,0
-one busy,4,15,prometheus-cpp,202.561,0
-one busy,4,15,variant: copies sooner,3.685,1
-one busy,4,15,ours 0.2,3.705,1
-one busy,4,15,prometheus-cpp again,182.560,0
-one busy,4,15,variant: copy by thread,3.410,1
-one busy,4,16,prometheus-cpp,157.453,0
-one busy,4,16,variant: copies sooner,3.705,1
-one busy,4,16,prometheus-cpp again,153.400,0
-one busy,4,16,variant: copy by thread,3.455,1
-one busy,4,16,ours 0.1,251.301,0
-one busy,4,16,ours 0.2,3.701,1
-one busy,4,16,variant: rare code inline,3.701,1
-one busy,4,16,ours 0.2 + 11 ordinary,3.890,1
-one busy,4,17,variant: rare code inline,3.693,1
-one busy,4,17,prometheus-cpp again,146.740,0
-one busy,4,17,ours 0.2,3.702,1
-one busy,4,17,ours 0.2 + 11 ordinary,3.938,1
-one busy,4,17,prometheus-cpp,157.099,0
-one busy,4,17,variant: copy by thread,3.398,1
-one busy,4,17,ours 0.1,232.900,0
-one busy,4,17,variant: copies sooner,3.687,1
-one busy,4,18,variant: copies sooner,3.685,1
-one busy,4,18,prometheus-cpp again,157.840,0
-one busy,4,18,variant: copy by thread,3.396,1
-one busy,4,18,ours 0.1,246.768,0
-one busy,4,18,ours 0.2 + 11 ordinary,3.887,1
-one busy,4,18,ours 0.2,3.784,1
-one busy,4,18,prometheus-cpp,157.695,0
-one busy,4,18,variant: rare code inline,3.717,1
-one busy,4,19,ours 0.2 + 11 ordinary,3.914,1
-one busy,4,19,variant: rare code inline,3.692,1
-one busy,4,19,ours 0.2,3.711,1
-one busy,4,19,variant: copy by thread,3.399,1
-one busy,4,19,variant: copies sooner,3.681,1
-one busy,4,19,ours 0.1,248.835,0
-one busy,4,19,prometheus-cpp,183.798,0
-one busy,4,19,prometheus-cpp again,156.736,0
-one busy,8,0,prometheus-cpp again,321.985,0
-one busy,8,0,ours 0.2,3.701,1
-one busy,8,0,variant: copy by thread,4.730,1
-one busy,8,0,variant: copies sooner,3.698,1
-one busy,8,0,prometheus-cpp,306.446,0
-one busy,8,0,ours 0.1,294.257,0
-one busy,8,0,variant: rare code inline,3.699,1
-one busy,8,0,ours 0.2 + 11 ordinary,3.892,1
-one busy,8,1,ours 0.1,285.282,0
-one busy,8,1,variant: rare code inline,3.696,1
-one busy,8,1,ours 0.2,3.706,1
-one busy,8,1,prometheus-cpp,290.199,0
-one busy,8,1,variant: copy by thread,4.882,1
-one busy,8,1,ours 0.2 + 11 ordinary,3.930,1
-one busy,8,1,variant: copies sooner,3.688,1
-one busy,8,1,prometheus-cpp again,349.057,0
-one busy,8,2,prometheus-cpp again,315.270,0
-one busy,8,2,variant: rare code inline,3.699,1
-one busy,8,2,ours 0.2 + 11 ordinary,3.915,1
-one busy,8,2,prometheus-cpp,356.375,0
-one busy,8,2,ours 0.2,3.727,1
-one busy,8,2,variant: copies sooner,3.716,1
-one busy,8,2,variant: copy by thread,5.540,1
-one busy,8,2,ours 0.1,320.073,0
-one busy,8,3,variant: rare code inline,3.698,1
-one busy,8,3,ours 0.2,3.712,1
-one busy,8,3,variant: copy by thread,4.945,1
-one busy,8,3,prometheus-cpp again,294.585,0
-one busy,8,3,prometheus-cpp,294.896,0
-one busy,8,3,ours 0.2 + 11 ordinary,3.907,1
-one busy,8,3,variant: copies sooner,3.693,1
-one busy,8,3,ours 0.1,285.057,0
-one busy,8,4,variant: copy by thread,5.012,1
-one busy,8,4,variant: rare code inline,3.706,1
-one busy,8,4,ours 0.2 + 11 ordinary,3.937,1
-one busy,8,4,prometheus-cpp again,305.466,0
-one busy,8,4,ours 0.1,292.992,0
-one busy,8,4,ours 0.2,3.733,1
-one busy,8,4,prometheus-cpp,281.256,0
-one busy,8,4,variant: copies sooner,3.708,1
-one busy,8,5,ours 0.2 + 11 ordinary,3.923,1
-one busy,8,5,prometheus-cpp again,315.266,0
-one busy,8,5,ours 0.2,3.716,1
-one busy,8,5,variant: rare code inline,3.739,1
-one busy,8,5,variant: copy by thread,5.127,1
-one busy,8,5,ours 0.1,282.707,0
-one busy,8,5,variant: copies sooner,3.711,1
-one busy,8,5,prometheus-cpp,364.881,0
-one busy,8,6,variant: copy by thread,4.819,1
-one busy,8,6,variant: rare code inline,3.732,1
-one busy,8,6,variant: copies sooner,3.698,1
-one busy,8,6,prometheus-cpp again,289.683,0
-one busy,8,6,prometheus-cpp,354.477,0
-one busy,8,6,ours 0.1,301.721,0
-one busy,8,6,ours 0.2 + 11 ordinary,3.903,1
-one busy,8,6,ours 0.2,3.704,1
-one busy,8,7,variant: rare code inline,3.703,1
-one busy,8,7,ours 0.2,3.715,1
-one busy,8,7,ours 0.1,290.197,0
-one busy,8,7,prometheus-cpp,287.800,0
-one busy,8,7,ours 0.2 + 11 ordinary,3.891,1
-one busy,8,7,variant: copies sooner,3.732,1
-one busy,8,7,prometheus-cpp again,327.342,0
-one busy,8,7,variant: copy by thread,5.485,1
-one busy,8,8,prometheus-cpp again,300.733,0
-one busy,8,8,variant: copies sooner,3.690,1
-one busy,8,8,variant: copy by thread,4.942,1
-one busy,8,8,ours 0.1,296.198,0
-one busy,8,8,ours 0.2 + 11 ordinary,3.915,1
-one busy,8,8,variant: rare code inline,3.700,1
-one busy,8,8,prometheus-cpp,312.395,0
-one busy,8,8,ours 0.2,3.818,1
-one busy,8,9,ours 0.2,3.709,1
-one busy,8,9,ours 0.1,296.163,0
-one busy,8,9,prometheus-cpp,322.878,0
-one busy,8,9,ours 0.2 + 11 ordinary,3.916,1
-one busy,8,9,prometheus-cpp again,292.371,0
-one busy,8,9,variant: rare code inline,3.708,1
-one busy,8,9,variant: copies sooner,3.794,1
-one busy,8,9,variant: copy by thread,5.130,1
-one busy,8,10,ours 0.2,3.769,1
-one busy,8,10,prometheus-cpp,293.630,0
-one busy,8,10,variant: copy by thread,5.327,1
-one busy,8,10,ours 0.2 + 11 ordinary,3.944,1
-one busy,8,10,variant: copies sooner,3.708,1
-one busy,8,10,ours 0.1,295.525,0
-one busy,8,10,prometheus-cpp again,320.062,0
-one busy,8,10,variant: rare code inline,3.702,1
-one busy,8,11,prometheus-cpp,353.560,0
-one busy,8,11,variant: copy by thread,4.114,1
-one busy,8,11,variant: rare code inline,3.750,1
-one busy,8,11,ours 0.1,313.825,0
-one busy,8,11,prometheus-cpp again,318.083,0
-one busy,8,11,ours 0.2,3.708,1
-one busy,8,11,variant: copies sooner,3.692,1
-one busy,8,11,ours 0.2 + 11 ordinary,3.913,1
-one busy,8,12,ours 0.2 + 11 ordinary,3.897,1
-one busy,8,12,variant: copy by thread,5.193,1
-one busy,8,12,variant: copies sooner,3.701,1
-one busy,8,12,prometheus-cpp again,345.667,0
-one busy,8,12,prometheus-cpp,325.778,0
-one busy,8,12,ours 0.1,311.986,0
-one busy,8,12,variant: rare code inline,3.721,1
-one busy,8,12,ours 0.2,3.708,1
-one busy,8,13,prometheus-cpp,304.398,0
-one busy,8,13,prometheus-cpp again,289.582,0
-one busy,8,13,ours 0.2 + 11 ordinary,3.908,1
-one busy,8,13,variant: copies sooner,3.684,1
-one busy,8,13,variant: copy by thread,5.105,1
-one busy,8,13,ours 0.1,303.722,0
-one busy,8,13,ours 0.2,3.700,1
-one busy,8,13,variant: rare code inline,3.709,1
-one busy,8,14,prometheus-cpp again,332.105,0
-one busy,8,14,variant: copy by thread,4.277,1
-one busy,8,14,ours 0.1,296.811,0
-one busy,8,14,prometheus-cpp,364.390,0
-one busy,8,14,variant: copies sooner,3.696,1
-one busy,8,14,ours 0.2 + 11 ordinary,3.916,1
-one busy,8,14,variant: rare code inline,3.707,1
-one busy,8,14,ours 0.2,3.745,1
-one busy,8,15,variant: copy by thread,5.442,1
-one busy,8,15,prometheus-cpp,314.181,0
-one busy,8,15,ours 0.1,311.688,0
-one busy,8,15,prometheus-cpp again,292.370,0
-one busy,8,15,ours 0.2 + 11 ordinary,3.905,1
-one busy,8,15,ours 0.2,3.709,1
-one busy,8,15,variant: rare code inline,3.727,1
-one busy,8,15,variant: copies sooner,3.701,1
-one busy,8,16,variant: copies sooner,3.695,1
-one busy,8,16,ours 0.2 + 11 ordinary,3.944,1
-one busy,8,16,variant: rare code inline,3.788,1
-one busy,8,16,ours 0.2,3.713,1
-one busy,8,16,prometheus-cpp,349.949,0
-one busy,8,16,variant: copy by thread,4.925,1
-one busy,8,16,ours 0.1,301.714,0
-one busy,8,16,prometheus-cpp again,357.722,0
-one busy,8,17,variant: rare code inline,3.717,1
-one busy,8,17,ours 0.1,294.580,0
-one busy,8,17,variant: copy by thread,4.637,1
-one busy,8,17,prometheus-cpp again,281.255,0
-one busy,8,17,variant: copies sooner,3.685,1
-one busy,8,17,ours 0.2,3.709,1
-one busy,8,17,ours 0.2 + 11 ordinary,3.985,1
-one busy,8,17,prometheus-cpp,339.958,0
-one busy,8,18,variant: rare code inline,3.707,1
-one busy,8,18,variant: copy by thread,5.796,1
-one busy,8,18,prometheus-cpp,265.695,0
-one busy,8,18,ours 0.2 + 11 ordinary,3.920,1
-one busy,8,18,ours 0.1,304.067,0
-one busy,8,18,variant: copies sooner,3.719,1
-one busy,8,18,prometheus-cpp again,355.406,0
-one busy,8,18,ours 0.2,3.730,1
-one busy,8,19,variant: copies sooner,3.684,1
-one busy,8,19,ours 0.2,3.708,1
-one busy,8,19,variant: copy by thread,4.763,1
-one busy,8,19,ours 0.2 + 11 ordinary,3.898,1
-one busy,8,19,ours 0.1,304.843,0
-one busy,8,19,variant: rare code inline,3.705,1
-one busy,8,19,prometheus-cpp again,299.403,0
-one busy,8,19,prometheus-cpp,318.630,0
-one busy,20,0,ours 0.2 + 11 ordinary,3.926,1
-one busy,20,0,prometheus-cpp,308.175,0
-one busy,20,0,variant: copy by thread,4.756,1
-one busy,20,0,prometheus-cpp again,316.372,0
-one busy,20,0,variant: copies sooner,3.703,1
-one busy,20,0,ours 0.1,313.737,0
-one busy,20,0,ours 0.2,3.779,1
-one busy,20,0,variant: rare code inline,3.720,1
-one busy,20,1,prometheus-cpp again,342.603,0
-one busy,20,1,variant: copies sooner,3.752,1
-one busy,20,1,ours 0.2,3.725,1
-one busy,20,1,variant: copy by thread,5.625,1
-one busy,20,1,ours 0.1,310.982,0
-one busy,20,1,prometheus-cpp,341.224,0
-one busy,20,1,variant: rare code inline,3.681,1
-one busy,20,1,ours 0.2 + 11 ordinary,3.911,1
-one busy,20,2,variant: copy by thread,5.511,1
-one busy,20,2,ours 0.2,3.731,1
-one busy,20,2,ours 0.1,299.623,0
-one busy,20,2,prometheus-cpp again,393.757,0
-one busy,20,2,variant: copies sooner,3.715,1
-one busy,20,2,variant: rare code inline,3.751,1
-one busy,20,2,ours 0.2 + 11 ordinary,3.899,1
-one busy,20,2,prometheus-cpp,296.488,0
-one busy,20,3,variant: copy by thread,5.304,1
-one busy,20,3,ours 0.2,3.677,1
-one busy,20,3,variant: copies sooner,3.706,1
-one busy,20,3,variant: rare code inline,3.846,1
-one busy,20,3,ours 0.1,292.304,0
-one busy,20,3,prometheus-cpp,307.135,0
-one busy,20,3,ours 0.2 + 11 ordinary,3.919,1
-one busy,20,3,prometheus-cpp again,354.020,0
-one busy,20,4,ours 0.1,309.562,0
-one busy,20,4,variant: copy by thread,6.176,1
-one busy,20,4,prometheus-cpp,350.192,0
-one busy,20,4,ours 0.2 + 11 ordinary,3.931,1
-one busy,20,4,variant: copies sooner,3.703,1
-one busy,20,4,prometheus-cpp again,316.368,0
-one busy,20,4,variant: rare code inline,3.708,1
-one busy,20,4,ours 0.2,3.746,1
-one busy,20,5,prometheus-cpp again,377.461,0
-one busy,20,5,prometheus-cpp,337.437,0
-one busy,20,5,ours 0.1,316.367,0
-one busy,20,5,ours 0.2 + 11 ordinary,3.907,1
-one busy,20,5,ours 0.2,3.726,1
-one busy,20,5,variant: rare code inline,3.719,1
-one busy,20,5,variant: copies sooner,3.708,1
-one busy,20,5,variant: copy by thread,5.624,1
-one busy,20,6,prometheus-cpp,403.640,0
-one busy,20,6,ours 0.2 + 11 ordinary,3.925,1
-one busy,20,6,prometheus-cpp again,354.481,0
-one busy,20,6,variant: copy by thread,4.602,1
-one busy,20,6,variant: copies sooner,3.778,1
-one busy,20,6,variant: rare code inline,3.706,1
-one busy,20,6,ours 0.1,301.753,0
-one busy,20,6,ours 0.2,3.723,1
-one busy,20,7,variant: rare code inline,3.714,1
-one busy,20,7,prometheus-cpp again,298.112,0
-one busy,20,7,ours 0.2,3.725,1
-one busy,20,7,variant: copy by thread,7.448,1
-one busy,20,7,variant: copies sooner,3.712,1
-one busy,20,7,ours 0.2 + 11 ordinary,3.938,1
-one busy,20,7,prometheus-cpp,328.520,0
-one busy,20,7,ours 0.1,300.721,0
-one busy,20,8,ours 0.2 + 11 ordinary,3.860,1
-one busy,20,8,variant: copy by thread,4.997,1
-one busy,20,8,variant: copies sooner,3.757,1
-one busy,20,8,prometheus-cpp,321.956,0
-one busy,20,8,ours 0.1,318.730,0
-one busy,20,8,variant: rare code inline,3.703,1
-one busy,20,8,prometheus-cpp again,311.453,0
-one busy,20,8,ours 0.2,3.748,1
-one busy,20,9,ours 0.2 + 11 ordinary,3.936,1
-one busy,20,9,ours 0.1,311.685,0
-one busy,20,9,variant: copies sooner,3.766,1
-one busy,20,9,variant: copy by thread,6.470,1
-one busy,20,9,variant: rare code inline,3.754,1
-one busy,20,9,prometheus-cpp,341.664,0
-one busy,20,9,ours 0.2,3.817,1
-one busy,20,9,prometheus-cpp again,355.862,0
-one busy,20,10,ours 0.2 + 11 ordinary,3.960,1
-one busy,20,10,prometheus-cpp again,304.401,0
-one busy,20,10,variant: copies sooner,3.698,1
-one busy,20,10,ours 0.2,3.946,1
-one busy,20,10,prometheus-cpp,367.322,0
-one busy,20,10,ours 0.1,325.783,0
-one busy,20,10,variant: copy by thread,5.417,1
-one busy,20,10,variant: rare code inline,3.718,1
-one busy,20,11,prometheus-cpp,345.963,0
-one busy,20,11,variant: copy by thread,5.363,1
-one busy,20,11,ours 0.2,3.651,1
-one busy,20,11,prometheus-cpp again,369.806,0
-one busy,20,11,variant: copies sooner,3.702,1
-one busy,20,11,variant: rare code inline,3.748,1
-one busy,20,11,ours 0.1,307.490,0
-one busy,20,11,ours 0.2 + 11 ordinary,3.952,1
-one busy,20,12,variant: rare code inline,3.712,1
-one busy,20,12,prometheus-cpp,329.329,0
-one busy,20,12,variant: copies sooner,3.589,1
-one busy,20,12,ours 0.2 + 11 ordinary,3.949,1
-one busy,20,12,prometheus-cpp again,361.669,0
-one busy,20,12,ours 0.2,3.634,1
-one busy,20,12,variant: copy by thread,5.551,1
-one busy,20,12,ours 0.1,317.365,0
-one busy,20,13,variant: copy by thread,4.942,1
-one busy,20,13,variant: copies sooner,3.751,1
-one busy,20,13,ours 0.2,3.739,1
-one busy,20,13,prometheus-cpp,250.380,0
-one busy,20,13,ours 0.2 + 11 ordinary,3.939,1
-one busy,20,13,prometheus-cpp again,397.760,0
-one busy,20,13,variant: rare code inline,3.746,1
-one busy,20,13,ours 0.1,321.195,0
-one busy,20,14,prometheus-cpp,271.493,0
-one busy,20,14,variant: copy by thread,5.830,1
-one busy,20,14,ours 0.2,3.733,1
-one busy,20,14,prometheus-cpp again,223.401,0
-one busy,20,14,variant: rare code inline,3.785,1
-one busy,20,14,ours 0.1,295.060,0
-one busy,20,14,ours 0.2 + 11 ordinary,4.603,1
-one busy,20,14,variant: copies sooner,3.721,1
-one busy,20,15,variant: copy by thread,4.710,1
-one busy,20,15,ours 0.2,3.718,1
-one busy,20,15,prometheus-cpp,294.903,0
-one busy,20,15,ours 0.1,288.677,0
-one busy,20,15,prometheus-cpp again,282.443,0
-one busy,20,15,ours 0.2 + 11 ordinary,3.943,1
-one busy,20,15,variant: rare code inline,3.717,1
-one busy,20,15,variant: copies sooner,3.713,1
-one busy,20,16,prometheus-cpp,273.389,0
-one busy,20,16,variant: copies sooner,3.692,1
-one busy,20,16,ours 0.2 + 11 ordinary,3.911,1
-one busy,20,16,ours 0.1,300.078,0
-one busy,20,16,ours 0.2,3.569,1
-one busy,20,16,prometheus-cpp again,374.874,0
-one busy,20,16,variant: rare code inline,3.750,1
-one busy,20,16,variant: copy by thread,5.082,1
-one busy,20,17,variant: copies sooner,3.725,1
-one busy,20,17,variant: rare code inline,3.593,1
-one busy,20,17,ours 0.1,310.272,0
-one busy,20,17,prometheus-cpp,353.108,0
-one busy,20,17,ours 0.2 + 11 ordinary,3.908,1
-one busy,20,17,variant: copy by thread,5.682,1
-one busy,20,17,ours 0.2,3.675,1
-one busy,20,17,prometheus-cpp again,367.329,0
-one busy,20,18,ours 0.2 + 11 ordinary,3.980,1
-one busy,20,18,variant: copy by thread,4.901,1
-one busy,20,18,prometheus-cpp,380.613,0
-one busy,20,18,variant: rare code inline,3.644,1
-one busy,20,18,ours 0.2,3.718,1
-one busy,20,18,variant: copies sooner,3.704,1
-one busy,20,18,prometheus-cpp again,286.857,0
-one busy,20,18,ours 0.1,314.918,0
-one busy,20,19,ours 0.2 + 11 ordinary,3.952,1
-one busy,20,19,prometheus-cpp again,421.014,0
-one busy,20,19,ours 0.1,290.517,0
-one busy,20,19,ours 0.2,3.770,1
-one busy,20,19,variant: rare code inline,3.724,1
-one busy,20,19,prometheus-cpp,321.768,0
-one busy,20,19,variant: copies sooner,3.707,1
+one thread,1,0,variant: copies sooner,13.312,0
+one thread,1,0,variant: lock without looking,13.224,0
+one thread,1,0,ours 0.1,38.559,0
+one thread,1,0,prometheus-cpp again,35.489,0
+one thread,1,0,ours 0.2 + 11 ordinary,13.723,0
+one thread,1,0,variant: rare code inline,13.373,0
+one thread,1,0,ours 0.2,13.310,0
+one thread,1,0,prometheus-cpp,35.477,0
+one thread,1,0,variant: copy by thread,13.312,0
+one thread,1,0,variant: bucket after lock,13.121,0
+one thread,1,1,prometheus-cpp,35.280,0
+one thread,1,1,variant: bucket after lock,13.130,0
+one thread,1,1,variant: copies sooner,13.303,0
+one thread,1,1,ours 0.2 + 11 ordinary,13.717,0
+one thread,1,1,ours 0.1,37.365,0
+one thread,1,1,ours 0.2,13.317,0
+one thread,1,1,prometheus-cpp again,37.022,0
+one thread,1,1,variant: lock without looking,13.244,0
+one thread,1,1,variant: copy by thread,13.310,0
+one thread,1,1,variant: rare code inline,13.370,0
+one thread,1,2,prometheus-cpp,35.463,0
+one thread,1,2,variant: bucket after lock,13.132,0
+one thread,1,2,variant: rare code inline,13.366,0
+one thread,1,2,variant: copy by thread,13.309,0
+one thread,1,2,variant: copies sooner,13.312,0
+one thread,1,2,ours 0.2,13.308,0
+one thread,1,2,ours 0.2 + 11 ordinary,13.718,0
+one thread,1,2,prometheus-cpp again,35.476,0
+one thread,1,2,variant: lock without looking,13.226,0
+one thread,1,2,ours 0.1,38.543,0
+one thread,1,3,variant: copies sooner,13.324,0
+one thread,1,3,variant: lock without looking,13.226,0
+one thread,1,3,ours 0.1,37.457,0
+one thread,1,3,variant: rare code inline,13.389,0
+one thread,1,3,prometheus-cpp again,35.564,0
+one thread,1,3,prometheus-cpp,35.507,0
+one thread,1,3,ours 0.2,13.308,0
+one thread,1,3,variant: copy by thread,13.314,0
+one thread,1,3,variant: bucket after lock,13.128,0
+one thread,1,3,ours 0.2 + 11 ordinary,13.727,0
+one thread,1,4,variant: rare code inline,13.391,0
+one thread,1,4,variant: bucket after lock,13.125,0
+one thread,1,4,variant: copies sooner,13.306,0
+one thread,1,4,ours 0.2 + 11 ordinary,13.688,0
+one thread,1,4,variant: lock without looking,13.251,0
+one thread,1,4,ours 0.2,13.311,0
+one thread,1,4,prometheus-cpp again,35.394,0
+one thread,1,4,ours 0.1,38.536,0
+one thread,1,4,variant: copy by thread,13.315,0
+one thread,1,4,prometheus-cpp,35.485,0
+one thread,1,5,variant: bucket after lock,13.113,0
+one thread,1,5,variant: lock without looking,13.232,0
+one thread,1,5,prometheus-cpp again,36.802,0
+one thread,1,5,ours 0.1,37.673,0
+one thread,1,5,ours 0.2 + 11 ordinary,13.682,0
+one thread,1,5,prometheus-cpp,35.263,0
+one thread,1,5,ours 0.2,13.310,0
+one thread,1,5,variant: copy by thread,13.316,0
+one thread,1,5,variant: copies sooner,13.308,0
+one thread,1,5,variant: rare code inline,13.451,0
+one thread,1,6,variant: copies sooner,13.315,0
+one thread,1,6,prometheus-cpp again,35.458,0
+one thread,1,6,ours 0.2,13.314,0
+one thread,1,6,variant: bucket after lock,13.127,0
+one thread,1,6,variant: lock without looking,13.243,0
+one thread,1,6,ours 0.2 + 11 ordinary,13.712,0
+one thread,1,6,variant: rare code inline,13.370,0
+one thread,1,6,variant: copy by thread,13.308,0
+one thread,1,6,prometheus-cpp,35.510,0
+one thread,1,6,ours 0.1,38.602,0
+one thread,1,7,ours 0.1,37.537,0
+one thread,1,7,ours 0.2,13.310,0
+one thread,1,7,variant: lock without looking,13.228,0
+one thread,1,7,ours 0.2 + 11 ordinary,13.715,0
+one thread,1,7,variant: bucket after lock,13.124,0
+one thread,1,7,variant: copy by thread,13.312,0
+one thread,1,7,variant: rare code inline,13.472,0
+one thread,1,7,prometheus-cpp again,35.472,0
+one thread,1,7,prometheus-cpp,36.760,0
+one thread,1,7,variant: copies sooner,13.354,0
+one thread,1,8,ours 0.2 + 11 ordinary,13.724,0
+one thread,1,8,prometheus-cpp again,35.297,0
+one thread,1,8,ours 0.1,38.515,0
+one thread,1,8,variant: copies sooner,13.325,0
+one thread,1,8,prometheus-cpp,34.969,0
+one thread,1,8,variant: rare code inline,13.395,0
+one thread,1,8,variant: copy by thread,13.313,0
+one thread,1,8,variant: bucket after lock,13.128,0
+one thread,1,8,variant: lock without looking,13.221,0
+one thread,1,8,ours 0.2,13.308,0
+one thread,1,9,ours 0.1,37.481,0
+one thread,1,9,ours 0.2 + 11 ordinary,13.680,0
+one thread,1,9,variant: copy by thread,13.311,0
+one thread,1,9,prometheus-cpp again,35.440,0
+one thread,1,9,variant: bucket after lock,13.154,0
+one thread,1,9,variant: rare code inline,13.451,0
+one thread,1,9,variant: copies sooner,13.336,0
+one thread,1,9,prometheus-cpp,35.374,0
+one thread,1,9,variant: lock without looking,13.225,0
+one thread,1,9,ours 0.2,13.308,0
+one thread,1,10,variant: copy by thread,13.318,0
+one thread,1,10,ours 0.2,13.313,0
+one thread,1,10,prometheus-cpp again,35.488,0
+one thread,1,10,variant: rare code inline,13.426,0
+one thread,1,10,variant: lock without looking,13.214,0
+one thread,1,10,prometheus-cpp,35.250,0
+one thread,1,10,variant: copies sooner,13.304,0
+one thread,1,10,ours 0.1,38.533,0
+one thread,1,10,variant: bucket after lock,13.152,0
+one thread,1,10,ours 0.2 + 11 ordinary,13.724,0
+one thread,1,11,variant: copy by thread,13.326,0
+one thread,1,11,prometheus-cpp again,35.584,0
+one thread,1,11,variant: bucket after lock,13.132,0
+one thread,1,11,variant: lock without looking,13.239,0
+one thread,1,11,variant: copies sooner,13.313,0
+one thread,1,11,prometheus-cpp,35.466,0
+one thread,1,11,ours 0.2,13.313,0
+one thread,1,11,ours 0.2 + 11 ordinary,13.703,0
+one thread,1,11,variant: rare code inline,13.393,0
+one thread,1,11,ours 0.1,37.414,0
+one thread,1,12,ours 0.2,13.322,0
+one thread,1,12,ours 0.2 + 11 ordinary,13.707,0
+one thread,1,12,variant: copies sooner,13.312,0
+one thread,1,12,variant: rare code inline,13.376,0
+one thread,1,12,prometheus-cpp,35.467,0
+one thread,1,12,variant: copy by thread,13.308,0
+one thread,1,12,variant: lock without looking,13.239,0
+one thread,1,12,prometheus-cpp again,36.773,0
+one thread,1,12,variant: bucket after lock,13.097,0
+one thread,1,12,ours 0.1,38.592,0
+one thread,1,13,variant: copy by thread,13.321,0
+one thread,1,13,prometheus-cpp,35.480,0
+one thread,1,13,variant: lock without looking,13.220,0
+one thread,1,13,variant: bucket after lock,13.124,0
+one thread,1,13,ours 0.2 + 11 ordinary,13.706,0
+one thread,1,13,ours 0.2,13.315,0
+one thread,1,13,ours 0.1,37.404,0
+one thread,1,13,variant: copies sooner,13.318,0
+one thread,1,13,prometheus-cpp again,35.486,0
+one thread,1,13,variant: rare code inline,13.376,0
+one thread,1,14,prometheus-cpp,35.309,0
+one thread,1,14,variant: copies sooner,13.310,0
+one thread,1,14,variant: rare code inline,13.371,0
+one thread,1,14,ours 0.1,38.570,0
+one thread,1,14,ours 0.2 + 11 ordinary,13.697,0
+one thread,1,14,variant: bucket after lock,13.125,0
+one thread,1,14,ours 0.2,13.312,0
+one thread,1,14,variant: lock without looking,13.243,0
+one thread,1,14,prometheus-cpp again,36.750,0
+one thread,1,14,variant: copy by thread,13.310,0
+one thread,1,15,variant: copies sooner,13.319,0
+one thread,1,15,variant: rare code inline,13.395,0
+one thread,1,15,variant: copy by thread,13.317,0
+one thread,1,15,variant: bucket after lock,13.124,0
+one thread,1,15,prometheus-cpp,35.493,0
+one thread,1,15,ours 0.2 + 11 ordinary,13.704,0
+one thread,1,15,variant: lock without looking,13.229,0
+one thread,1,15,ours 0.2,13.311,0
+one thread,1,15,ours 0.1,37.729,0
+one thread,1,15,prometheus-cpp again,35.156,0
+one thread,1,16,ours 0.1,38.591,0
+one thread,1,16,variant: rare code inline,13.422,0
+one thread,1,16,variant: bucket after lock,13.115,0
+one thread,1,16,prometheus-cpp,35.301,0
+one thread,1,16,prometheus-cpp again,35.188,0
+one thread,1,16,ours 0.2,13.311,0
+one thread,1,16,variant: copies sooner,13.310,0
+one thread,1,16,ours 0.2 + 11 ordinary,13.709,0
+one thread,1,16,variant: copy by thread,13.312,0
+one thread,1,16,variant: lock without looking,13.226,0
+one thread,1,17,variant: bucket after lock,13.129,0
+one thread,1,17,variant: rare code inline,13.471,0
+one thread,1,17,ours 0.1,37.427,0
+one thread,1,17,prometheus-cpp,35.139,0
+one thread,1,17,prometheus-cpp again,36.668,0
+one thread,1,17,variant: copy by thread,13.310,0
+one thread,1,17,ours 0.2 + 11 ordinary,13.732,0
+one thread,1,17,variant: lock without looking,13.246,0
+one thread,1,17,variant: copies sooner,13.313,0
+one thread,1,17,ours 0.2,13.318,0
+one thread,1,18,variant: lock without looking,13.219,0
+one thread,1,18,variant: copies sooner,13.315,0
+one thread,1,18,variant: copy by thread,13.346,0
+one thread,1,18,ours 0.2 + 11 ordinary,13.689,0
+one thread,1,18,prometheus-cpp,34.936,0
+one thread,1,18,ours 0.1,38.552,0
+one thread,1,18,variant: rare code inline,13.389,0
+one thread,1,18,prometheus-cpp again,34.845,0
+one thread,1,18,ours 0.2,13.309,0
+one thread,1,18,variant: bucket after lock,13.129,0
+one thread,1,19,variant: lock without looking,13.238,0
+one thread,1,19,ours 0.1,37.448,0
+one thread,1,19,ours 0.2 + 11 ordinary,13.688,0
+one thread,1,19,prometheus-cpp again,35.509,0
+one thread,1,19,variant: copy by thread,13.309,0
+one thread,1,19,ours 0.2,13.312,0
+one thread,1,19,variant: copies sooner,13.307,0
+one thread,1,19,prometheus-cpp,34.885,0
+one thread,1,19,variant: rare code inline,13.394,0
+one thread,1,19,variant: bucket after lock,13.126,0
+one busy,4,0,variant: copy by thread,3.616,1
+one busy,4,0,variant: rare code inline,3.792,1
+one busy,4,0,ours 0.1,281.544,0
+one busy,4,0,prometheus-cpp,180.519,0
+one busy,4,0,variant: copies sooner,3.796,1
+one busy,4,0,variant: lock without looking,3.679,1
+one busy,4,0,ours 0.2,3.766,1
+one busy,4,0,prometheus-cpp again,197.154,0
+one busy,4,0,variant: bucket after lock,3.725,1
+one busy,4,0,ours 0.2 + 11 ordinary,4.131,1
+one busy,4,1,ours 0.2,4.132,1
+one busy,4,1,variant: copies sooner,3.792,1
+one busy,4,1,prometheus-cpp again,177.006,0
+one busy,4,1,ours 0.2 + 11 ordinary,4.093,1
+one busy,4,1,prometheus-cpp,193.667,0
+one busy,4,1,variant: lock without looking,3.682,1
+one busy,4,1,variant: copy by thread,3.603,1
+one busy,4,1,variant: bucket after lock,3.721,1
+one busy,4,1,ours 0.1,294.977,0
+one busy,4,1,variant: rare code inline,3.800,1
+one busy,4,2,variant: copies sooner,3.791,1
+one busy,4,2,variant: bucket after lock,3.722,1
+one busy,4,2,ours 0.2 + 11 ordinary,4.099,1
+one busy,4,2,prometheus-cpp again,173.638,0
+one busy,4,2,variant: rare code inline,3.746,1
+one busy,4,2,variant: lock without looking,3.679,1
+one busy,4,2,prometheus-cpp,164.855,0
+one busy,4,2,ours 0.1,279.824,0
+one busy,4,2,variant: copy by thread,3.605,1
+one busy,4,2,ours 0.2,3.788,1
+one busy,4,3,ours 0.1,295.522,0
+one busy,4,3,variant: lock without looking,3.688,1
+one busy,4,3,variant: bucket after lock,3.744,1
+one busy,4,3,variant: rare code inline,3.748,1
+one busy,4,3,prometheus-cpp,219.980,0
+one busy,4,3,ours 0.2 + 11 ordinary,4.096,1
+one busy,4,3,ours 0.2,3.762,1
+one busy,4,3,variant: copy by thread,3.594,1
+one busy,4,3,prometheus-cpp again,167.007,0
+one busy,4,3,variant: copies sooner,3.833,1
+one busy,4,4,variant: rare code inline,3.743,1
+one busy,4,4,variant: lock without looking,3.687,1
+one busy,4,4,prometheus-cpp again,196.049,0
+one busy,4,4,ours 0.1,287.363,0
+one busy,4,4,ours 0.2 + 11 ordinary,4.096,1
+one busy,4,4,prometheus-cpp,166.384,0
+one busy,4,4,ours 0.2,3.760,1
+one busy,4,4,variant: bucket after lock,3.722,1
+one busy,4,4,variant: copies sooner,3.846,1
+one busy,4,4,variant: copy by thread,3.633,1
+one busy,4,5,variant: rare code inline,3.744,1
+one busy,4,5,ours 0.1,293.311,0
+one busy,4,5,variant: bucket after lock,3.723,1
+one busy,4,5,variant: copies sooner,3.792,1
+one busy,4,5,prometheus-cpp,173.977,0
+one busy,4,5,variant: lock without looking,3.672,1
+one busy,4,5,variant: copy by thread,3.603,1
+one busy,4,5,ours 0.2,3.757,1
+one busy,4,5,prometheus-cpp again,214.628,0
+one busy,4,5,ours 0.2 + 11 ordinary,4.216,1
+one busy,4,6,ours 0.2,3.753,1
+one busy,4,6,variant: copy by thread,3.601,1
+one busy,4,6,ours 0.2 + 11 ordinary,4.095,1
+one busy,4,6,ours 0.1,282.754,0
+one busy,4,6,variant: rare code inline,3.745,1
+one busy,4,6,prometheus-cpp,238.582,0
+one busy,4,6,variant: lock without looking,3.687,1
+one busy,4,6,variant: copies sooner,3.791,1
+one busy,4,6,prometheus-cpp again,229.592,0
+one busy,4,6,variant: bucket after lock,3.753,1
+one busy,4,7,variant: lock without looking,3.704,1
+one busy,4,7,ours 0.2 + 11 ordinary,4.095,1
+one busy,4,7,variant: copy by thread,3.605,1
+one busy,4,7,prometheus-cpp again,239.419,0
+one busy,4,7,prometheus-cpp,174.524,0
+one busy,4,7,variant: copies sooner,3.789,1
+one busy,4,7,variant: bucket after lock,3.729,1
+one busy,4,7,ours 0.1,301.730,0
+one busy,4,7,ours 0.2,3.798,1
+one busy,4,7,variant: rare code inline,3.811,1
+one busy,4,8,prometheus-cpp again,176.111,0
+one busy,4,8,variant: copy by thread,3.608,1
+one busy,4,8,ours 0.2,3.798,1
+one busy,4,8,variant: lock without looking,3.688,1
+one busy,4,8,variant: bucket after lock,3.721,1
+one busy,4,8,ours 0.2 + 11 ordinary,4.098,1
+one busy,4,8,ours 0.1,284.758,0
+one busy,4,8,variant: copies sooner,4.023,1
+one busy,4,8,variant: rare code inline,3.776,1
+one busy,4,8,prometheus-cpp,175.983,0
+one busy,4,9,prometheus-cpp again,227.688,0
+one busy,4,9,variant: bucket after lock,3.723,1
+one busy,4,9,variant: copy by thread,3.609,1
+one busy,4,9,ours 0.1,305.416,0
+one busy,4,9,ours 0.2 + 11 ordinary,4.242,1
+one busy,4,9,variant: rare code inline,3.747,1
+one busy,4,9,prometheus-cpp,169.386,0
+one busy,4,9,ours 0.2,3.760,1
+one busy,4,9,variant: copies sooner,3.801,1
+one busy,4,9,variant: lock without looking,3.716,1
+one busy,4,10,prometheus-cpp,183.043,0
+one busy,4,10,variant: copy by thread,3.602,1
+one busy,4,10,ours 0.1,264.912,0
+one busy,4,10,variant: copies sooner,3.792,1
+one busy,4,10,ours 0.2 + 11 ordinary,4.094,1
+one busy,4,10,variant: rare code inline,3.776,1
+one busy,4,10,variant: lock without looking,3.675,1
+one busy,4,10,variant: bucket after lock,3.791,1
+one busy,4,10,prometheus-cpp again,175.530,0
+one busy,4,10,ours 0.2,3.766,1
+one busy,4,11,variant: lock without looking,3.673,1
+one busy,4,11,variant: rare code inline,3.745,1
+one busy,4,11,ours 0.1,296.870,0
+one busy,4,11,ours 0.2 + 11 ordinary,4.103,1
+one busy,4,11,ours 0.2,3.753,1
+one busy,4,11,variant: copies sooner,3.792,1
+one busy,4,11,variant: copy by thread,3.600,1
+one busy,4,11,variant: bucket after lock,3.729,1
+one busy,4,11,prometheus-cpp again,162.335,0
+one busy,4,11,prometheus-cpp,191.922,0
+one busy,4,12,variant: bucket after lock,3.725,1
+one busy,4,12,variant: rare code inline,3.744,1
+one busy,4,12,ours 0.2,3.757,1
+one busy,4,12,ours 0.1,283.585,0
+one busy,4,12,prometheus-cpp,208.896,0
+one busy,4,12,ours 0.2 + 11 ordinary,4.103,1
+one busy,4,12,variant: copies sooner,3.789,1
+one busy,4,12,prometheus-cpp again,215.813,0
+one busy,4,12,variant: copy by thread,3.646,1
+one busy,4,12,variant: lock without looking,3.686,1
+one busy,4,13,prometheus-cpp,169.653,0
+one busy,4,13,variant: rare code inline,3.755,1
+one busy,4,13,prometheus-cpp again,171.675,0
+one busy,4,13,ours 0.2,3.754,1
+one busy,4,13,variant: copies sooner,3.843,1
+one busy,4,13,variant: bucket after lock,3.722,1
+one busy,4,13,variant: lock without looking,3.684,1
+one busy,4,13,variant: copy by thread,3.600,1
+one busy,4,13,ours 0.2 + 11 ordinary,4.114,1
+one busy,4,13,ours 0.1,297.325,0
+one busy,4,14,ours 0.2,3.813,1
+one busy,4,14,variant: copy by thread,3.636,1
+one busy,4,14,prometheus-cpp,170.826,0
+one busy,4,14,prometheus-cpp again,175.143,0
+one busy,4,14,ours 0.1,285.089,0
+one busy,4,14,variant: bucket after lock,4.010,1
+one busy,4,14,variant: lock without looking,3.685,1
+one busy,4,14,variant: rare code inline,3.748,1
+one busy,4,14,ours 0.2 + 11 ordinary,4.127,1
+one busy,4,14,variant: copies sooner,3.787,1
+one busy,4,15,ours 0.2,3.757,1
+one busy,4,15,variant: copy by thread,3.600,1
+one busy,4,15,variant: lock without looking,3.672,1
+one busy,4,15,variant: bucket after lock,3.721,1
+one busy,4,15,prometheus-cpp,176.675,0
+one busy,4,15,variant: rare code inline,3.747,1
+one busy,4,15,ours 0.1,296.486,0
+one busy,4,15,prometheus-cpp again,195.463,0
+one busy,4,15,variant: copies sooner,3.828,1
+one busy,4,15,ours 0.2 + 11 ordinary,4.095,1
+one busy,4,16,ours 0.1,283.577,0
+one busy,4,16,ours 0.2 + 11 ordinary,4.194,1
+one busy,4,16,prometheus-cpp,225.795,0
+one busy,4,16,variant: bucket after lock,3.724,1
+one busy,4,16,variant: rare code inline,3.741,1
+one busy,4,16,prometheus-cpp again,179.745,0
+one busy,4,16,variant: copy by thread,3.757,1
+one busy,4,16,ours 0.2,3.755,1
+one busy,4,16,variant: lock without looking,3.707,1
+one busy,4,16,variant: copies sooner,3.840,1
+one busy,4,17,variant: rare code inline,3.751,1
+one busy,4,17,variant: copy by thread,3.597,1
+one busy,4,17,variant: lock without looking,3.681,1
+one busy,4,17,ours 0.1,294.569,0
+one busy,4,17,prometheus-cpp again,199.763,0
+one busy,4,17,variant: copies sooner,3.795,1
+one busy,4,17,ours 0.2 + 11 ordinary,4.097,1
+one busy,4,17,prometheus-cpp,177.927,0
+one busy,4,17,ours 0.2,3.786,1
+one busy,4,17,variant: bucket after lock,4.074,1
+one busy,4,18,ours 0.2,3.760,1
+one busy,4,18,variant: copies sooner,3.790,1
+one busy,4,18,variant: bucket after lock,3.723,1
+one busy,4,18,prometheus-cpp again,170.506,0
+one busy,4,18,ours 0.2 + 11 ordinary,4.111,1
+one busy,4,18,variant: rare code inline,3.779,1
+one busy,4,18,variant: lock without looking,3.675,1
+one busy,4,18,prometheus-cpp,166.467,0
+one busy,4,18,variant: copy by thread,3.628,1
+one busy,4,18,ours 0.1,275.030,0
+one busy,4,19,ours 0.1,305.772,0
+one busy,4,19,variant: bucket after lock,3.853,1
+one busy,4,19,variant: rare code inline,3.749,1
+one busy,4,19,variant: lock without looking,3.689,1
+one busy,4,19,ours 0.2 + 11 ordinary,4.095,1
+one busy,4,19,variant: copies sooner,3.793,1
+one busy,4,19,ours 0.2,3.995,1
+one busy,4,19,variant: copy by thread,3.603,1
+one busy,4,19,prometheus-cpp again,244.772,0
+one busy,4,19,prometheus-cpp,206.542,0
+one busy,8,0,variant: lock without looking,3.714,1
+one busy,8,0,prometheus-cpp again,302.711,0
+one busy,8,0,prometheus-cpp,371.339,0
+one busy,8,0,variant: bucket after lock,3.749,1
+one busy,8,0,ours 0.1,305.079,0
+one busy,8,0,variant: copies sooner,3.826,1
+one busy,8,0,ours 0.2 + 11 ordinary,4.166,1
+one busy,8,0,variant: copy by thread,5.188,1
+one busy,8,0,variant: rare code inline,3.810,1
+one busy,8,0,ours 0.2,3.788,1
+one busy,8,1,ours 0.2 + 11 ordinary,4.101,1
+one busy,8,1,prometheus-cpp again,272.023,0
+one busy,8,1,variant: copy by thread,5.504,1
+one busy,8,1,variant: bucket after lock,3.747,1
+one busy,8,1,prometheus-cpp,354.134,0
+one busy,8,1,ours 0.1,337.009,0
+one busy,8,1,variant: copies sooner,3.813,1
+one busy,8,1,ours 0.2,3.795,1
+one busy,8,1,variant: lock without looking,3.725,1
+one busy,8,1,variant: rare code inline,3.933,1
+one busy,8,2,ours 0.1,308.168,0
+one busy,8,2,ours 0.2,3.799,1
+one busy,8,2,ours 0.2 + 11 ordinary,4.095,1
+one busy,8,2,variant: lock without looking,3.702,1
+one busy,8,2,variant: rare code inline,3.914,1
+one busy,8,2,prometheus-cpp,270.943,0
+one busy,8,2,variant: bucket after lock,3.751,1
+one busy,8,2,variant: copies sooner,3.852,1
+one busy,8,2,variant: copy by thread,5.217,1
+one busy,8,2,prometheus-cpp again,339.522,0
+one busy,8,3,ours 0.2 + 11 ordinary,4.161,1
+one busy,8,3,ours 0.2,4.022,1
+one busy,8,3,prometheus-cpp again,270.144,0
+one busy,8,3,variant: lock without looking,3.706,1
+one busy,8,3,prometheus-cpp,329.305,0
+one busy,8,3,variant: bucket after lock,3.759,1
+one busy,8,3,variant: copies sooner,3.798,1
+one busy,8,3,variant: copy by thread,4.651,1
+one busy,8,3,variant: rare code inline,3.771,1
+one busy,8,3,ours 0.1,331.301,0
+one busy,8,4,ours 0.2,3.769,1
+one busy,8,4,ours 0.2 + 11 ordinary,4.103,1
+one busy,8,4,variant: copies sooner,3.823,1
+one busy,8,4,variant: bucket after lock,3.766,1
+one busy,8,4,prometheus-cpp,275.581,0
+one busy,8,4,variant: rare code inline,3.788,1
+one busy,8,4,variant: lock without looking,3.706,1
+one busy,8,4,ours 0.1,327.341,0
+one busy,8,4,prometheus-cpp again,351.982,0
+one busy,8,4,variant: copy by thread,4.996,1
+one busy,8,5,variant: lock without looking,3.718,1
+one busy,8,5,variant: bucket after lock,3.755,1
+one busy,8,5,prometheus-cpp,360.544,0
+one busy,8,5,ours 0.1,336.596,0
+one busy,8,5,ours 0.2 + 11 ordinary,4.102,1
+one busy,8,5,variant: copies sooner,3.841,1
+one busy,8,5,variant: copy by thread,5.341,1
+one busy,8,5,prometheus-cpp again,326.953,0
+one busy,8,5,ours 0.2,4.006,1
+one busy,8,5,variant: rare code inline,3.787,1
+one busy,8,6,variant: bucket after lock,3.835,1
+one busy,8,6,prometheus-cpp,293.619,0
+one busy,8,6,variant: copy by thread,5.002,1
+one busy,8,6,prometheus-cpp again,370.297,0
+one busy,8,6,variant: copies sooner,3.819,1
+one busy,8,6,variant: rare code inline,3.805,1
+one busy,8,6,ours 0.2 + 11 ordinary,4.095,1
+one busy,8,6,variant: lock without looking,3.699,1
+one busy,8,6,ours 0.2,3.783,1
+one busy,8,6,ours 0.1,313.826,0
+one busy,8,7,variant: lock without looking,3.711,1
+one busy,8,7,prometheus-cpp,303.723,0
+one busy,8,7,variant: copies sooner,3.808,1
+one busy,8,7,ours 0.2,3.788,1
+one busy,8,7,prometheus-cpp again,366.822,0
+one busy,8,7,variant: bucket after lock,3.786,1
+one busy,8,7,variant: rare code inline,3.805,1
+one busy,8,7,ours 0.1,338.676,0
+one busy,8,7,variant: copy by thread,5.967,1
+one busy,8,7,ours 0.2 + 11 ordinary,4.131,1
+one busy,8,8,ours 0.2 + 11 ordinary,4.157,1
+one busy,8,8,variant: copy by thread,5.898,1
+one busy,8,8,ours 0.2,3.782,1
+one busy,8,8,variant: rare code inline,3.789,1
+one busy,8,8,variant: copies sooner,3.823,1
+one busy,8,8,variant: bucket after lock,3.756,1
+one busy,8,8,prometheus-cpp again,337.850,0
+one busy,8,8,prometheus-cpp,322.326,0
+one busy,8,8,ours 0.1,309.562,0
+one busy,8,8,variant: lock without looking,3.695,1
+one busy,8,9,ours 0.2 + 11 ordinary,4.116,1
+one busy,8,9,variant: copies sooner,3.804,1
+one busy,8,9,variant: copy by thread,6.012,1
+one busy,8,9,ours 0.2,3.792,1
+one busy,8,9,variant: lock without looking,3.699,1
+one busy,8,9,prometheus-cpp,289.582,0
+one busy,8,9,ours 0.1,336.187,0
+one busy,8,9,variant: rare code inline,3.770,1
+one busy,8,9,variant: bucket after lock,3.728,1
+one busy,8,9,prometheus-cpp again,284.767,0
+one busy,8,10,prometheus-cpp,353.553,0
+one busy,8,10,variant: lock without looking,3.689,1
+one busy,8,10,ours 0.2,3.786,1
+one busy,8,10,ours 0.2 + 11 ordinary,4.098,1
+one busy,8,10,variant: rare code inline,3.759,1
+one busy,8,10,prometheus-cpp again,280.780,0
+one busy,8,10,variant: copy by thread,5.053,1
+one busy,8,10,variant: copies sooner,3.822,1
+one busy,8,10,variant: bucket after lock,3.736,1
+one busy,8,10,ours 0.1,298.458,0
+one busy,8,11,ours 0.2 + 11 ordinary,4.121,1
+one busy,8,11,variant: copies sooner,3.851,1
+one busy,8,11,variant: copy by thread,5.705,1
+one busy,8,11,ours 0.1,335.355,0
+one busy,8,11,variant: rare code inline,3.751,1
+one busy,8,11,prometheus-cpp again,305.417,0
+one busy,8,11,ours 0.2,3.764,1
+one busy,8,11,variant: bucket after lock,3.744,1
+one busy,8,11,prometheus-cpp,290.818,0
+one busy,8,11,variant: lock without looking,3.763,1
+one busy,8,12,ours 0.1,308.865,0
+one busy,8,12,ours 0.2,4.015,1
+one busy,8,12,variant: copies sooner,3.808,1
+one busy,8,12,ours 0.2 + 11 ordinary,4.099,1
+one busy,8,12,variant: bucket after lock,3.753,1
+one busy,8,12,variant: rare code inline,3.785,1
+one busy,8,12,prometheus-cpp,303.725,0
+one busy,8,12,variant: copy by thread,4.623,1
+one busy,8,12,variant: lock without looking,3.720,1
+one busy,8,12,prometheus-cpp again,271.756,0
+one busy,8,13,ours 0.1,321.198,0
+one busy,8,13,variant: bucket after lock,3.736,1
+one busy,8,13,ours 0.2,3.790,1
+one busy,8,13,variant: copies sooner,3.809,1
+one busy,8,13,prometheus-cpp again,315.708,0
+one busy,8,13,variant: lock without looking,3.709,1
+one busy,8,13,prometheus-cpp,349.044,0
+one busy,8,13,ours 0.2 + 11 ordinary,4.128,1
+one busy,8,13,variant: copy by thread,5.975,1
+one busy,8,13,variant: rare code inline,3.855,1
+one busy,8,14,ours 0.2,3.785,1
+one busy,8,14,prometheus-cpp,339.938,0
+one busy,8,14,ours 0.1,306.812,0
+one busy,8,14,variant: copies sooner,3.830,1
+one busy,8,14,prometheus-cpp again,314.906,0
+one busy,8,14,variant: lock without looking,3.741,1
+one busy,8,14,variant: copy by thread,5.128,1
+one busy,8,14,variant: bucket after lock,3.753,1
+one busy,8,14,ours 0.2 + 11 ordinary,4.102,1
+one busy,8,14,variant: rare code inline,3.787,1
+one busy,8,15,variant: copies sooner,3.854,1
+one busy,8,15,prometheus-cpp,336.595,0
+one busy,8,15,variant: bucket after lock,3.741,1
+one busy,8,15,ours 0.2,3.888,1
+one busy,8,15,prometheus-cpp again,355.644,0
+one busy,8,15,variant: lock without looking,3.739,1
+one busy,8,15,variant: copy by thread,5.304,1
+one busy,8,15,variant: rare code inline,3.775,1
+one busy,8,15,ours 0.1,330.100,0
+one busy,8,15,ours 0.2 + 11 ordinary,4.106,1
+one busy,8,16,variant: rare code inline,3.774,1
+one busy,8,16,variant: copy by thread,4.112,1
+one busy,8,16,variant: lock without looking,3.711,1
+one busy,8,16,variant: copies sooner,3.815,1
+one busy,8,16,prometheus-cpp,336.182,0
+one busy,8,16,ours 0.2,3.833,1
+one busy,8,16,prometheus-cpp again,305.758,0
+one busy,8,16,ours 0.1,323.080,0
+one busy,8,16,variant: bucket after lock,3.763,1
+one busy,8,16,ours 0.2 + 11 ordinary,4.127,1
+one busy,8,17,ours 0.1,332.506,0
+one busy,8,17,variant: lock without looking,3.732,1
+one busy,8,17,prometheus-cpp,317.833,0
+one busy,8,17,variant: copy by thread,5.083,1
+one busy,8,17,ours 0.2,3.776,1
+one busy,8,17,variant: rare code inline,3.771,1
+one busy,8,17,variant: bucket after lock,3.744,1
+one busy,8,17,ours 0.2 + 11 ordinary,4.118,1
+one busy,8,17,prometheus-cpp again,276.703,0
+one busy,8,17,variant: copies sooner,3.811,1
+one busy,8,18,variant: rare code inline,3.797,1
+one busy,8,18,ours 0.1,303.914,0
+one busy,8,18,ours 0.2 + 11 ordinary,4.114,1
+one busy,8,18,prometheus-cpp,332.136,0
+one busy,8,18,variant: copies sooner,4.065,1
+one busy,8,18,variant: bucket after lock,3.751,1
+one busy,8,18,prometheus-cpp again,277.823,0
+one busy,8,18,variant: copy by thread,5.130,1
+one busy,8,18,ours 0.2,3.787,1
+one busy,8,18,variant: lock without looking,3.711,1
+one busy,8,19,ours 0.1,340.792,0
+one busy,8,19,ours 0.2,3.834,1
+one busy,8,19,prometheus-cpp again,279.239,0
+one busy,8,19,variant: lock without looking,3.731,1
+one busy,8,19,variant: copies sooner,4.120,1
+one busy,8,19,variant: copy by thread,4.871,1
+one busy,8,19,variant: bucket after lock,3.735,1
+one busy,8,19,prometheus-cpp,332.912,0
+one busy,8,19,variant: rare code inline,3.807,1
+one busy,8,19,ours 0.2 + 11 ordinary,4.098,1
+one busy,20,0,variant: copy by thread,5.924,1
+one busy,20,0,prometheus-cpp,309.566,0
+one busy,20,0,ours 0.1,323.086,0
+one busy,20,0,variant: rare code inline,3.780,1
+one busy,20,0,variant: bucket after lock,3.783,1
+one busy,20,0,variant: copies sooner,3.805,1
+one busy,20,0,ours 0.2,3.798,1
+one busy,20,0,ours 0.2 + 11 ordinary,4.033,1
+one busy,20,0,prometheus-cpp again,361.023,0
+one busy,20,0,variant: lock without looking,3.703,1
+one busy,20,1,variant: copies sooner,3.813,1
+one busy,20,1,variant: copy by thread,5.443,1
+one busy,20,1,variant: bucket after lock,3.777,1
+one busy,20,1,ours 0.2,3.769,1
+one busy,20,1,prometheus-cpp again,303.047,0
+one busy,20,1,variant: lock without looking,3.697,1
+one busy,20,1,ours 0.1,338.685,0
+one busy,20,1,ours 0.2 + 11 ordinary,4.110,1
+one busy,20,1,variant: rare code inline,3.759,1
+one busy,20,1,prometheus-cpp,373.597,0
+one busy,20,2,ours 0.2,3.790,1
+one busy,20,2,prometheus-cpp again,391.405,0
+one busy,20,2,variant: copies sooner,3.816,1
+one busy,20,2,prometheus-cpp,362.273,0
+one busy,20,2,ours 0.1,343.357,0
+one busy,20,2,variant: bucket after lock,3.785,1
+one busy,20,2,variant: lock without looking,3.693,1
+one busy,20,2,variant: copy by thread,5.464,1
+one busy,20,2,ours 0.2 + 11 ordinary,4.133,1
+one busy,20,2,variant: rare code inline,3.772,1
+one busy,20,3,prometheus-cpp again,333.294,0
+one busy,20,3,variant: bucket after lock,3.838,1
+one busy,20,3,variant: copies sooner,3.832,1
+one busy,20,3,ours 0.2 + 11 ordinary,4.153,1
+one busy,20,3,variant: copy by thread,6.393,1
+one busy,20,3,variant: lock without looking,3.709,1
+one busy,20,3,ours 0.1,314.578,0
+one busy,20,3,ours 0.2,3.778,1
+one busy,20,3,variant: rare code inline,3.772,1
+one busy,20,3,prometheus-cpp,334.948,0
+one busy,20,4,variant: copy by thread,5.390,1
+one busy,20,4,prometheus-cpp again,354.015,0
+one busy,20,4,variant: copies sooner,3.799,1
+one busy,20,4,ours 0.1,320.434,0
+one busy,20,4,ours 0.2,3.809,1
+one busy,20,4,variant: rare code inline,3.778,1
+one busy,20,4,prometheus-cpp,300.822,0
+one busy,20,4,ours 0.2 + 11 ordinary,4.115,1
+one busy,20,4,variant: bucket after lock,3.749,1
+one busy,20,4,variant: lock without looking,3.698,1
+one busy,20,5,ours 0.2 + 11 ordinary,3.947,1
+one busy,20,5,ours 0.2,3.774,1
+one busy,20,5,variant: copy by thread,6.252,1
+one busy,20,5,prometheus-cpp,377.746,0
+one busy,20,5,ours 0.1,362.461,0
+one busy,20,5,variant: copies sooner,3.799,1
+one busy,20,5,prometheus-cpp again,297.966,0
+one busy,20,5,variant: rare code inline,3.768,1
+one busy,20,5,variant: lock without looking,3.693,1
+one busy,20,5,variant: bucket after lock,3.755,1
+one busy,20,6,ours 0.2 + 11 ordinary,4.110,1
+one busy,20,6,ours 0.2,3.809,1
+one busy,20,6,variant: bucket after lock,3.800,1
+one busy,20,6,variant: rare code inline,3.841,1
+one busy,20,6,ours 0.1,321.037,0
+one busy,20,6,prometheus-cpp again,379.487,0
+one busy,20,6,variant: copies sooner,3.844,1
+one busy,20,6,variant: lock without looking,3.667,1
+one busy,20,6,prometheus-cpp,320.439,0
+one busy,20,6,variant: copy by thread,5.317,1
+one busy,20,7,ours 0.1,341.218,0
+one busy,20,7,variant: bucket after lock,3.628,1
+one busy,20,7,variant: copy by thread,4.788,1
+one busy,20,7,variant: lock without looking,3.744,1
+one busy,20,7,prometheus-cpp again,298.747,0
+one busy,20,7,variant: rare code inline,3.762,1
+one busy,20,7,prometheus-cpp,350.387,0
+one busy,20,7,variant: copies sooner,3.876,1
+one busy,20,7,ours 0.2,3.888,1
+one busy,20,7,ours 0.2 + 11 ordinary,4.113,1
+one busy,20,8,variant: rare code inline,3.723,1
+one busy,20,8,variant: copies sooner,3.820,1
+one busy,20,8,ours 0.1,321.571,0
+one busy,20,8,ours 0.2 + 11 ordinary,4.109,1
+one busy,20,8,variant: bucket after lock,3.814,1
+one busy,20,8,prometheus-cpp again,344.972,0
+one busy,20,8,prometheus-cpp,312.050,0
+one busy,20,8,ours 0.2,3.814,1
+one busy,20,8,variant: copy by thread,5.244,1
+one busy,20,8,variant: lock without looking,3.705,1
+one busy,20,9,variant: copies sooner,3.811,1
+one busy,20,9,ours 0.2 + 11 ordinary,4.290,1
+one busy,20,9,ours 0.1,341.640,0
+one busy,20,9,variant: bucket after lock,3.779,1
+one busy,20,9,ours 0.2,3.771,1
+one busy,20,9,prometheus-cpp,352.192,0
+one busy,20,9,prometheus-cpp again,366.552,0
+one busy,20,9,variant: copy by thread,5.566,1
+one busy,20,9,variant: lock without looking,3.711,1
+one busy,20,9,variant: rare code inline,3.771,1
+one busy,20,10,ours 0.2 + 11 ordinary,4.116,1
+one busy,20,10,variant: rare code inline,3.782,1
+one busy,20,10,variant: copies sooner,3.898,1
+one busy,20,10,variant: lock without looking,3.707,1
+one busy,20,10,prometheus-cpp again,351.978,0
+one busy,20,10,prometheus-cpp,359.596,0
+one busy,20,10,ours 0.1,324.346,0
+one busy,20,10,variant: bucket after lock,3.796,1
+one busy,20,10,ours 0.2,3.791,1
+one busy,20,10,variant: copy by thread,5.516,1
+one busy,20,11,ours 0.2 + 11 ordinary,4.114,1
+one busy,20,11,ours 0.2,4.144,1
+one busy,20,11,variant: lock without looking,3.722,1
+one busy,20,11,prometheus-cpp again,349.345,0
+one busy,20,11,variant: copy by thread,7.166,1
+one busy,20,11,ours 0.1,339.950,0
+one busy,20,11,variant: rare code inline,3.812,1
+one busy,20,11,variant: bucket after lock,3.820,1
+one busy,20,11,prometheus-cpp,369.305,0
+one busy,20,11,variant: copies sooner,3.829,1
+one busy,20,12,variant: bucket after lock,3.795,1
+one busy,20,12,variant: copy by thread,7.102,1
+one busy,20,12,variant: copies sooner,3.904,1
+one busy,20,12,ours 0.1,325.394,0
+one busy,20,12,variant: lock without looking,3.718,1
+one busy,20,12,ours 0.2,3.772,1
+one busy,20,12,prometheus-cpp,300.061,0
+one busy,20,12,ours 0.2 + 11 ordinary,4.133,1
+one busy,20,12,prometheus-cpp again,377.266,0
+one busy,20,12,variant: rare code inline,3.750,1
+one busy,20,13,prometheus-cpp again,303.052,0
+one busy,20,13,variant: rare code inline,3.782,1
+one busy,20,13,variant: copy by thread,5.106,1
+one busy,20,13,prometheus-cpp,312.038,0
+one busy,20,13,ours 0.2,3.797,1
+one busy,20,13,ours 0.2 + 11 ordinary,4.136,1
+one busy,20,13,variant: lock without looking,3.702,1
+one busy,20,13,variant: copies sooner,3.811,1
+one busy,20,13,variant: bucket after lock,3.858,1
+one busy,20,13,ours 0.1,350.843,0
+one busy,20,14,ours 0.2 + 11 ordinary,4.125,1
+one busy,20,14,prometheus-cpp,366.347,0
+one busy,20,14,variant: bucket after lock,3.797,1
+one busy,20,14,variant: lock without looking,3.627,1
+one busy,20,14,ours 0.1,349.949,0
+one busy,20,14,prometheus-cpp again,304.746,0
+one busy,20,14,variant: copy by thread,5.948,1
+one busy,20,14,ours 0.2,3.773,1
+one busy,20,14,variant: rare code inline,3.817,1
+one busy,20,14,variant: copies sooner,3.814,1
+one busy,20,15,variant: bucket after lock,3.799,1
+one busy,20,15,ours 0.2,3.795,1
+one busy,20,15,prometheus-cpp again,290.809,0
+one busy,20,15,variant: rare code inline,3.824,1
+one busy,20,15,prometheus-cpp,352.648,0
+one busy,20,15,ours 0.2 + 11 ordinary,4.123,1
+one busy,20,15,variant: copy by thread,5.677,1
+one busy,20,15,variant: lock without looking,3.693,1
+one busy,20,15,ours 0.1,344.225,0
+one busy,20,15,variant: copies sooner,3.816,1
+one busy,20,16,variant: lock without looking,3.759,1
+one busy,20,16,variant: copies sooner,3.819,1
+one busy,20,16,ours 0.2 + 11 ordinary,4.058,1
+one busy,20,16,prometheus-cpp again,322.743,0
+one busy,20,16,variant: bucket after lock,3.739,1
+one busy,20,16,variant: rare code inline,3.770,1
+one busy,20,16,prometheus-cpp,288.167,0
+one busy,20,16,variant: copy by thread,6.364,1
+one busy,20,16,ours 0.1,328.127,0
+one busy,20,16,ours 0.2,3.794,1
+one busy,20,17,variant: lock without looking,3.716,1
+one busy,20,17,variant: copy by thread,5.767,1
+one busy,20,17,prometheus-cpp again,376.438,0
+one busy,20,17,prometheus-cpp,338.678,0
+one busy,20,17,ours 0.2 + 11 ordinary,4.134,1
+one busy,20,17,ours 0.2,3.816,1
+one busy,20,17,variant: rare code inline,3.785,1
+one busy,20,17,variant: copies sooner,3.837,1
+one busy,20,17,ours 0.1,345.964,0
+one busy,20,17,variant: bucket after lock,3.787,1
+one busy,20,18,ours 0.2 + 11 ordinary,4.155,1
+one busy,20,18,ours 0.1,330.101,0
+one busy,20,18,prometheus-cpp again,287.151,0
+one busy,20,18,variant: lock without looking,3.706,1
+one busy,20,18,variant: rare code inline,3.779,1
+one busy,20,18,variant: bucket after lock,3.790,1
+one busy,20,18,variant: copy by thread,6.350,1
+one busy,20,18,ours 0.2,3.817,1
+one busy,20,18,prometheus-cpp,358.182,0
+one busy,20,18,variant: copies sooner,3.835,1
+one busy,20,19,variant: lock without looking,3.699,1
+one busy,20,19,prometheus-cpp,291.745,0
+one busy,20,19,variant: bucket after lock,3.733,1
+one busy,20,19,variant: copies sooner,3.774,1
 one busy,20,19,variant: copy by thread,5.976,1
+one busy,20,19,ours 0.2,3.779,1
+one busy,20,19,ours 0.1,334.130,0
+one busy,20,19,ours 0.2 + 11 ordinary,4.182,1
+one busy,20,19,variant: rare code inline,4.191,1
+one busy,20,19,prometheus-cpp again,362.467,0
+5% busy,4,0,prometheus-cpp,59.865,0
+5% busy,4,0,ours 0.2,7.708,50
+5% busy,4,0,ours 0.1,45.346,0
+5% busy,4,0,prometheus-cpp again,60.285,0
+5% busy,4,0,variant: copies sooner,8.040,50
+5% busy,4,0,ours 0.2 + 11 ordinary,9.347,50
+5% busy,4,0,variant: lock without looking,7.617,50
+5% busy,4,0,variant: rare code inline,8.108,50
+5% busy,4,0,variant: copy by thread,7.773,50
+5% busy,4,0,variant: bucket after lock,7.914,50
+5% busy,4,1,variant: lock without looking,9.471,50
+5% busy,4,1,ours 0.2 + 11 ordinary,9.773,50
+5% busy,4,1,variant: rare code inline,8.059,50
+5% busy,4,1,prometheus-cpp again,60.522,0
+5% busy,4,1,ours 0.2,7.777,50
+5% busy,4,1,variant: copies sooner,7.976,50
+5% busy,4,1,ours 0.1,45.652,0
+5% busy,4,1,variant: copy by thread,7.649,50
+5% busy,4,1,prometheus-cpp,60.003,0
+5% busy,4,1,variant: bucket after lock,8.138,50
+5% busy,4,2,variant: copies sooner,7.851,50
+5% busy,4,2,ours 0.1,45.100,0
+5% busy,4,2,ours 0.2 + 11 ordinary,9.559,50
+5% busy,4,2,ours 0.2,7.779,50
+5% busy,4,2,prometheus-cpp,58.979,0
+5% busy,4,2,prometheus-cpp again,63.213,0
+5% busy,4,2,variant: lock without looking,7.714,50
+5% busy,4,2,variant: copy by thread,7.621,50
+5% busy,4,2,variant: bucket after lock,7.986,50
+5% busy,4,2,variant: rare code inline,8.143,50
+5% busy,4,3,variant: rare code inline,8.213,50
+5% busy,4,3,ours 0.2,7.794,50
+5% busy,4,3,variant: bucket after lock,7.817,50
+5% busy,4,3,variant: lock without looking,9.881,50
+5% busy,4,3,variant: copy by thread,7.654,50
+5% busy,4,3,ours 0.2 + 11 ordinary,9.617,50
+5% busy,4,3,prometheus-cpp again,59.510,0
+5% busy,4,3,ours 0.1,45.957,0
+5% busy,4,3,prometheus-cpp,60.016,0
+5% busy,4,3,variant: copies sooner,7.780,50
+5% busy,4,4,prometheus-cpp again,59.599,0
+5% busy,4,4,ours 0.2,7.798,50
+5% busy,4,4,ours 0.1,45.771,0
+5% busy,4,4,ours 0.2 + 11 ordinary,9.474,50
+5% busy,4,4,variant: copy by thread,7.651,50
+5% busy,4,4,variant: lock without looking,10.082,50
+5% busy,4,4,variant: bucket after lock,8.057,50
+5% busy,4,4,prometheus-cpp,59.884,0
+5% busy,4,4,variant: copies sooner,7.890,50
+5% busy,4,4,variant: rare code inline,8.080,50
+5% busy,4,5,variant: rare code inline,8.207,50
+5% busy,4,5,variant: copy by thread,7.712,50
+5% busy,4,5,ours 0.2,7.748,50
+5% busy,4,5,ours 0.2 + 11 ordinary,9.070,50
+5% busy,4,5,variant: lock without looking,8.488,50
+5% busy,4,5,variant: bucket after lock,7.944,50
+5% busy,4,5,variant: copies sooner,7.843,50
+5% busy,4,5,prometheus-cpp,60.024,0
+5% busy,4,5,prometheus-cpp again,63.822,0
+5% busy,4,5,ours 0.1,45.856,0
+5% busy,4,6,ours 0.2 + 11 ordinary,9.445,50
+5% busy,4,6,variant: lock without looking,8.540,50
+5% busy,4,6,prometheus-cpp again,59.523,0
+5% busy,4,6,prometheus-cpp,63.187,0
+5% busy,4,6,ours 0.1,46.105,0
+5% busy,4,6,variant: copies sooner,7.999,50
+5% busy,4,6,variant: copy by thread,7.580,50
+5% busy,4,6,variant: rare code inline,8.294,50
+5% busy,4,6,variant: bucket after lock,8.061,50
+5% busy,4,6,ours 0.2,7.829,50
+5% busy,4,7,prometheus-cpp,59.580,0
+5% busy,4,7,variant: bucket after lock,8.231,50
+5% busy,4,7,variant: copies sooner,7.962,50
+5% busy,4,7,ours 0.2 + 11 ordinary,9.346,50
+5% busy,4,7,variant: lock without looking,7.887,50
+5% busy,4,7,ours 0.2,7.844,50
+5% busy,4,7,prometheus-cpp again,59.406,0
+5% busy,4,7,variant: rare code inline,8.028,50
+5% busy,4,7,ours 0.1,45.693,0
+5% busy,4,7,variant: copy by thread,7.612,50
+5% busy,4,8,variant: lock without looking,8.329,50
+5% busy,4,8,prometheus-cpp,59.788,0
+5% busy,4,8,ours 0.2 + 11 ordinary,9.522,50
+5% busy,4,8,ours 0.2,7.744,50
+5% busy,4,8,variant: bucket after lock,7.886,50
+5% busy,4,8,variant: rare code inline,8.366,50
+5% busy,4,8,variant: copy by thread,7.527,50
+5% busy,4,8,ours 0.1,46.518,0
+5% busy,4,8,variant: copies sooner,7.882,50
+5% busy,4,8,prometheus-cpp again,59.542,0
+5% busy,4,9,variant: rare code inline,8.132,50
+5% busy,4,9,variant: copies sooner,7.996,50
+5% busy,4,9,ours 0.2 + 11 ordinary,9.531,50
+5% busy,4,9,prometheus-cpp again,58.352,0
+5% busy,4,9,variant: bucket after lock,8.015,50
+5% busy,4,9,variant: lock without looking,7.742,50
+5% busy,4,9,ours 0.1,45.573,0
+5% busy,4,9,variant: copy by thread,7.594,50
+5% busy,4,9,prometheus-cpp,59.779,0
+5% busy,4,9,ours 0.2,7.802,50
+5% busy,4,10,variant: copy by thread,7.526,50
+5% busy,4,10,ours 0.2,7.848,50
+5% busy,4,10,ours 0.2 + 11 ordinary,9.667,50
+5% busy,4,10,prometheus-cpp,58.005,0
+5% busy,4,10,ours 0.1,46.663,0
+5% busy,4,10,variant: rare code inline,8.007,50
+5% busy,4,10,variant: bucket after lock,7.794,50
+5% busy,4,10,variant: copies sooner,7.873,50
+5% busy,4,10,prometheus-cpp again,60.307,0
+5% busy,4,10,variant: lock without looking,7.884,50
+5% busy,4,11,variant: copy by thread,7.484,50
+5% busy,4,11,ours 0.2,7.764,50
+5% busy,4,11,ours 0.1,45.803,0
+5% busy,4,11,variant: bucket after lock,7.977,50
+5% busy,4,11,prometheus-cpp,60.171,0
+5% busy,4,11,variant: lock without looking,7.713,50
+5% busy,4,11,variant: rare code inline,8.160,50
+5% busy,4,11,variant: copies sooner,7.781,50
+5% busy,4,11,ours 0.2 + 11 ordinary,9.776,50
+5% busy,4,11,prometheus-cpp again,57.444,0
+5% busy,4,12,variant: lock without looking,10.826,50
+5% busy,4,12,variant: bucket after lock,7.796,50
+5% busy,4,12,prometheus-cpp again,60.444,0
+5% busy,4,12,variant: copy by thread,7.476,50
+5% busy,4,12,ours 0.2,7.857,50
+5% busy,4,12,ours 0.2 + 11 ordinary,9.487,50
+5% busy,4,12,ours 0.1,45.755,0
+5% busy,4,12,prometheus-cpp,59.595,0
+5% busy,4,12,variant: copies sooner,7.825,50
+5% busy,4,12,variant: rare code inline,8.210,50
+5% busy,4,13,ours 0.2 + 11 ordinary,9.342,50
+5% busy,4,13,variant: copy by thread,7.763,50
+5% busy,4,13,variant: copies sooner,7.811,50
+5% busy,4,13,variant: rare code inline,8.259,50
+5% busy,4,13,ours 0.1,45.183,0
+5% busy,4,13,variant: bucket after lock,7.889,50
+5% busy,4,13,variant: lock without looking,8.578,50
+5% busy,4,13,prometheus-cpp,60.613,0
+5% busy,4,13,prometheus-cpp again,63.379,0
+5% busy,4,13,ours 0.2,7.814,50
+5% busy,4,14,ours 0.1,45.151,0
+5% busy,4,14,ours 0.2,7.886,50
+5% busy,4,14,ours 0.2 + 11 ordinary,9.440,50
+5% busy,4,14,variant: rare code inline,8.076,50
+5% busy,4,14,prometheus-cpp,59.171,0
+5% busy,4,14,prometheus-cpp again,62.666,0
+5% busy,4,14,variant: copy by thread,7.512,50
+5% busy,4,14,variant: copies sooner,7.845,50
+5% busy,4,14,variant: lock without looking,9.777,50
+5% busy,4,14,variant: bucket after lock,7.929,50
+5% busy,4,15,variant: bucket after lock,7.805,50
+5% busy,4,15,ours 0.2 + 11 ordinary,9.380,50
+5% busy,4,15,prometheus-cpp again,58.275,0
+5% busy,4,15,prometheus-cpp,62.617,0
+5% busy,4,15,variant: copy by thread,7.593,50
+5% busy,4,15,variant: rare code inline,8.232,50
+5% busy,4,15,ours 0.1,45.509,0
+5% busy,4,15,variant: lock without looking,7.559,50
+5% busy,4,15,variant: copies sooner,7.932,50
+5% busy,4,15,ours 0.2,7.886,50
+5% busy,4,16,variant: copies sooner,7.832,50
+5% busy,4,16,variant: rare code inline,8.125,50
+5% busy,4,16,prometheus-cpp again,59.557,0
+5% busy,4,16,ours 0.1,45.451,0
+5% busy,4,16,prometheus-cpp,59.518,0
+5% busy,4,16,variant: lock without looking,8.371,50
+5% busy,4,16,ours 0.2,7.850,50
+5% busy,4,16,ours 0.2 + 11 ordinary,9.198,50
+5% busy,4,16,variant: bucket after lock,8.047,50
+5% busy,4,16,variant: copy by thread,7.659,50
+5% busy,4,17,prometheus-cpp,58.975,0
+5% busy,4,17,variant: bucket after lock,7.853,50
+5% busy,4,17,ours 0.2,8.094,50
+5% busy,4,17,variant: rare code inline,8.188,50
+5% busy,4,17,variant: copy by thread,7.615,50
+5% busy,4,17,variant: copies sooner,7.886,50
+5% busy,4,17,ours 0.1,45.286,0
+5% busy,4,17,ours 0.2 + 11 ordinary,9.348,50
+5% busy,4,17,variant: lock without looking,7.748,50
+5% busy,4,17,prometheus-cpp again,59.010,0
+5% busy,4,18,ours 0.1,45.727,0
+5% busy,4,18,variant: lock without looking,8.528,50
+5% busy,4,18,variant: rare code inline,7.983,50
+5% busy,4,18,variant: bucket after lock,7.992,50
+5% busy,4,18,variant: copies sooner,7.908,50
+5% busy,4,18,variant: copy by thread,7.643,50
+5% busy,4,18,prometheus-cpp,61.691,0
+5% busy,4,18,ours 0.2,7.705,50
+5% busy,4,18,ours 0.2 + 11 ordinary,9.589,50
+5% busy,4,18,prometheus-cpp again,57.503,0
+5% busy,4,19,prometheus-cpp again,65.974,0
+5% busy,4,19,variant: copies sooner,7.923,50
+5% busy,4,19,variant: lock without looking,8.475,50
+5% busy,4,19,ours 0.1,46.023,0
+5% busy,4,19,ours 0.2 + 11 ordinary,9.328,50
+5% busy,4,19,variant: bucket after lock,8.048,50
+5% busy,4,19,variant: rare code inline,8.098,50
+5% busy,4,19,ours 0.2,8.053,50
+5% busy,4,19,variant: copy by thread,7.527,50
+5% busy,4,19,prometheus-cpp,60.209,0
+5% busy,8,0,ours 0.2 + 11 ordinary,8.963,50
+5% busy,8,0,variant: rare code inline,8.000,50
+5% busy,8,0,variant: lock without looking,7.887,50
+5% busy,8,0,prometheus-cpp again,59.387,0
+5% busy,8,0,variant: bucket after lock,7.930,50
+5% busy,8,0,variant: copies sooner,7.905,50
+5% busy,8,0,ours 0.1,46.497,0
+5% busy,8,0,prometheus-cpp,59.195,0
+5% busy,8,0,ours 0.2,7.653,50
+5% busy,8,0,variant: copy by thread,13.188,50
+5% busy,8,1,prometheus-cpp again,59.466,0
+5% busy,8,1,variant: bucket after lock,7.961,50
+5% busy,8,1,variant: copies sooner,7.861,50
+5% busy,8,1,variant: copy by thread,11.692,50
+5% busy,8,1,ours 0.2 + 11 ordinary,9.219,50
+5% busy,8,1,variant: rare code inline,8.081,50
+5% busy,8,1,ours 0.1,45.918,0
+5% busy,8,1,ours 0.2,7.638,50
+5% busy,8,1,variant: lock without looking,7.702,50
+5% busy,8,1,prometheus-cpp,58.839,0
+5% busy,8,2,variant: copy by thread,13.027,50
+5% busy,8,2,prometheus-cpp,59.555,0
+5% busy,8,2,ours 0.2 + 11 ordinary,9.108,50
+5% busy,8,2,ours 0.1,45.763,0
+5% busy,8,2,variant: rare code inline,7.843,50
+5% busy,8,2,variant: bucket after lock,7.738,50
+5% busy,8,2,variant: copies sooner,7.736,50
+5% busy,8,2,variant: lock without looking,7.842,50
+5% busy,8,2,prometheus-cpp again,59.042,0
+5% busy,8,2,ours 0.2,7.762,50
+5% busy,8,3,ours 0.2 + 11 ordinary,8.998,50
+5% busy,8,3,ours 0.1,46.362,0
+5% busy,8,3,prometheus-cpp again,59.621,0
+5% busy,8,3,variant: copies sooner,7.852,50
+5% busy,8,3,prometheus-cpp,59.477,0
+5% busy,8,3,variant: bucket after lock,7.753,50
+5% busy,8,3,variant: rare code inline,8.054,50
+5% busy,8,3,ours 0.2,7.674,50
+5% busy,8,3,variant: copy by thread,11.073,50
+5% busy,8,3,variant: lock without looking,7.978,50
+5% busy,8,4,variant: copies sooner,7.847,50
+5% busy,8,4,ours 0.2,7.631,50
+5% busy,8,4,ours 0.2 + 11 ordinary,9.122,50
+5% busy,8,4,prometheus-cpp,57.202,0
+5% busy,8,4,variant: copy by thread,12.934,50
+5% busy,8,4,variant: lock without looking,7.770,50
+5% busy,8,4,variant: bucket after lock,8.047,50
+5% busy,8,4,ours 0.1,46.350,0
+5% busy,8,4,variant: rare code inline,7.875,50
+5% busy,8,4,prometheus-cpp again,59.096,0
+5% busy,8,5,prometheus-cpp,62.608,0
+5% busy,8,5,variant: lock without looking,7.770,50
+5% busy,8,5,variant: bucket after lock,7.777,50
+5% busy,8,5,ours 0.2,7.718,50
+5% busy,8,5,variant: copies sooner,7.993,50
+5% busy,8,5,variant: copy by thread,13.791,50
+5% busy,8,5,prometheus-cpp again,60.211,0
+5% busy,8,5,variant: rare code inline,8.024,50
+5% busy,8,5,ours 0.1,45.737,0
+5% busy,8,5,ours 0.2 + 11 ordinary,9.369,50
+5% busy,8,6,ours 0.1,46.392,0
+5% busy,8,6,prometheus-cpp again,58.850,0
+5% busy,8,6,ours 0.2,7.696,50
+5% busy,8,6,variant: bucket after lock,7.708,50
+5% busy,8,6,ours 0.2 + 11 ordinary,8.988,50
+5% busy,8,6,variant: copies sooner,7.929,50
+5% busy,8,6,variant: copy by thread,13.026,50
+5% busy,8,6,variant: lock without looking,7.916,50
+5% busy,8,6,variant: rare code inline,8.130,50
+5% busy,8,6,prometheus-cpp,58.624,0
+5% busy,8,7,variant: bucket after lock,7.896,50
+5% busy,8,7,ours 0.2,7.713,50
+5% busy,8,7,prometheus-cpp,59.764,0
+5% busy,8,7,ours 0.1,45.912,0
+5% busy,8,7,prometheus-cpp again,59.136,0
+5% busy,8,7,ours 0.2 + 11 ordinary,9.296,50
+5% busy,8,7,variant: copy by thread,13.746,50
+5% busy,8,7,variant: rare code inline,8.138,50
+5% busy,8,7,variant: copies sooner,7.702,50
+5% busy,8,7,variant: lock without looking,7.975,50
+5% busy,8,8,prometheus-cpp,59.713,0
+5% busy,8,8,variant: copy by thread,12.118,50
+5% busy,8,8,ours 0.2,7.650,50
+5% busy,8,8,ours 0.2 + 11 ordinary,9.192,50
+5% busy,8,8,variant: copies sooner,7.910,50
+5% busy,8,8,prometheus-cpp again,59.792,0
+5% busy,8,8,variant: bucket after lock,7.776,50
+5% busy,8,8,ours 0.1,45.687,0
+5% busy,8,8,variant: rare code inline,8.050,50
+5% busy,8,8,variant: lock without looking,7.656,50
+5% busy,8,9,variant: copies sooner,7.771,50
+5% busy,8,9,variant: lock without looking,7.793,50
+5% busy,8,9,variant: bucket after lock,7.858,50
+5% busy,8,9,variant: rare code inline,7.949,50
+5% busy,8,9,ours 0.2,7.641,50
+5% busy,8,9,ours 0.1,46.814,0
+5% busy,8,9,prometheus-cpp,61.511,0
+5% busy,8,9,prometheus-cpp again,62.592,0
+5% busy,8,9,variant: copy by thread,12.380,50
+5% busy,8,9,ours 0.2 + 11 ordinary,9.265,50
+5% busy,8,10,variant: copy by thread,13.238,50
+5% busy,8,10,ours 0.2,7.768,50
+5% busy,8,10,prometheus-cpp again,59.268,0
+5% busy,8,10,variant: rare code inline,7.973,50
+5% busy,8,10,variant: lock without looking,7.701,50
+5% busy,8,10,variant: copies sooner,7.722,50
+5% busy,8,10,prometheus-cpp,59.357,0
+5% busy,8,10,variant: bucket after lock,7.977,50
+5% busy,8,10,ours 0.2 + 11 ordinary,8.895,50
+5% busy,8,10,ours 0.1,46.369,0
+5% busy,8,11,prometheus-cpp again,58.864,0
+5% busy,8,11,prometheus-cpp,62.140,0
+5% busy,8,11,ours 0.2 + 11 ordinary,9.076,50
+5% busy,8,11,ours 0.1,48.361,0
+5% busy,8,11,variant: lock without looking,7.590,50
+5% busy,8,11,variant: copies sooner,7.812,50
+5% busy,8,11,ours 0.2,7.636,50
+5% busy,8,11,variant: copy by thread,13.068,50
+5% busy,8,11,variant: rare code inline,8.137,50
+5% busy,8,11,variant: bucket after lock,7.742,50
+5% busy,8,12,variant: copy by thread,10.811,50
+5% busy,8,12,variant: lock without looking,7.706,50
+5% busy,8,12,variant: rare code inline,8.006,50
+5% busy,8,12,ours 0.1,46.340,0
+5% busy,8,12,ours 0.2,7.645,50
+5% busy,8,12,prometheus-cpp again,59.907,0
+5% busy,8,12,variant: bucket after lock,7.694,50
+5% busy,8,12,prometheus-cpp,59.110,0
+5% busy,8,12,ours 0.2 + 11 ordinary,9.145,50
+5% busy,8,12,variant: copies sooner,7.936,50
+5% busy,8,13,ours 0.2 + 11 ordinary,9.127,50
+5% busy,8,13,prometheus-cpp,59.948,0
+5% busy,8,13,variant: bucket after lock,7.825,50
+5% busy,8,13,ours 0.1,46.566,0
+5% busy,8,13,variant: lock without looking,7.716,50
+5% busy,8,13,variant: copy by thread,13.521,50
+5% busy,8,13,ours 0.2,7.881,50
+5% busy,8,13,variant: copies sooner,7.828,50
+5% busy,8,13,prometheus-cpp again,60.750,0
+5% busy,8,13,variant: rare code inline,7.967,50
+5% busy,8,14,variant: copies sooner,7.876,50
+5% busy,8,14,ours 0.2 + 11 ordinary,9.101,50
+5% busy,8,14,variant: bucket after lock,7.880,50
+5% busy,8,14,prometheus-cpp again,59.017,0
+5% busy,8,14,variant: copy by thread,11.063,50
+5% busy,8,14,ours 0.1,47.201,0
+5% busy,8,14,variant: lock without looking,7.820,50
+5% busy,8,14,ours 0.2,7.808,50
+5% busy,8,14,variant: rare code inline,8.013,50
+5% busy,8,14,prometheus-cpp,60.094,0
+5% busy,8,15,ours 0.2,7.823,50
+5% busy,8,15,variant: copies sooner,7.798,50
+5% busy,8,15,prometheus-cpp,59.431,0
+5% busy,8,15,variant: lock without looking,7.899,50
+5% busy,8,15,variant: bucket after lock,8.139,50
+5% busy,8,15,prometheus-cpp again,60.211,0
+5% busy,8,15,variant: rare code inline,8.177,50
+5% busy,8,15,ours 0.2 + 11 ordinary,9.331,50
+5% busy,8,15,variant: copy by thread,11.729,50
+5% busy,8,15,ours 0.1,46.033,0
+5% busy,8,16,ours 0.2,7.781,50
+5% busy,8,16,ours 0.2 + 11 ordinary,8.876,50
+5% busy,8,16,variant: copies sooner,7.742,50
+5% busy,8,16,ours 0.1,46.505,0
+5% busy,8,16,variant: bucket after lock,7.836,50
+5% busy,8,16,variant: copy by thread,13.040,50
+5% busy,8,16,variant: rare code inline,8.030,50
+5% busy,8,16,prometheus-cpp again,59.609,0
+5% busy,8,16,prometheus-cpp,63.397,0
+5% busy,8,16,variant: lock without looking,7.886,50
+5% busy,8,17,variant: copy by thread,10.933,50
+5% busy,8,17,ours 0.1,46.599,0
+5% busy,8,17,prometheus-cpp again,59.196,0
+5% busy,8,17,variant: bucket after lock,7.905,50
+5% busy,8,17,variant: lock without looking,7.888,50
+5% busy,8,17,ours 0.2 + 11 ordinary,9.555,50
+5% busy,8,17,variant: rare code inline,8.048,50
+5% busy,8,17,variant: copies sooner,7.779,50
+5% busy,8,17,ours 0.2,7.749,50
+5% busy,8,17,prometheus-cpp,59.662,0
+5% busy,8,18,ours 0.2 + 11 ordinary,9.146,50
+5% busy,8,18,variant: bucket after lock,7.820,50
+5% busy,8,18,variant: copy by thread,11.613,50
+5% busy,8,18,variant: lock without looking,7.949,50
+5% busy,8,18,prometheus-cpp,58.760,0
+5% busy,8,18,variant: rare code inline,8.060,50
+5% busy,8,18,ours 0.2,7.781,50
+5% busy,8,18,variant: copies sooner,7.854,50
+5% busy,8,18,ours 0.1,46.112,0
+5% busy,8,18,prometheus-cpp again,59.862,0
+5% busy,8,19,ours 0.2 + 11 ordinary,9.158,50
+5% busy,8,19,prometheus-cpp again,59.119,0
+5% busy,8,19,variant: lock without looking,7.786,50
+5% busy,8,19,ours 0.1,46.936,0
+5% busy,8,19,variant: bucket after lock,7.720,50
+5% busy,8,19,variant: copy by thread,13.531,50
+5% busy,8,19,variant: rare code inline,7.958,50
+5% busy,8,19,prometheus-cpp,59.445,0
+5% busy,8,19,ours 0.2,7.696,50
+5% busy,8,19,variant: copies sooner,7.741,50
+5% busy,20,0,ours 0.1,47.536,0
+5% busy,20,0,variant: copy by thread,14.337,50
+5% busy,20,0,prometheus-cpp,59.818,0
+5% busy,20,0,ours 0.2,7.820,50
+5% busy,20,0,variant: lock without looking,8.316,50
+5% busy,20,0,prometheus-cpp again,59.543,0
+5% busy,20,0,ours 0.2 + 11 ordinary,10.017,50
+5% busy,20,0,variant: copies sooner,7.867,50
+5% busy,20,0,variant: bucket after lock,7.996,50
+5% busy,20,0,variant: rare code inline,8.278,50
+5% busy,20,1,prometheus-cpp again,59.517,0
+5% busy,20,1,variant: lock without looking,8.239,50
+5% busy,20,1,variant: bucket after lock,7.959,50
+5% busy,20,1,ours 0.2,7.753,50
+5% busy,20,1,ours 0.2 + 11 ordinary,9.583,50
+5% busy,20,1,ours 0.1,46.910,0
+5% busy,20,1,prometheus-cpp,58.714,0
+5% busy,20,1,variant: copies sooner,8.326,50
+5% busy,20,1,variant: rare code inline,8.584,50
+5% busy,20,1,variant: copy by thread,15.499,50
+5% busy,20,2,ours 0.2 + 11 ordinary,9.068,50
+5% busy,20,2,variant: lock without looking,8.727,50
+5% busy,20,2,ours 0.2,7.733,50
+5% busy,20,2,prometheus-cpp,58.864,0
+5% busy,20,2,prometheus-cpp again,62.752,0
+5% busy,20,2,variant: bucket after lock,8.055,50
+5% busy,20,2,variant: copy by thread,15.517,50
+5% busy,20,2,ours 0.1,47.164,0
+5% busy,20,2,variant: rare code inline,8.046,50
+5% busy,20,2,variant: copies sooner,7.802,50
+5% busy,20,3,variant: rare code inline,8.177,50
+5% busy,20,3,prometheus-cpp again,60.398,0
+5% busy,20,3,ours 0.2 + 11 ordinary,9.370,50
+5% busy,20,3,ours 0.1,48.220,0
+5% busy,20,3,prometheus-cpp,59.705,0
+5% busy,20,3,ours 0.2,7.941,50
+5% busy,20,3,variant: copy by thread,15.345,50
+5% busy,20,3,variant: lock without looking,8.053,50
+5% busy,20,3,variant: bucket after lock,8.147,50
+5% busy,20,3,variant: copies sooner,7.841,50
+5% busy,20,4,variant: copy by thread,15.282,50
+5% busy,20,4,prometheus-cpp again,60.544,0
+5% busy,20,4,variant: bucket after lock,7.978,50
+5% busy,20,4,ours 0.2,7.914,50
+5% busy,20,4,variant: lock without looking,7.965,50
+5% busy,20,4,ours 0.1,47.563,0
+5% busy,20,4,variant: copies sooner,7.854,50
+5% busy,20,4,ours 0.2 + 11 ordinary,9.357,50
+5% busy,20,4,variant: rare code inline,8.162,50
+5% busy,20,4,prometheus-cpp,59.363,0
+5% busy,20,5,variant: copies sooner,7.792,50
+5% busy,20,5,variant: rare code inline,8.337,50
+5% busy,20,5,prometheus-cpp again,60.441,0
+5% busy,20,5,variant: copy by thread,14.575,50
+5% busy,20,5,ours 0.1,47.126,0
+5% busy,20,5,ours 0.2,7.701,50
+5% busy,20,5,variant: lock without looking,8.026,50
+5% busy,20,5,variant: bucket after lock,7.933,50
+5% busy,20,5,ours 0.2 + 11 ordinary,9.417,50
+5% busy,20,5,prometheus-cpp,58.699,0
+5% busy,20,6,ours 0.2 + 11 ordinary,9.484,50
+5% busy,20,6,ours 0.1,47.686,0
+5% busy,20,6,variant: copy by thread,15.326,50
+5% busy,20,6,variant: copies sooner,7.866,50
+5% busy,20,6,ours 0.2,7.845,50
+5% busy,20,6,prometheus-cpp,60.632,0
+5% busy,20,6,variant: lock without looking,7.894,50
+5% busy,20,6,variant: rare code inline,8.162,50
+5% busy,20,6,variant: bucket after lock,7.929,50
+5% busy,20,6,prometheus-cpp again,59.557,0
+5% busy,20,7,ours 0.2 + 11 ordinary,9.199,50
+5% busy,20,7,variant: copy by thread,12.606,50
+5% busy,20,7,variant: lock without looking,8.144,50
+5% busy,20,7,prometheus-cpp again,59.032,0
+5% busy,20,7,variant: bucket after lock,8.230,50
+5% busy,20,7,variant: rare code inline,8.442,50
+5% busy,20,7,ours 0.1,47.502,0
+5% busy,20,7,variant: copies sooner,7.788,50
+5% busy,20,7,prometheus-cpp,60.053,0
+5% busy,20,7,ours 0.2,7.774,50
+5% busy,20,8,variant: copies sooner,7.909,50
+5% busy,20,8,variant: bucket after lock,7.984,50
+5% busy,20,8,ours 0.2 + 11 ordinary,9.398,50
+5% busy,20,8,variant: copy by thread,14.587,50
+5% busy,20,8,ours 0.2,7.697,50
+5% busy,20,8,variant: lock without looking,7.912,50
+5% busy,20,8,prometheus-cpp again,64.466,0
+5% busy,20,8,variant: rare code inline,8.501,50
+5% busy,20,8,prometheus-cpp,60.290,0
+5% busy,20,8,ours 0.1,48.455,0
+5% busy,20,9,variant: lock without looking,8.094,50
+5% busy,20,9,variant: rare code inline,8.126,50
+5% busy,20,9,prometheus-cpp again,59.284,0
+5% busy,20,9,variant: bucket after lock,7.899,50
+5% busy,20,9,variant: copies sooner,7.822,50
+5% busy,20,9,variant: copy by thread,15.897,50
+5% busy,20,9,ours 0.2 + 11 ordinary,9.378,50
+5% busy,20,9,ours 0.1,47.899,0
+5% busy,20,9,ours 0.2,7.807,50
+5% busy,20,9,prometheus-cpp,59.028,0
+5% busy,20,10,variant: copies sooner,7.837,50
+5% busy,20,10,prometheus-cpp,60.487,0
+5% busy,20,10,variant: rare code inline,8.149,50
+5% busy,20,10,variant: lock without looking,8.629,50
+5% busy,20,10,ours 0.2,7.786,50
+5% busy,20,10,variant: copy by thread,14.667,50
+5% busy,20,10,ours 0.1,47.744,0
+5% busy,20,10,prometheus-cpp again,60.006,0
+5% busy,20,10,variant: bucket after lock,7.711,50
+5% busy,20,10,ours 0.2 + 11 ordinary,8.986,50
+5% busy,20,11,ours 0.1,48.671,0
+5% busy,20,11,ours 0.2,7.689,50
+5% busy,20,11,variant: lock without looking,7.855,50
+5% busy,20,11,variant: bucket after lock,7.791,50
+5% busy,20,11,variant: copies sooner,7.950,50
+5% busy,20,11,variant: copy by thread,14.985,50
+5% busy,20,11,prometheus-cpp,59.207,0
+5% busy,20,11,variant: rare code inline,7.955,50
+5% busy,20,11,prometheus-cpp again,60.158,0
+5% busy,20,11,ours 0.2 + 11 ordinary,8.950,50
+5% busy,20,12,prometheus-cpp again,58.445,0
+5% busy,20,12,ours 0.1,49.792,0
+5% busy,20,12,ours 0.2,7.798,50
+5% busy,20,12,ours 0.2 + 11 ordinary,8.861,50
+5% busy,20,12,variant: copies sooner,7.830,50
+5% busy,20,12,variant: copy by thread,15.378,50
+5% busy,20,12,prometheus-cpp,58.624,0
+5% busy,20,12,variant: bucket after lock,7.956,50
+5% busy,20,12,variant: rare code inline,8.079,50
+5% busy,20,12,variant: lock without looking,8.310,50
+5% busy,20,13,ours 0.2 + 11 ordinary,9.462,50
+5% busy,20,13,variant: lock without looking,8.372,50
+5% busy,20,13,prometheus-cpp,58.909,0
+5% busy,20,13,variant: copy by thread,15.411,50
+5% busy,20,13,ours 0.2,7.643,50
+5% busy,20,13,ours 0.1,46.829,0
+5% busy,20,13,variant: bucket after lock,7.976,50
+5% busy,20,13,prometheus-cpp again,60.059,0
+5% busy,20,13,variant: copies sooner,7.956,50
+5% busy,20,13,variant: rare code inline,8.336,50
+5% busy,20,14,variant: copy by thread,15.809,50
+5% busy,20,14,prometheus-cpp again,59.530,0
+5% busy,20,14,variant: copies sooner,8.118,50
+5% busy,20,14,ours 0.2,8.299,50
+5% busy,20,14,variant: rare code inline,8.096,50
+5% busy,20,14,prometheus-cpp,59.954,0
+5% busy,20,14,variant: bucket after lock,7.791,50
+5% busy,20,14,variant: lock without looking,7.940,50
+5% busy,20,14,ours 0.1,47.836,0
+5% busy,20,14,ours 0.2 + 11 ordinary,9.029,50
+5% busy,20,15,variant: lock without looking,7.964,50
+5% busy,20,15,variant: rare code inline,8.209,50
+5% busy,20,15,variant: bucket after lock,8.121,50
+5% busy,20,15,ours 0.2,8.164,50
+5% busy,20,15,ours 0.1,46.780,0
+5% busy,20,15,prometheus-cpp,59.748,0
+5% busy,20,15,ours 0.2 + 11 ordinary,9.577,50
+5% busy,20,15,variant: copies sooner,7.829,50
+5% busy,20,15,variant: copy by thread,14.329,50
+5% busy,20,15,prometheus-cpp again,60.264,0
+5% busy,20,16,variant: copy by thread,15.900,50
+5% busy,20,16,prometheus-cpp,60.396,0
+5% busy,20,16,ours 0.2,8.141,50
+5% busy,20,16,ours 0.2 + 11 ordinary,8.975,50
+5% busy,20,16,variant: lock without looking,8.389,50
+5% busy,20,16,variant: copies sooner,8.398,50
+5% busy,20,16,variant: rare code inline,8.394,50
+5% busy,20,16,prometheus-cpp again,60.240,0
+5% busy,20,16,variant: bucket after lock,8.024,50
+5% busy,20,16,ours 0.1,47.095,0
+5% busy,20,17,ours 0.2,7.898,50
+5% busy,20,17,ours 0.2 + 11 ordinary,9.095,50
+5% busy,20,17,variant: lock without looking,7.892,50
+5% busy,20,17,variant: copies sooner,7.986,50
+5% busy,20,17,variant: rare code inline,8.020,50
+5% busy,20,17,ours 0.1,47.614,0
+5% busy,20,17,variant: bucket after lock,7.750,50
+5% busy,20,17,prometheus-cpp again,59.342,0
+5% busy,20,17,prometheus-cpp,65.049,0
+5% busy,20,17,variant: copy by thread,14.077,50
+5% busy,20,18,variant: lock without looking,8.180,50
+5% busy,20,18,ours 0.2,7.809,50
+5% busy,20,18,variant: copies sooner,7.949,50
+5% busy,20,18,variant: rare code inline,8.036,50
+5% busy,20,18,ours 0.2 + 11 ordinary,9.529,50
+5% busy,20,18,prometheus-cpp again,58.462,0
+5% busy,20,18,ours 0.1,48.140,0
+5% busy,20,18,variant: bucket after lock,8.416,50
+5% busy,20,18,variant: copy by thread,14.677,50
+5% busy,20,18,prometheus-cpp,60.241,0
+5% busy,20,19,variant: copy by thread,14.107,50
+5% busy,20,19,variant: rare code inline,8.180,50
+5% busy,20,19,prometheus-cpp,59.306,0
+5% busy,20,19,ours 0.2 + 11 ordinary,9.614,50
+5% busy,20,19,variant: bucket after lock,7.842,50
+5% busy,20,19,variant: lock without looking,8.486,50
+5% busy,20,19,prometheus-cpp again,59.589,0
+5% busy,20,19,ours 0.1,46.985,0
+5% busy,20,19,ours 0.2,7.981,50
+5% busy,20,19,variant: copies sooner,7.926,50
+even,8,0,prometheus-cpp,49.600,0
+even,8,0,ours 0.2 + 11 ordinary,22.067,0
+even,8,0,ours 0.1,43.543,0
+even,8,0,ours 0.2,20.966,0
+even,8,0,prometheus-cpp again,50.267,0
+even,8,0,variant: lock without looking,20.678,0
+even,8,0,variant: rare code inline,21.066,0
+even,8,0,variant: copy by thread,20.864,0
+even,8,0,variant: copies sooner,21.044,0
+even,8,0,variant: bucket after lock,20.962,0
+even,8,1,variant: rare code inline,21.085,0
+even,8,1,variant: copy by thread,21.017,0
+even,8,1,variant: copies sooner,20.869,0
+even,8,1,ours 0.2,21.005,0
+even,8,1,ours 0.1,43.475,0
+even,8,1,variant: lock without looking,20.728,0
+even,8,1,variant: bucket after lock,21.031,0
+even,8,1,ours 0.2 + 11 ordinary,22.156,0
+even,8,1,prometheus-cpp,50.426,0
+even,8,1,prometheus-cpp again,51.587,0
+even,8,2,ours 0.2,20.862,0
+even,8,2,prometheus-cpp again,49.372,0
+even,8,2,prometheus-cpp,50.012,0
+even,8,2,ours 0.1,43.758,0
+even,8,2,variant: copy by thread,20.884,0
+even,8,2,variant: copies sooner,20.934,0
+even,8,2,variant: lock without looking,20.915,0
+even,8,2,variant: bucket after lock,21.658,0
+even,8,2,ours 0.2 + 11 ordinary,22.385,0
+even,8,2,variant: rare code inline,21.201,0
+even,8,3,variant: copies sooner,20.832,0
+even,8,3,prometheus-cpp again,48.981,0
+even,8,3,prometheus-cpp,50.380,0
+even,8,3,ours 0.2 + 11 ordinary,22.245,0
+even,8,3,variant: bucket after lock,20.889,0
+even,8,3,ours 0.2,20.967,0
+even,8,3,variant: copy by thread,21.045,0
+even,8,3,variant: rare code inline,21.243,0
+even,8,3,ours 0.1,43.484,0
+even,8,3,variant: lock without looking,20.867,0
+even,8,4,variant: lock without looking,20.754,0
+even,8,4,ours 0.1,43.154,0
+even,8,4,variant: copy by thread,21.104,0
+even,8,4,prometheus-cpp again,50.203,0
+even,8,4,prometheus-cpp,51.076,0
+even,8,4,variant: copies sooner,21.210,1
+even,8,4,ours 0.2,21.349,0
+even,8,4,variant: rare code inline,21.904,0
+even,8,4,ours 0.2 + 11 ordinary,22.194,0
+even,8,4,variant: bucket after lock,20.938,0
+even,8,5,prometheus-cpp,49.380,0
+even,8,5,ours 0.2,21.034,0
+even,8,5,ours 0.2 + 11 ordinary,22.295,0
+even,8,5,variant: copy by thread,21.138,0
+even,8,5,variant: lock without looking,20.966,0
+even,8,5,ours 0.1,43.648,0
+even,8,5,prometheus-cpp again,49.720,0
+even,8,5,variant: bucket after lock,21.488,0
+even,8,5,variant: rare code inline,21.326,0
+even,8,5,variant: copies sooner,20.813,0
+even,8,6,variant: bucket after lock,20.916,0
+even,8,6,prometheus-cpp,50.538,0
+even,8,6,variant: rare code inline,21.327,0
+even,8,6,ours 0.2 + 11 ordinary,22.352,0
+even,8,6,ours 0.2,20.874,0
+even,8,6,variant: lock without looking,20.752,0
+even,8,6,variant: copy by thread,20.847,0
+even,8,6,ours 0.1,44.610,0
+even,8,6,variant: copies sooner,21.647,0
+even,8,6,prometheus-cpp again,48.670,0
+even,8,7,variant: bucket after lock,20.980,0
+even,8,7,ours 0.2,21.003,0
+even,8,7,ours 0.2 + 11 ordinary,22.100,0
+even,8,7,variant: copy by thread,20.845,0
+even,8,7,ours 0.1,43.263,0
+even,8,7,prometheus-cpp,51.205,0
+even,8,7,variant: rare code inline,21.100,0
+even,8,7,variant: lock without looking,20.866,0
+even,8,7,variant: copies sooner,21.113,0
+even,8,7,prometheus-cpp again,49.468,0
+even,8,8,variant: copies sooner,21.070,1
+even,8,8,variant: lock without looking,20.690,0
+even,8,8,variant: rare code inline,21.032,0
+even,8,8,ours 0.2,21.005,0
+even,8,8,ours 0.2 + 11 ordinary,22.313,0
+even,8,8,prometheus-cpp,51.450,0
+even,8,8,variant: copy by thread,20.866,0
+even,8,8,prometheus-cpp again,49.614,0
+even,8,8,variant: bucket after lock,21.090,0
+even,8,8,ours 0.1,44.483,0
+even,8,9,prometheus-cpp,49.613,0
+even,8,9,variant: copy by thread,20.974,0
+even,8,9,variant: bucket after lock,21.015,0
+even,8,9,variant: rare code inline,21.153,0
+even,8,9,ours 0.1,43.719,0
+even,8,9,variant: lock without looking,20.906,0
+even,8,9,ours 0.2 + 11 ordinary,22.300,0
+even,8,9,ours 0.2,21.244,0
+even,8,9,prometheus-cpp again,49.513,0
+even,8,9,variant: copies sooner,20.756,0
+even,8,10,ours 0.1,43.740,0
+even,8,10,variant: bucket after lock,21.065,0
+even,8,10,variant: lock without looking,20.788,0
+even,8,10,prometheus-cpp again,49.650,0
+even,8,10,ours 0.2,21.017,0
+even,8,10,ours 0.2 + 11 ordinary,22.155,0
+even,8,10,prometheus-cpp,49.414,0
+even,8,10,variant: copies sooner,21.318,0
+even,8,10,variant: copy by thread,21.923,0
+even,8,10,variant: rare code inline,20.979,0
+even,8,11,variant: bucket after lock,21.056,0
+even,8,11,ours 0.1,42.684,0
+even,8,11,variant: lock without looking,20.889,0
+even,8,11,ours 0.2,21.017,0
+even,8,11,prometheus-cpp again,48.507,0
+even,8,11,ours 0.2 + 11 ordinary,22.461,0
+even,8,11,variant: copies sooner,21.079,0
+even,8,11,variant: copy by thread,21.000,0
+even,8,11,variant: rare code inline,21.203,0
+even,8,11,prometheus-cpp,48.816,0
+even,8,12,ours 0.2 + 11 ordinary,22.850,0
+even,8,12,ours 0.2,20.918,0
+even,8,12,variant: copies sooner,21.045,0
+even,8,12,prometheus-cpp again,50.089,0
+even,8,12,variant: rare code inline,21.372,0
+even,8,12,variant: lock without looking,20.863,0
+even,8,12,prometheus-cpp,49.829,0
+even,8,12,variant: bucket after lock,21.072,0
+even,8,12,variant: copy by thread,21.414,0
+even,8,12,ours 0.1,43.894,0
+even,8,13,ours 0.2,21.173,0
+even,8,13,variant: copy by thread,21.056,0
+even,8,13,variant: rare code inline,21.449,0
+even,8,13,prometheus-cpp,48.796,0
+even,8,13,variant: lock without looking,20.740,0
+even,8,13,ours 0.1,43.918,0
+even,8,13,ours 0.2 + 11 ordinary,22.551,0
+even,8,13,variant: bucket after lock,21.189,0
+even,8,13,variant: copies sooner,21.103,0
+even,8,13,prometheus-cpp again,49.683,0
+even,8,14,variant: copies sooner,20.744,0
+even,8,14,variant: rare code inline,21.158,0
+even,8,14,ours 0.1,45.159,0
+even,8,14,prometheus-cpp,49.290,0
+even,8,14,variant: lock without looking,20.757,0
+even,8,14,ours 0.2 + 11 ordinary,22.220,0
+even,8,14,variant: bucket after lock,21.197,0
+even,8,14,ours 0.2,21.056,0
+even,8,14,variant: copy by thread,21.221,0
+even,8,14,prometheus-cpp again,49.416,0
+even,8,15,variant: copy by thread,20.801,0
+even,8,15,ours 0.2 + 11 ordinary,22.221,0
+even,8,15,prometheus-cpp again,49.916,0
+even,8,15,prometheus-cpp,50.723,0
+even,8,15,ours 0.2,21.113,0
+even,8,15,variant: rare code inline,21.188,0
+even,8,15,variant: copies sooner,21.152,0
+even,8,15,variant: bucket after lock,21.078,0
+even,8,15,ours 0.1,43.356,0
+even,8,15,variant: lock without looking,20.775,0
+even,8,16,prometheus-cpp,49.383,0
+even,8,16,ours 0.1,44.384,0
+even,8,16,ours 0.2,20.901,0
+even,8,16,variant: bucket after lock,20.909,0
+even,8,16,variant: copy by thread,20.836,0
+even,8,16,prometheus-cpp again,49.273,0
+even,8,16,variant: rare code inline,21.358,0
+even,8,16,variant: copies sooner,21.018,0
+even,8,16,variant: lock without looking,20.771,0
+even,8,16,ours 0.2 + 11 ordinary,22.019,0
+even,8,17,variant: copies sooner,20.930,1
+even,8,17,ours 0.2 + 11 ordinary,22.142,0
+even,8,17,prometheus-cpp,49.649,0
+even,8,17,variant: copy by thread,20.866,0
+even,8,17,ours 0.2,22.698,0
+even,8,17,variant: rare code inline,21.027,0
+even,8,17,variant: bucket after lock,21.628,0
+even,8,17,ours 0.1,43.817,0
+even,8,17,prometheus-cpp again,48.477,0
+even,8,17,variant: lock without looking,20.884,0
+even,8,18,variant: copies sooner,21.554,0
+even,8,18,ours 0.2 + 11 ordinary,22.268,0
+even,8,18,variant: lock without looking,20.695,0
+even,8,18,ours 0.1,43.851,0
+even,8,18,variant: bucket after lock,21.006,0
+even,8,18,ours 0.2,21.246,0
+even,8,18,variant: copy by thread,21.092,0
+even,8,18,prometheus-cpp,50.089,0
+even,8,18,prometheus-cpp again,50.087,0
+even,8,18,variant: rare code inline,21.329,0
+even,8,19,prometheus-cpp,50.317,0
+even,8,19,variant: rare code inline,21.211,0
+even,8,19,ours 0.2 + 11 ordinary,22.126,0
+even,8,19,variant: bucket after lock,20.894,0
+even,8,19,ours 0.2,21.130,0
+even,8,19,variant: lock without looking,20.852,0
+even,8,19,variant: copies sooner,20.869,0
+even,8,19,prometheus-cpp again,49.765,0
+even,8,19,variant: copy by thread,20.808,0
+even,8,19,ours 0.1,44.263,0
+even,20,0,variant: copies sooner,22.096,0
+even,20,0,ours 0.1,46.561,0
+even,20,0,ours 0.2,21.174,0
+even,20,0,variant: lock without looking,20.779,0
+even,20,0,variant: bucket after lock,21.327,0
+even,20,0,variant: copy by thread,21.360,0
+even,20,0,variant: rare code inline,21.576,0
+even,20,0,prometheus-cpp again,50.481,0
+even,20,0,prometheus-cpp,51.286,0
+even,20,0,ours 0.2 + 11 ordinary,22.731,0
+even,20,1,variant: lock without looking,20.782,0
+even,20,1,ours 0.1,46.442,0
+even,20,1,variant: bucket after lock,21.002,0
+even,20,1,ours 0.2,21.243,0
+even,20,1,variant: copies sooner,21.304,1
+even,20,1,prometheus-cpp again,49.919,0
+even,20,1,prometheus-cpp,51.151,0
+even,20,1,variant: rare code inline,21.449,0
+even,20,1,ours 0.2 + 11 ordinary,22.528,0
+even,20,1,variant: copy by thread,21.119,0
+even,20,2,ours 0.2,21.336,0
+even,20,2,prometheus-cpp,49.820,0
+even,20,2,prometheus-cpp again,51.588,0
+even,20,2,ours 0.2 + 11 ordinary,22.670,0
+even,20,2,variant: copy by thread,21.197,0
+even,20,2,ours 0.1,48.209,0
+even,20,2,variant: copies sooner,21.243,1
+even,20,2,variant: bucket after lock,20.883,0
+even,20,2,variant: lock without looking,20.796,0
+even,20,2,variant: rare code inline,21.160,0
+even,20,3,ours 0.1,47.475,0
+even,20,3,variant: lock without looking,20.851,0
+even,20,3,ours 0.2,21.258,0
+even,20,3,variant: copy by thread,21.370,0
+even,20,3,prometheus-cpp,49.311,0
+even,20,3,ours 0.2 + 11 ordinary,22.511,0
+even,20,3,variant: copies sooner,21.189,2
+even,20,3,prometheus-cpp again,49.910,0
+even,20,3,variant: bucket after lock,21.274,0
+even,20,3,variant: rare code inline,21.636,0
+even,20,4,variant: lock without looking,20.878,0
+even,20,4,variant: bucket after lock,20.965,0
+even,20,4,prometheus-cpp again,50.083,0
+even,20,4,variant: rare code inline,21.541,0
+even,20,4,prometheus-cpp,50.175,0
+even,20,4,variant: copies sooner,21.189,0
+even,20,4,ours 0.2,21.398,0
+even,20,4,variant: copy by thread,21.150,0
+even,20,4,ours 0.1,49.089,0
+even,20,4,ours 0.2 + 11 ordinary,22.796,0
+even,20,5,variant: rare code inline,21.388,0
+even,20,5,ours 0.2,21.221,0
+even,20,5,ours 0.2 + 11 ordinary,22.445,0
+even,20,5,prometheus-cpp again,50.416,0
+even,20,5,variant: lock without looking,20.916,0
+even,20,5,variant: copies sooner,21.419,1
+even,20,5,ours 0.1,46.090,0
+even,20,5,variant: copy by thread,21.112,0
+even,20,5,variant: bucket after lock,21.392,0
+even,20,5,prometheus-cpp,49.611,0
+even,20,6,variant: rare code inline,21.383,0
+even,20,6,ours 0.1,46.463,0
+even,20,6,variant: copy by thread,21.158,0
+even,20,6,variant: copies sooner,21.425,3
+even,20,6,variant: lock without looking,21.031,0
+even,20,6,ours 0.2,21.352,0
+even,20,6,variant: bucket after lock,21.421,0
+even,20,6,prometheus-cpp,49.788,0
+even,20,6,ours 0.2 + 11 ordinary,22.662,0
+even,20,6,prometheus-cpp again,51.317,0
+even,20,7,prometheus-cpp,51.730,0
+even,20,7,ours 0.2 + 11 ordinary,22.751,0
+even,20,7,ours 0.1,46.442,0
+even,20,7,prometheus-cpp again,49.729,0
+even,20,7,variant: copy by thread,21.389,0
+even,20,7,ours 0.2,21.378,0
+even,20,7,variant: copies sooner,21.206,0
+even,20,7,variant: lock without looking,20.845,0
+even,20,7,variant: bucket after lock,21.314,0
+even,20,7,variant: rare code inline,21.367,0
+even,20,8,ours 0.2,21.148,0
+even,20,8,prometheus-cpp again,49.820,0
+even,20,8,variant: rare code inline,21.297,0
+even,20,8,variant: copy by thread,21.221,0
+even,20,8,ours 0.1,45.886,0
+even,20,8,variant: copies sooner,21.309,1
+even,20,8,variant: lock without looking,20.869,0
+even,20,8,variant: bucket after lock,21.349,0
+even,20,8,ours 0.2 + 11 ordinary,22.382,0
+even,20,8,prometheus-cpp,50.613,0
+even,20,9,variant: copies sooner,21.165,1
+even,20,9,ours 0.2 + 11 ordinary,22.133,0
+even,20,9,prometheus-cpp,50.988,0
+even,20,9,prometheus-cpp again,51.143,0
+even,20,9,variant: copy by thread,21.370,0
+even,20,9,variant: lock without looking,20.893,0
+even,20,9,ours 0.1,45.885,0
+even,20,9,variant: rare code inline,21.421,0
+even,20,9,variant: bucket after lock,21.586,0
+even,20,9,ours 0.2,21.455,0
+even,20,10,ours 0.2,20.977,0
+even,20,10,variant: lock without looking,20.828,0
+even,20,10,variant: copies sooner,21.169,1
+even,20,10,prometheus-cpp again,48.756,0
+even,20,10,variant: copy by thread,21.559,0
+even,20,10,variant: bucket after lock,21.304,0
+even,20,10,prometheus-cpp,50.258,0
+even,20,10,variant: rare code inline,21.488,0
+even,20,10,ours 0.1,46.685,0
+even,20,10,ours 0.2 + 11 ordinary,22.510,0
+even,20,11,ours 0.2,21.190,0
+even,20,11,prometheus-cpp,49.345,0
+even,20,11,ours 0.1,45.672,0
+even,20,11,variant: rare code inline,21.387,0
+even,20,11,prometheus-cpp again,49.352,0
+even,20,11,variant: copy by thread,21.483,0
+even,20,11,variant: lock without looking,20.780,0
+even,20,11,variant: copies sooner,21.353,1
+even,20,11,variant: bucket after lock,20.976,0
+even,20,11,ours 0.2 + 11 ordinary,22.667,0
+even,20,12,ours 0.1,45.159,0
+even,20,12,variant: lock without looking,20.837,0
+even,20,12,prometheus-cpp again,49.531,0
+even,20,12,ours 0.2 + 11 ordinary,22.933,0
+even,20,12,variant: copy by thread,21.292,0
+even,20,12,variant: bucket after lock,21.430,0
+even,20,12,variant: rare code inline,21.424,0
+even,20,12,prometheus-cpp,49.513,0
+even,20,12,variant: copies sooner,21.285,2
+even,20,12,ours 0.2,21.316,0
+even,20,13,variant: copy by thread,21.218,0
+even,20,13,variant: copies sooner,21.195,1
+even,20,13,prometheus-cpp again,49.883,0
+even,20,13,ours 0.2 + 11 ordinary,22.865,0
+even,20,13,ours 0.1,45.955,0
+even,20,13,variant: rare code inline,21.482,0
+even,20,13,variant: bucket after lock,21.246,0
+even,20,13,variant: lock without looking,21.028,0
+even,20,13,prometheus-cpp,50.276,0
+even,20,13,ours 0.2,21.168,0
+even,20,14,variant: lock without looking,20.925,0
+even,20,14,variant: copy by thread,21.218,0
+even,20,14,prometheus-cpp,49.810,0
+even,20,14,variant: bucket after lock,21.444,0
+even,20,14,ours 0.2 + 11 ordinary,22.545,0
+even,20,14,variant: rare code inline,21.393,0
+even,20,14,prometheus-cpp again,49.783,0
+even,20,14,ours 0.2,21.259,0
+even,20,14,ours 0.1,45.702,0
+even,20,14,variant: copies sooner,21.155,1
+even,20,15,ours 0.1,47.032,0
+even,20,15,ours 0.2,21.363,0
+even,20,15,prometheus-cpp again,49.184,0
+even,20,15,variant: lock without looking,21.005,0
+even,20,15,prometheus-cpp,50.388,0
+even,20,15,ours 0.2 + 11 ordinary,22.593,0
+even,20,15,variant: copies sooner,20.923,0
+even,20,15,variant: rare code inline,21.561,0
+even,20,15,variant: bucket after lock,21.410,0
+even,20,15,variant: copy by thread,21.122,0
+even,20,16,variant: rare code inline,21.417,0
+even,20,16,variant: bucket after lock,21.234,0
+even,20,16,prometheus-cpp again,49.428,0
+even,20,16,ours 0.2 + 11 ordinary,22.880,0
+even,20,16,prometheus-cpp,50.286,0
+even,20,16,ours 0.2,21.257,0
+even,20,16,variant: lock without looking,20.932,0
+even,20,16,ours 0.1,45.920,0
+even,20,16,variant: copy by thread,21.209,0
+even,20,16,variant: copies sooner,21.140,1
+even,20,17,variant: copies sooner,21.168,2
+even,20,17,ours 0.2,21.486,0
+even,20,17,variant: copy by thread,21.295,0
+even,20,17,variant: bucket after lock,21.339,0
+even,20,17,variant: rare code inline,21.420,0
+even,20,17,variant: lock without looking,20.816,0
+even,20,17,ours 0.1,47.587,0
+even,20,17,ours 0.2 + 11 ordinary,22.706,0
+even,20,17,prometheus-cpp,49.423,0
+even,20,17,prometheus-cpp again,50.217,0
+even,20,18,prometheus-cpp again,51.925,0
+even,20,18,ours 0.2,21.278,0
+even,20,18,variant: rare code inline,21.235,0
+even,20,18,variant: copy by thread,21.179,0
+even,20,18,prometheus-cpp,50.528,0
+even,20,18,ours 0.1,47.115,0
+even,20,18,variant: bucket after lock,21.324,0
+even,20,18,variant: copies sooner,21.074,1
+even,20,18,ours 0.2 + 11 ordinary,22.731,0
+even,20,18,variant: lock without looking,20.822,0
+even,20,19,variant: lock without looking,20.810,0
+even,20,19,ours 0.1,45.445,0
+even,20,19,ours 0.2 + 11 ordinary,22.832,0
+even,20,19,ours 0.2,21.291,0
+even,20,19,prometheus-cpp,50.129,0
+even,20,19,variant: copy by thread,21.153,0
+even,20,19,variant: copies sooner,21.190,1
+even,20,19,prometheus-cpp again,48.965,0
+even,20,19,variant: bucket after lock,21.279,0
+even,20,19,variant: rare code inline,21.106,0

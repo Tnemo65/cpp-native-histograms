@@ -18,10 +18,11 @@ for b in calculated_limits limit_goes_up skips_merge_near_zero; do cp -r include
 python3 -c "print('\n'.join((2**(i/256-1)).hex()+',' for i in range(256)))" > "$work/calculated_limits/nh_bounds.inc"
 sub limit_goes_up $'k += kTable.limit[k] < bits;\n    k += kTable.limit[k] < bits;' $'k += kTable.limit[k] <= bits;\n    k += kTable.limit[k] <= bits;'
 sub skips_merge_near_zero '++c.zero_count;' '{ ++c.zero_count; return; }'
-broken_copies="forgets_first_copy mixes_resolutions copies_too_eagerly lock_without_order"
+broken_copies="forgets_first_copy mixes_resolutions trusts_early_bucket copies_too_eagerly lock_without_order"
 for b in $broken_copies; do cp -r include "$work/$b"; done
 sub forgets_first_copy 'AddTo(s, positive, negative, first_);' ''
 sub mixes_resolutions 'its_positive.AddTo(positive, schema - s.schema);' 'its_positive.AddTo(positive, 0);'
+sub trusts_early_bucket 'copy->Schema() != schema' 'false'
 sub copies_too_eagerly 'now - c.counting_since < std::chrono::milliseconds(2)' 'true'
 sub lock_without_order 'held_.store(false, std::memory_order_release)' 'held_.store(false, std::memory_order_relaxed)'
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=address,undefined -fno-sanitize-recover=all tests/encode_cases.cc -o "$work/asan" & jobs="$!"

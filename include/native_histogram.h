@@ -227,12 +227,16 @@ public:
             std::lower_bound(classic_bounds_.begin(), classic_bounds_.end(), v) - classic_bounds_.begin());
         Copy* more = more_.load(std::memory_order_acquire);
         Copy* copy = more ? &more[Here()] : &first_;
+        // Find the bucket before taking the lock, so the lock is held for less time. The resolution hardly ever changes.
+        const int schema = copy->Schema();
+        int index = detail::coarser(finest, 8 - schema);
         if (!copy->lock.Try()) copy = FindFree(copy, more);
         bool crowded;
         {
             const Release release{*copy};
             crowded = !more && copy->waited_for.load(std::memory_order_relaxed) && Crowded(*copy);
-            Record(*copy, v, nan, finest, classic);
+            if (copy->Schema() != schema) index = detail::coarser(finest, 8 - copy->Schema());
+            Record(*copy, v, nan, index, classic);
         }
         if (crowded) MakeCopies();
     }
@@ -272,7 +276,7 @@ private:
     struct alignas(128) Copy {
         mutable detail::TinyLock lock;
         std::atomic<bool> waited_for{false};  // a thread found the lock taken since this was last cleared
-        int schema = 0;
+        std::atomic<int> schema{0};  // changed only with the lock held
         double sum = 0;
         detail::Counts positive;
         std::size_t used = 0;  // buckets in use, positive and negative
@@ -284,8 +288,9 @@ private:
         std::uint64_t collisions = 0;
         std::chrono::steady_clock::time_point counting_since;
 
+        int Schema() const { return schema.load(std::memory_order_relaxed); }
         void Start(int start_schema, std::size_t classic_limits) {
-            schema = start_schema;
+            schema.store(start_schema, std::memory_order_relaxed);
             if (classic_limits) classic_counts.reset(new std::uint64_t[classic_limits + 1]());  // the last is for larger values
         }
     };
@@ -343,19 +348,19 @@ private:
         return slot % MostCopies();
     }
 
-    void Record(Copy& c, double v, bool nan, int finest, std::size_t classic) {
+    void Record(Copy& c, double v, bool nan, int index, std::size_t classic) {
         c.sum += v;
         if (nan) { ++c.nan_count; return; }  // counted, but it belongs to no bucket
         if (c.classic_counts) ++c.classic_counts[classic];
         if (std::fabs(v) <= zero_threshold_) ++c.zero_count;
-        else c.used += (v > 0 ? c.positive : c.negative).Add(detail::coarser(finest, 8 - c.schema));
+        else c.used += (v > 0 ? c.positive : c.negative).Add(index);
         // At most one merge per call, like the Go client. If one wasn't enough, the next call continues,
         // even when its own value is near zero.
-        if (c.used > max_buckets_ && c.schema > -4) Merge(c);
+        if (c.used > max_buckets_ && c.Schema() > -4) Merge(c);
     }
 
     NH_RARE static void Merge(Copy& c) {
-        --c.schema;
+        c.schema.store(c.Schema() - 1, std::memory_order_relaxed);
         c.positive.Coarsen(1);
         c.negative.Coarsen(1);
         c.used = c.positive.List().size() + c.negative.List().size();
@@ -375,7 +380,7 @@ private:
         for (int round = 0; !c.lock.Try(); ++round) detail::wait(round);
         {
             const Release release{c};
-            schema = c.schema;
+            schema = c.Schema();
             s.sum += c.sum;
             s.zero_count += c.zero_count;
             s.count += c.nan_count;

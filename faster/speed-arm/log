@@ -1,22 +1,18 @@
-CMake Error at /usr/lib/aarch64-linux-gnu/cmake/civetweb/civetweb-targets.cmake:108 (message):
-  The imported target "civetweb::server" references the file
+CMake Warning:
+  Manually-specified variables were not used by the project:
 
-     "/usr/bin/civetweb"
-
-  but this file does not exist.  Possible reasons include:
-
-  * The file was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and contained
-
-     "/usr/lib/aarch64-linux-gnu/cmake/civetweb/civetweb-targets.cmake"
-
-  but not all the files it references.
-
-Call Stack (most recent call first):
-  /usr/lib/aarch64-linux-gnu/cmake/civetweb/civetweb-config.cmake:57 (include)
-  pull/CMakeLists.txt:1 (find_package)
+    USE_THIRDPARTY_LIBRARIES
 
 
+Traceback (most recent call last):
+  File "/home/runner/work/cpp-native-histograms/cpp-native-histograms/bench/web_bench.py", line 24, in <module>
+    reply = connection.getresponse(); size = len(reply.read())
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 1457, in getresponse
+    response.begin()
+  File "/usr/lib/python3.12/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response

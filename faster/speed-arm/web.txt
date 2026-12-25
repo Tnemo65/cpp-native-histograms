@@ -1,0 +1,1 @@
+1,000 histograms, 100 scrapes           KB sent  ms, median  ms, slowest  server CPU ms

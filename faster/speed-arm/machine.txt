@@ -1,0 +1,7 @@
+CPU(s):                                  4
+Model name:                              Neoverse-N2
+Thread(s) per core:                      1
+L1d cache:                               256 KiB (4 instances)
+L2 cache:                                4 MiB (4 instances)
+L3 cache:                                128 MiB (1 instance)
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0

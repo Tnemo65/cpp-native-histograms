@@ -1,4 +1,4 @@
-// For the race detector: record, add new series and scrape in both formats, all at the same time.
+// For the race detector: record, add and remove series, and scrape in both formats, all at the same time.
 #include <prometheus/registry.h>
 
 #include <atomic>
@@ -17,6 +17,15 @@ int main() {
     std::vector<std::thread> threads;
     for (const char* accept : {"application/vnd.google.protobuf;encoding=delimited", "text/plain"})
         threads.emplace_back([&, accept] { while (!done) nh::Scrape(accept, {&registry, &family}); });
+    int removed = 0;
+    threads.emplace_back([&] {
+        do {
+            nh::Histogram& h = family.Add({{"n", "short-lived"}}, {0.1, 1});
+            h.Observe(0.5);
+            family.Remove(&h);
+            ++removed;
+        } while (!done);
+    });
     std::vector<std::thread> writers;
     for (int t = 0; t < kThreads; ++t)
         writers.emplace_back([&] {
@@ -28,7 +37,17 @@ int main() {
     std::uint64_t total = 0;
     const auto collected = family.Collect();
     for (const auto& m : collected[0].metric) total += m.histogram.sample_count;
-    const bool good = total == std::uint64_t{kThreads} * kEach;
-    std::printf("%s: %llu of %d recorded while scraping\n", good ? "PASS" : "FAIL", static_cast<unsigned long long>(total), kThreads * kEach);
-    return !good;
+    const bool good = total == std::uint64_t{kThreads} * kEach && collected[0].metric.size() == 5 && removed > 0;
+    std::printf("%s: %llu of %d recorded while scraping, %d short-lived series removed\n", good ? "PASS" : "FAIL",
+                static_cast<unsigned long long>(total), kThreads * kEach, removed);
+
+    nh::Histogram stranger, &h = family.Add({{"n", "0"}});
+    family.Remove(&stranger);  // not in this family: nothing happens
+    const std::size_t before = family.Collect()[0].metric.size();
+    family.Remove(&h);
+    const std::size_t after = family.Collect()[0].metric.size();
+    const bool fresh = family.Add({{"n", "0"}}).Collect().count == 0;
+    const bool removes = before == 5 && after == 4 && fresh;
+    std::printf("%s: removes only the series asked for, and it starts from zero if added again\n", removes ? "PASS" : "FAIL");
+    return !(good && removes);
 }

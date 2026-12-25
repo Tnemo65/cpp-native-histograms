@@ -74,16 +74,28 @@ s = open(sys.argv[1]).read(); old = 'std::lock_guard<std::mutex> lock(mutex_);\n
 open(sys.argv[1], 'w').write(s.replace(old, old.split('\n')[1]))
 P
 g++ -std=c++17 -g -O1 -I"$work/no_lock" -fsanitize=thread tests/addon_threads_test.cc -o "$work/addon_no_lock" -lprometheus-cpp-core -pthread & jobs="$jobs $!"
+cp -r include "$work/remove_early"
+python3 - "$work/remove_early/nh_prometheus_cpp.h" <<'P'
+import sys
+s = open(sys.argv[1]).read(); old = 'std::lock_guard<std::shared_mutex> no_scrape(removal_);'; assert s.count(old) == 1
+open(sys.argv[1], 'w').write(s.replace(old, ''))
+P
+g++ -std=c++17 -g -O1 -I"$work/remove_early" -fsanitize=thread tests/addon_threads_test.cc -o "$work/addon_remove_early" -lprometheus-cpp-core -pthread & jobs="$jobs $!"
 g++ -std=c++17 -g -O1 -Iinclude -fsanitize=thread tests/addon_threads_test.cc -o "$work/addon_tsan" -lprometheus-cpp-core -pthread & jobs="$jobs $!"
 for j in $jobs; do wait "$j"; done
 if python3 tests/check_beside.py "$work/beside_digits" "$prometheus" > "$work/out"; then echo "NOT CAUGHT"; failed=1
 else grep -E "^FAIL" "$work/out"; echo "caught"; fi
 echo; echo "== Beside prometheus-cpp, with memory and undefined-behaviour checks on"
 python3 tests/check_beside.py "$work/beside_asan" "$prometheus" > "$work/out" || failed=1; tail -1 "$work/out"
-echo; echo "== Add-on: recording, adding and scraping at once, with the race detector on"
+echo; echo "== Add-on: recording, adding, removing and scraping at once, with the race detector on"
 "$work/addon_tsan" || failed=1
-echo; echo "== Broken on purpose: a scrape doesn't take the lock"
-if timeout 60 "$work/addon_no_lock" > "$work/out" 2>&1; then echo "NOT CAUGHT"; failed=1
-else grep -m1 -oE "SUMMARY: ThreadSanitizer: (SEGV|data race|heap-use-after-free)" "$work/out" || failed=1; echo "caught"; fi  # it usually crashes
+caught_by_race_detector() {  # it usually crashes
+  echo; echo "== Broken on purpose: $2"
+  if timeout 60 "$work/$1" > "$work/out" 2>&1; then echo "NOT CAUGHT"; failed=1
+  elif grep -m1 -oE "SUMMARY: ThreadSanitizer: (SEGV|data race|heap-use-after-free)" "$work/out"; then echo "caught"
+  else echo "NOT CAUGHT"; failed=1; fi
+}
+caught_by_race_detector addon_no_lock "a scrape doesn't take the lock"
+caught_by_race_detector addon_remove_early "removing a series doesn't wait for the scrape"
 echo; [ $failed = 0 ] && echo "RESULT: all deep checks passed" || echo "RESULT: FAILED"
 exit $failed

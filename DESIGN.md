@@ -71,6 +71,7 @@ nh::HistogramFamily (native + ordinary buckets) ---+                            
 | **One endpoint sends everything** | No second scrape job, so metrics keep their names and labels | We also have to write prometheus-cpp's metrics in the binary format |
 | **Existing metrics can be sent in the binary format too** | It is quicker to write and smaller than text, and nothing about the metrics changes | Prometheus must ask for it, which `scrape_native_histograms: true` does |
 | **Adding a series never waits for a scrape** | The lock on the family is held only while listing its histograms | None |
+| **Removing a series waits for a scrape** that is copying the values | The scrape can then read the histograms without a lock on the family | `Remove` can take as long as that copy. Recording and `Add` never wait for it |
 | **Compressed replies are optional** (`NH_GZIP`) | prometheus-cpp's own endpoint compresses, so leaving it out could increase traffic. Optional, because it needs zlib | Every file must be built with the same setting |
 | **Ordinary and native buckets share one lock** | They always describe the same values | A little more work per record |
 | **Bucket limits are sent with 16 digits, like prometheus-cpp's text** | With all 17, a limit like 0.1 x 3 gets a new label and its history is cut in two. The test catches this | The label can differ from the exact limit in the last digit |
@@ -88,7 +89,7 @@ Inside Ubuntu, run `bash tests/run_checks.sh`, then `bash tests/run_deep_checks.
 | Several copies at different resolutions | Adding them up gives exactly what one thread gives. No count ever falls between snapshots |
 | 20 threads over 1,000 histograms, evenly | None makes extra copies |
 | All of this on x86 and on ARM, which reorders memory more freely | Same results |
-| 4 threads adding and recording through the add-on, while 2 scrape in both formats, race detector on | Nothing lost, no races |
+| 4 threads adding and recording through the add-on, while 1 removes series and 2 scrape in both formats, race detector on | Nothing lost, no races |
 | p99 from a real Prometheus 3.17.0 | Within 1% of the truth |
 | Same data through prometheus-cpp's endpoint and ours | Same 21 series and values, plus native. Tested with versions 1.0.2 and 2026-09-26 |
 | Inside a real app ([weakforced](examples/weakforced/)) | All 57 series kept, and p99 within 2% |
@@ -101,7 +102,7 @@ Inside Ubuntu, run `bash tests/run_checks.sh`, then `bash tests/run_deep_checks.
 
 ## Not done yet
 
-- Can't remove a histogram from a family, or give a whole family fixed labels
+- Can't give a whole family fixed labels, or limit how many series it has
 - `prometheus-cpp`'s "info" metrics are handled in the code but not tested
 - No creation time is sent, which Go does send. The comparison leaves it out
 - Not compared with newer Go clients. The newest is v1.25.0

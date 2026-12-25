@@ -30,14 +30,14 @@ h.Observe(0.0042);
 nh::Response r = nh::Scrape(accept_header, {registry.get(), latency.get()});  // gives content_type and body
 ```
 
-Then add two lines to the job in `prometheus.yml`:
+Then add two lines to the job in `prometheus.yml` (needs Prometheus 3.8 or newer):
 
 ```yaml
 scrape_native_histograms: true           # without this, Prometheus never asks for them
 always_scrape_classic_histograms: true   # keeps the old buckets, so existing dashboards still work
 ```
 
-If the first line is missing, the library prints one warning.
+If the first line is missing, the library prints one warning. If your Prometheus forwards its data with `remote_write`, also set `send_native_histograms: true` there, because it is off by default.
 
 | File | What it's for | Needs |
 |---|---|---|
@@ -52,8 +52,9 @@ If the first line is missing, the library prints one warning.
 - **Don't use the same metric name twice,** once in the registry and once here.
 - **The old buckets need the second setting.** With only the first one, Prometheus drops them for these histograms.
 - **`Add` throws `std::invalid_argument`** if a label or its value isn't valid, for example text that isn't UTF-8. One of those would make Prometheus reject the whole scrape. Metrics from your prometheus-cpp registry aren't checked.
-- **Don't put free text from users in labels.** Every new value makes a new histogram, and none are ever removed.
-- **NaN values** are counted, but go into no bucket. prometheus-cpp puts them in the first one.
+- **Don't put free text from users in labels.** Every new value makes a new histogram, and it stays until you call `Remove`. There is no limit on how many.
+- **NaN values** are counted, but go into no bucket. prometheus-cpp puts them in the first one. In both, one NaN makes the sum NaN from then on.
+- **Give `Add` some ordinary bucket limits** unless every Prometheus that reads the service asks for native histograms. Without them, the others get only the count and the sum.
 - Tested only with g++ 13 on 64-bit Linux, with prometheus-cpp 1.0.2 and its newest code (2026-09-26) and Prometheus 3.17.0.
 
 ## How it's tested

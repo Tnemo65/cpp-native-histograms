@@ -17,6 +17,7 @@
 #include <locale>
 #include <memory>
 #include <mutex>
+#include <shared_mutex>
 #include <sstream>
 
 #include "native_histogram.h"
@@ -49,9 +50,9 @@ public:
         if (!detail::valid_utf8(help_)) throw std::invalid_argument("help text isn't valid UTF-8: " + name_);
     }
 
-    // Same labels, same histogram. The reference stays valid as long as the family does.
+    // Same labels, same histogram. The reference stays valid until you remove the histogram or the family is destroyed.
     // Throws std::invalid_argument for a label Prometheus would refuse, because one of those fails the whole scrape.
-    // Every new set of labels is kept forever, so don't use text that users can choose freely.
+    // Every new set of labels is kept until you remove it, so don't use text that users can choose freely.
     // classic_bounds: the ordinary bucket limits your dashboards use today. Leave it empty if there are none.
     Histogram& Add(const prometheus::Labels& labels, std::vector<double> classic_bounds = {}) {
         for (const auto& [name, value] : labels) {
@@ -68,9 +69,19 @@ public:
         return *histogram;
     }
 
+    // Like prometheus-cpp's Family::Remove: stops sending this histogram and destroys it, so no thread may still be using it.
+    // Does nothing if it isn't in this family. Waits for a scrape that is copying the family's values.
+    void Remove(Histogram* histogram) {
+        std::lock_guard<std::shared_mutex> no_scrape(removal_);
+        std::lock_guard<std::mutex> lock(mutex_);
+        for (auto it = histograms_.begin(); it != histograms_.end(); ++it)
+            if (it->second.get() == histogram) { histograms_.erase(it); return; }
+    }
+
     // Ordinary buckets only. This is what a text scrape gets.
     std::vector<prometheus::MetricFamily> Collect() const override {
-        prometheus::MetricFamily family;
+        std::vector<prometheus::MetricFamily> result(1);  // filled in place, because "return {family}" would copy every series
+        prometheus::MetricFamily& family = result[0];
         family.name = name_;
         family.help = help_;
         family.type = prometheus::MetricType::Histogram;
@@ -84,7 +95,7 @@ public:
                 metric.histogram.bucket.push_back({cumulative += s.classic_counts[i], s.classic_bounds[i]});
             family.metric.push_back(std::move(metric));
         }
-        return {std::move(family)};
+        return result;
     }
 
     // Native and ordinary buckets, in Prometheus's binary format.
@@ -92,7 +103,9 @@ public:
 
 private:
     std::vector<std::pair<Labels, Snapshot>> Snapshots() const {
-        // Histograms are never removed or moved, so the lock is only needed to list them. Add never waits for a scrape.
+        // Nothing is removed while this runs, and adding never moves a histogram. So the second lock is only needed to list
+        // them, and Add never waits for a scrape.
+        std::shared_lock<std::shared_mutex> no_removal(removal_);
         std::vector<const std::pair<const prometheus::Labels, std::unique_ptr<Histogram>>*> list;
         {
             std::lock_guard<std::mutex> lock(mutex_);
@@ -106,7 +119,8 @@ private:
 
     const std::string name_, help_;
     const Options options_;
-    mutable std::mutex mutex_;  // guards the map, not the recording of values
+    mutable std::shared_mutex removal_;  // shared by scrapes, taken alone to remove. Always taken before mutex_.
+    mutable std::mutex mutex_;           // guards the map, not the recording of values
     std::map<prometheus::Labels, std::unique_ptr<Histogram>> histograms_;
 };
 
